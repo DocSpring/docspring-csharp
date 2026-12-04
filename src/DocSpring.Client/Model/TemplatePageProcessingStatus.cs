@@ -33,14 +33,16 @@ namespace DocSpring.Client.Model
         /// </summary>
         /// <param name="image">The page&#39;s image, which the template editor shows. &#x60;pending&#x60; until it&#39;s rendered.</param>
         /// <param name="fields">Setting up the page&#39;s fields: &#x60;pending&#x60; while they&#39;re imported or detected, &#x60;naming&#x60; while AI names them, then &#x60;processed&#x60; or &#x60;failed&#x60;. &#x60;disabled&#x60; when DocSpring doesn&#39;t set up the page&#39;s fields.</param>
+        /// <param name="aiDailyPool">True when &#x60;ai_error&#x60; is &#x60;credits&#x60; only because today&#39;s pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.</param>
         /// <param name="aiNaming">&#x60;failed&#x60; or &#x60;skipped&#x60; when AI didn&#39;t name the page&#39;s fields as asked (&#x60;ai_error&#x60; says why), and the fields kept plain names. Null otherwise.</param>
         /// <param name="aiError">Why AI naming failed or was skipped: &#x60;unavailable&#x60; (the AI service was unavailable: set up the fields again later), &#x60;error&#x60;, &#x60;credits&#x60; (the account had no free AI pages or credits left) or &#x60;skipped&#x60; (someone skipped AI setup in the template editor). Null when &#x60;ai_naming&#x60; is.</param>
         /// <param name="detectedBoxes">While AI names the page&#39;s fields, the boxes field detection found: &#x60;[x, y, width, height]&#x60; in PDF points from the page&#39;s top-left corner. Null otherwise.</param>
         [JsonConstructor]
-        public TemplatePageProcessingStatus(TemplatePageImageStatus image, TemplatePageFieldsStatus fields, TemplatePageAiNamingStatus? aiNaming = default, TemplatePageAiError? aiError = default, List<List<decimal>> detectedBoxes = default)
+        public TemplatePageProcessingStatus(TemplatePageImageStatus image, TemplatePageFieldsStatus fields, bool aiDailyPool, TemplatePageAiNamingStatus? aiNaming = default, TemplatePageAiError? aiError = default, List<List<decimal>> detectedBoxes = default)
         {
             Image = image;
             Fields = fields;
+            AiDailyPool = aiDailyPool;
             AiNaming = aiNaming;
             AiError = aiError;
             DetectedBoxes = detectedBoxes;
@@ -78,6 +80,13 @@ namespace DocSpring.Client.Model
         public TemplatePageAiError? AiError { get; set; }
 
         /// <summary>
+        /// True when &#x60;ai_error&#x60; is &#x60;credits&#x60; only because today&#39;s pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+        /// </summary>
+        /// <value>True when &#x60;ai_error&#x60; is &#x60;credits&#x60; only because today&#39;s pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.</value>
+        [JsonPropertyName("ai_daily_pool")]
+        public bool AiDailyPool { get; set; }
+
+        /// <summary>
         /// While AI names the page&#39;s fields, the boxes field detection found: &#x60;[x, y, width, height]&#x60; in PDF points from the page&#39;s top-left corner. Null otherwise.
         /// </summary>
         /// <value>While AI names the page&#39;s fields, the boxes field detection found: &#x60;[x, y, width, height]&#x60; in PDF points from the page&#39;s top-left corner. Null otherwise.</value>
@@ -94,6 +103,7 @@ namespace DocSpring.Client.Model
             sb.Append("class TemplatePageProcessingStatus {\n");
             sb.Append("  Image: ").Append(Image).Append("\n");
             sb.Append("  Fields: ").Append(Fields).Append("\n");
+            sb.Append("  AiDailyPool: ").Append(AiDailyPool).Append("\n");
             sb.Append("  AiNaming: ").Append(AiNaming).Append("\n");
             sb.Append("  AiError: ").Append(AiError).Append("\n");
             sb.Append("  DetectedBoxes: ").Append(DetectedBoxes).Append("\n");
@@ -146,6 +156,7 @@ namespace DocSpring.Client.Model
 
             Option<TemplatePageImageStatus?> image = default;
             Option<TemplatePageFieldsStatus?> fields = default;
+            Option<bool?> aiDailyPool = default;
             Option<TemplatePageAiNamingStatus?> aiNaming = default;
             Option<TemplatePageAiError?> aiError = default;
             Option<List<List<decimal>>> detectedBoxes = default;
@@ -171,6 +182,9 @@ namespace DocSpring.Client.Model
                         case "fields":
                             fields = new Option<TemplatePageFieldsStatus?>(JsonSerializer.Deserialize<TemplatePageFieldsStatus?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "ai_daily_pool":
+                            aiDailyPool = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "ai_naming":
                             aiNaming = new Option<TemplatePageAiNamingStatus?>(JsonSerializer.Deserialize<TemplatePageAiNamingStatus?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -192,6 +206,9 @@ namespace DocSpring.Client.Model
             if (!fields.IsSet)
                 throw new JsonException("Property is required for class TemplatePageProcessingStatus: fields.");
 
+            if (!aiDailyPool.IsSet)
+                throw new JsonException("Property is required for class TemplatePageProcessingStatus: ai_daily_pool.");
+
             if (!aiNaming.IsSet)
                 throw new JsonException("Property is required for class TemplatePageProcessingStatus: ai_naming.");
 
@@ -207,7 +224,10 @@ namespace DocSpring.Client.Model
             if (fields.IsSet && fields.Value == null)
                 throw new JsonException("Property is not nullable for class TemplatePageProcessingStatus: fields.");
 
-            return new TemplatePageProcessingStatus(image.Value.Value, fields.Value.Value, aiNaming.Value, aiError.Value, detectedBoxes.Value);
+            if (aiDailyPool.IsSet && aiDailyPool.Value == null)
+                throw new JsonException("Property is not nullable for class TemplatePageProcessingStatus: ai_daily_pool.");
+
+            return new TemplatePageProcessingStatus(image.Value.Value, fields.Value.Value, aiDailyPool.Value.Value, aiNaming.Value, aiError.Value, detectedBoxes.Value);
         }
 
         /// <summary>
@@ -237,6 +257,8 @@ namespace DocSpring.Client.Model
 
             var fieldsRawValue = TemplatePageFieldsStatusValueConverter.ToJsonValue(templatePageProcessingStatus.Fields);
             writer.WriteString("fields", fieldsRawValue);
+
+            writer.WriteBoolean("ai_daily_pool", templatePageProcessingStatus.AiDailyPool);
 
             if (templatePageProcessingStatus.AiNaming == null)
                 writer.WriteNull("ai_naming");

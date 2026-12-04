@@ -38,6 +38,7 @@ namespace DocSpring.Client.Client
             _services = services;
             _jsonOptions.Converters.Add(new DateTimeJsonConverter());
             _jsonOptions.Converters.Add(new DateTimeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new AddPageNumbersRequestJsonConverter());
             _jsonOptions.Converters.Add(new AddTemplateFieldsRequestJsonConverter());
             _jsonOptions.Converters.Add(new AiFieldNamingLanguageJsonConverter());
             _jsonOptions.Converters.Add(new AiFieldNamingLanguageNullableJsonConverter());
@@ -45,12 +46,14 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new AuthenticationCheckJsonConverter());
             _jsonOptions.Converters.Add(new BarcodeSymbologyJsonConverter());
             _jsonOptions.Converters.Add(new BarcodeSymbologyNullableJsonConverter());
+            _jsonOptions.Converters.Add(new Base64JobSourceJsonConverter());
             _jsonOptions.Converters.Add(new CheckCharacterJsonConverter());
             _jsonOptions.Converters.Add(new CheckCharacterNullableJsonConverter());
             _jsonOptions.Converters.Add(new CombinedFieldTypeJsonConverter());
             _jsonOptions.Converters.Add(new CombinedFieldTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfFilesJsonConverter());
+            _jsonOptions.Converters.Add(new CombinedPdfJobSourceJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfListJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfSourceJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfSourceInputJsonConverter());
@@ -59,6 +62,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new CombinedPdfSourceTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfStateJsonConverter());
             _jsonOptions.Converters.Add(new CombinedPdfStateNullableJsonConverter());
+            _jsonOptions.Converters.Add(new CompressPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new CopyTemplateRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateAccountEmailActionRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateCombinedPdfRequestJsonConverter());
@@ -74,8 +78,10 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new CreateTemplateRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateWebhookRequestJsonConverter());
             _jsonOptions.Converters.Add(new CustomFileJsonConverter());
+            _jsonOptions.Converters.Add(new CustomFileJobSourceJsonConverter());
             _jsonOptions.Converters.Add(new CustomFileListJsonConverter());
             _jsonOptions.Converters.Add(new CustomFileSourcePdfJsonConverter());
+            _jsonOptions.Converters.Add(new DecryptPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new DnsRecordTypeJsonConverter());
             _jsonOptions.Converters.Add(new DnsRecordTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new EmailActionJsonConverter());
@@ -101,6 +107,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new EmailDomainRecordStateNullableJsonConverter());
             _jsonOptions.Converters.Add(new EmailDomainStateJsonConverter());
             _jsonOptions.Converters.Add(new EmailDomainStateNullableJsonConverter());
+            _jsonOptions.Converters.Add(new EncryptPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new ErrorCodeJsonConverter());
             _jsonOptions.Converters.Add(new ErrorCodeNullableJsonConverter());
             _jsonOptions.Converters.Add(new ErrorDetailJsonConverter());
@@ -108,6 +115,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new ErrorResponseJsonConverter());
             _jsonOptions.Converters.Add(new ExpirationIntervalJsonConverter());
             _jsonOptions.Converters.Add(new ExpirationIntervalNullableJsonConverter());
+            _jsonOptions.Converters.Add(new ExtractPagesRequestJsonConverter());
             _jsonOptions.Converters.Add(new FieldJsonConverter());
             _jsonOptions.Converters.Add(new FieldComparisonConditionJsonConverter());
             _jsonOptions.Converters.Add(new FieldComparisonOperatorJsonConverter());
@@ -140,6 +148,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new FieldSetupSourceNullableJsonConverter());
             _jsonOptions.Converters.Add(new FieldTypeJsonConverter());
             _jsonOptions.Converters.Add(new FieldTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new FlattenPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new FolderJsonConverter());
             _jsonOptions.Converters.Add(new FolderListJsonConverter());
             _jsonOptions.Converters.Add(new GenerateFilesFormatJsonConverter());
@@ -148,12 +157,37 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new GeneratedFileJsonConverter());
             _jsonOptions.Converters.Add(new GeneratedFileStateJsonConverter());
             _jsonOptions.Converters.Add(new GeneratedFileStateNullableJsonConverter());
+            _jsonOptions.Converters.Add(new HTMLToPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new HtmlEngineOptionsJsonConverter());
             _jsonOptions.Converters.Add(new HtmlEngineOptionsInputJsonConverter());
+            _jsonOptions.Converters.Add(new ImageFormatJsonConverter());
+            _jsonOptions.Converters.Add(new ImageFormatNullableJsonConverter());
             _jsonOptions.Converters.Add(new ImageGravityJsonConverter());
             _jsonOptions.Converters.Add(new ImageGravityNullableJsonConverter());
             _jsonOptions.Converters.Add(new ImageScaleTypeJsonConverter());
             _jsonOptions.Converters.Add(new ImageScaleTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new ImagesToPdfRequestJsonConverter());
+            _jsonOptions.Converters.Add(new JobJsonConverter());
+            _jsonOptions.Converters.Add(new JobFileJsonConverter());
+            _jsonOptions.Converters.Add(new JobFileJobSourceJsonConverter());
+            _jsonOptions.Converters.Add(new JobHtmlEngineJsonConverter());
+            _jsonOptions.Converters.Add(new JobHtmlEngineNullableJsonConverter());
+            _jsonOptions.Converters.Add(new JobListJsonConverter());
+            _jsonOptions.Converters.Add(new JobOperationJsonConverter());
+            _jsonOptions.Converters.Add(new JobOperationNullableJsonConverter());
+            _jsonOptions.Converters.Add(new JobOperationFilterJsonConverter());
+            _jsonOptions.Converters.Add(new JobOperationFilterNullableJsonConverter());
+            _jsonOptions.Converters.Add(new JobOptionsJsonConverter());
+            _jsonOptions.Converters.Add(new JobPageMarginJsonConverter());
+            _jsonOptions.Converters.Add(new JobPageSizeJsonConverter());
+            _jsonOptions.Converters.Add(new JobPageSizeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new JobSourceJsonConverter());
+            _jsonOptions.Converters.Add(new JobSourceInputJsonConverter());
+            _jsonOptions.Converters.Add(new JobSourceTypeJsonConverter());
+            _jsonOptions.Converters.Add(new JobSourceTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new JobStateJsonConverter());
+            _jsonOptions.Converters.Add(new JobStateNullableJsonConverter());
+            _jsonOptions.Converters.Add(new MarkdownToPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new ModelCodeLanguageJsonConverter());
             _jsonOptions.Converters.Add(new ModelCodeLanguageNullableJsonConverter());
             _jsonOptions.Converters.Add(new MoveFolderRequestJsonConverter());
@@ -165,10 +199,18 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new OpenSupportTicketRequestJsonConverter());
             _jsonOptions.Converters.Add(new OutputFormatJsonConverter());
             _jsonOptions.Converters.Add(new OutputFormatNullableJsonConverter());
+            _jsonOptions.Converters.Add(new PDFToImagesRequestJsonConverter());
+            _jsonOptions.Converters.Add(new PDFToTextRequestJsonConverter());
             _jsonOptions.Converters.Add(new PageFormatJsonConverter());
             _jsonOptions.Converters.Add(new PageFormatNullableJsonConverter());
             _jsonOptions.Converters.Add(new PageImageJsonConverter());
             _jsonOptions.Converters.Add(new PageImagesJsonConverter());
+            _jsonOptions.Converters.Add(new PageNumberPositionJsonConverter());
+            _jsonOptions.Converters.Add(new PageNumberPositionNullableJsonConverter());
+            _jsonOptions.Converters.Add(new PageSizeJsonConverter());
+            _jsonOptions.Converters.Add(new PageSizeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new PdfPermissionsJsonConverter());
+            _jsonOptions.Converters.Add(new PdfPermissionsInputJsonConverter());
             _jsonOptions.Converters.Add(new PredefinedFieldJsonConverter());
             _jsonOptions.Converters.Add(new PredefinedFieldInputJsonConverter());
             _jsonOptions.Converters.Add(new PublishTemplateVersionRequestJsonConverter());
@@ -177,6 +219,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new ReorderTemplateFieldsRequestJsonConverter());
             _jsonOptions.Converters.Add(new ReplyToSupportTicketRequestJsonConverter());
             _jsonOptions.Converters.Add(new RestoreTemplateVersionRequestJsonConverter());
+            _jsonOptions.Converters.Add(new RotatePagesRequestJsonConverter());
             _jsonOptions.Converters.Add(new SendAccountEmailActionTestEmailRequestJsonConverter());
             _jsonOptions.Converters.Add(new SendSupportFeedbackRequestJsonConverter());
             _jsonOptions.Converters.Add(new ShapeTypeJsonConverter());
@@ -204,6 +247,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new SignatureRequestTokenTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new SigningOrderJsonConverter());
             _jsonOptions.Converters.Add(new SigningOrderNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SplitPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new StringConditionTypeJsonConverter());
             _jsonOptions.Converters.Add(new StringConditionTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionJsonConverter());
@@ -217,6 +261,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new SubmissionBatchStateNullableJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionFilesJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionInputJsonConverter());
+            _jsonOptions.Converters.Add(new SubmissionJobSourceJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionListJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionSourceJsonConverter());
             _jsonOptions.Converters.Add(new SubmissionSourceNullableJsonConverter());
@@ -262,6 +307,8 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new TemplateActorJsonConverter());
             _jsonOptions.Converters.Add(new TemplateActorTypeJsonConverter());
             _jsonOptions.Converters.Add(new TemplateActorTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new TemplateBlankPageJsonConverter());
+            _jsonOptions.Converters.Add(new TemplateBlankPageInputJsonConverter());
             _jsonOptions.Converters.Add(new TemplateDefaultsJsonConverter());
             _jsonOptions.Converters.Add(new TemplateDefaultsInputJsonConverter());
             _jsonOptions.Converters.Add(new TemplateDiffJsonConverter());
@@ -290,6 +337,8 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new TemplateFormModeNullableJsonConverter());
             _jsonOptions.Converters.Add(new TemplateFormSectionJsonConverter());
             _jsonOptions.Converters.Add(new TemplateFormSectionInputJsonConverter());
+            _jsonOptions.Converters.Add(new TemplateHTMLEngineJsonConverter());
+            _jsonOptions.Converters.Add(new TemplateHTMLEngineNullableJsonConverter());
             _jsonOptions.Converters.Add(new TemplateModelCodeJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePageAiErrorJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePageAiErrorNullableJsonConverter());
@@ -300,6 +349,8 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new TemplatePageImageStatusJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePageImageStatusNullableJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePageImagesJsonConverter());
+            _jsonOptions.Converters.Add(new TemplatePageListJsonConverter());
+            _jsonOptions.Converters.Add(new TemplatePageListInputJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePageProcessingStatusJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePreviewJsonConverter());
             _jsonOptions.Converters.Add(new TemplatePreviewStateJsonConverter());
@@ -330,11 +381,16 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new UpdateTemplateFieldsRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateTemplateRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateWebhookRequestJsonConverter());
+            _jsonOptions.Converters.Add(new UploadJobSourceJsonConverter());
             _jsonOptions.Converters.Add(new UploadMethodJsonConverter());
             _jsonOptions.Converters.Add(new UploadMethodNullableJsonConverter());
             _jsonOptions.Converters.Add(new UploadPresignJsonConverter());
+            _jsonOptions.Converters.Add(new UrlJobSourceJsonConverter());
             _jsonOptions.Converters.Add(new UrlSourcePdfJsonConverter());
             _jsonOptions.Converters.Add(new ValidateSubmissionRequestJsonConverter());
+            _jsonOptions.Converters.Add(new WatermarkLayerJsonConverter());
+            _jsonOptions.Converters.Add(new WatermarkLayerNullableJsonConverter());
+            _jsonOptions.Converters.Add(new WatermarkPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new WebhookJsonConverter());
             _jsonOptions.Converters.Add(new WebhookEventTypeJsonConverter());
             _jsonOptions.Converters.Add(new WebhookEventTypeNullableJsonConverter());
@@ -391,7 +447,7 @@ namespace DocSpring.Client.Client
 
             List<IHttpClientBuilder> builders = new List<IHttpClientBuilder>();
 
-            builders.Add(_services.AddHttpClient<DocSpring.Client.Api.IClient, DocSpring.Client.Api.Client>("DocSpring.Client.Api.IClient", (serviceProvider, c) => { c.DefaultRequestHeaders.UserAgent.ParseAdd("docspring-csharp-4.7.0"); client(serviceProvider, c); }));
+            builders.Add(_services.AddHttpClient<DocSpring.Client.Api.IClient, DocSpring.Client.Api.Client>("DocSpring.Client.Api.IClient", (serviceProvider, c) => { c.DefaultRequestHeaders.UserAgent.ParseAdd("docspring-csharp-4.8.0"); client(serviceProvider, c); }));
 
             foreach (IHttpClientBuilder instance in builders)
             {

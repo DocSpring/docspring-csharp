@@ -79,6 +79,7 @@ namespace DocSpring.Client.Model
         /// <param name="latestVersion">The template&#39;s latest published version. Null if no version has been published.</param>
         /// <param name="versionPublishedAt">When this version was published. Null for the draft.</param>
         /// <param name="lastChangedAt">When the draft was last changed.</param>
+        /// <param name="pageList">A PDF template&#39;s pages in the order its generated PDFs have them, when they&#39;ve been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF&#39;s pages in order, and for other templates. Setting it to null puts the PDF&#39;s pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page&#39;s fields are kept, and left out of the template&#39;s fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of &#x60;pages&#x60;), but not removed from &#x60;blank_pages&#x60;.</param>
         /// <param name="varVersion">The published version this is, such as &#x60;1.2.0&#x60;. Null for the draft.</param>
         /// <param name="aiFieldNamingLanguage">The language AI field setup names fields in: &#x60;auto&#x60; uses the form&#39;s language when it&#39;s written in the Latin alphabet without accents, and English otherwise; &#x60;english&#x60; always uses English; &#x60;form_language&#x60; uses the form&#39;s language and script. New templates take it from your account&#39;s template settings. Null for HTML templates.</param>
         /// <param name="redirectUrl">Where the web form sends people after they submit it, instead of showing its success screen. After its &#x60;?&#x60; or &#x60;#&#x60;, it can have variables such as &#x60;{{ data.first_name }}&#x60;, which the form fills in with what they submitted.</param>
@@ -96,11 +97,13 @@ namespace DocSpring.Client.Model
         /// <param name="headerHtml">The HTML printed at the top of each page of an HTML template.</param>
         /// <param name="footerHtml">The HTML printed at the bottom of each page of an HTML template.</param>
         /// <param name="htmlEngineOptions">How an HTML template&#39;s PDFs are printed. Null for other templates. Setting it replaces the whole object: options left out use their defaults.</param>
-        /// <param name="htmlEscapeData">Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.</param>
+        /// <param name="htmlEscapeData">Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.</param>
+        /// <param name="markdown">Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.</param>
+        /// <param name="htmlEngine">What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.</param>
         /// <param name="layout">A page design&#39;s layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.</param>
         /// <param name="embedEditToken">The token that opens the template in the embedded template editor.</param>
         [JsonConstructor]
-        public Template(string id, TemplateType templateType, OutputFormat outputFormat, bool ready, string path, bool locked, DateTime createdAt, DateTime updatedAt, bool addSignatureRequestSubmissionIdFooters, bool allowAdditionalProperties, bool allowSkippingOptionalFields, bool continueBeforeOptionalFields, TemplateFormMode defaultFormMode, bool editableSubmissions, List<string> embedDomains, bool embedEditAllowSettings, bool embedEditAllowVersioning, bool embedEditAllowDocumentReplacement, bool encryptPdfs, bool hasEncryptPdfsPassword, bool expireSubmissions, int expireAfter, ExpirationInterval expirationInterval, bool mergeAuditTrailPdf, bool parseDatesUsingTemplateDateFormat, bool publicSubmissions, bool publicWebForm, bool signatureRequestIncludeSigningToken, List<string> signatureRequestNotificationEmails, bool showFillAgainButton, bool formSectionsInOrder, bool hasSlackWebhookUrl, TemplateDefaults defaults, List<TemplateFieldDependency> fieldDependencies, List<FieldGroup> fieldGroups, List<TemplateFormSection> formSections, List<TemplateSignerRole> signerRoles, List<string> signatureRequestCc, List<PredefinedField> predefinedFields, List<TemplateVersion> versions, bool overrideAccountExpiry, string name = default, string description = default, TemplateDocument document = default, string parentFolderId = default, string latestVersion = default, DateTime? versionPublishedAt = default, DateTime? lastChangedAt = default, string varVersion = default, AiFieldNamingLanguage? aiFieldNamingLanguage = default, string redirectUrl = default, SignatureRequestEmailAttachments? signatureRequestEmailAttachments = default, string signatureRequestFromAddress = default, string signatureRequestFromName = default, string signatureRequestReplyTo = default, string signatureRequestSigningUrl = default, string successTitle = default, string successMessage = default, TemplateActor lastChangedBy = default, Dictionary<string, Object> predefinedFieldsSampleData = default, string html = default, string scss = default, string headerHtml = default, string footerHtml = default, HtmlEngineOptions htmlEngineOptions = default, bool? htmlEscapeData = default, Dictionary<string, Object> layout = default, string embedEditToken = default)
+        public Template(string id, TemplateType templateType, OutputFormat outputFormat, bool ready, string path, bool locked, DateTime createdAt, DateTime updatedAt, bool addSignatureRequestSubmissionIdFooters, bool allowAdditionalProperties, bool allowSkippingOptionalFields, bool continueBeforeOptionalFields, TemplateFormMode defaultFormMode, bool editableSubmissions, List<string> embedDomains, bool embedEditAllowSettings, bool embedEditAllowVersioning, bool embedEditAllowDocumentReplacement, bool encryptPdfs, bool hasEncryptPdfsPassword, bool expireSubmissions, int expireAfter, ExpirationInterval expirationInterval, bool mergeAuditTrailPdf, bool parseDatesUsingTemplateDateFormat, bool publicSubmissions, bool publicWebForm, bool signatureRequestIncludeSigningToken, List<string> signatureRequestNotificationEmails, bool showFillAgainButton, bool formSectionsInOrder, bool hasSlackWebhookUrl, TemplateDefaults defaults, List<TemplateFieldDependency> fieldDependencies, List<FieldGroup> fieldGroups, List<TemplateFormSection> formSections, List<TemplateSignerRole> signerRoles, List<string> signatureRequestCc, List<PredefinedField> predefinedFields, List<TemplateVersion> versions, bool overrideAccountExpiry, string name = default, string description = default, TemplateDocument document = default, string parentFolderId = default, string latestVersion = default, DateTime? versionPublishedAt = default, DateTime? lastChangedAt = default, TemplatePageList pageList = default, string varVersion = default, AiFieldNamingLanguage? aiFieldNamingLanguage = default, string redirectUrl = default, SignatureRequestEmailAttachments? signatureRequestEmailAttachments = default, string signatureRequestFromAddress = default, string signatureRequestFromName = default, string signatureRequestReplyTo = default, string signatureRequestSigningUrl = default, string successTitle = default, string successMessage = default, TemplateActor lastChangedBy = default, Dictionary<string, Object> predefinedFieldsSampleData = default, string html = default, string scss = default, string headerHtml = default, string footerHtml = default, HtmlEngineOptions htmlEngineOptions = default, bool? htmlEscapeData = default, bool? markdown = default, TemplateHTMLEngine? htmlEngine = default, Dictionary<string, Object> layout = default, string embedEditToken = default)
         {
             Id = id;
             TemplateType = templateType;
@@ -150,6 +153,7 @@ namespace DocSpring.Client.Model
             LatestVersion = latestVersion;
             VersionPublishedAt = versionPublishedAt;
             LastChangedAt = lastChangedAt;
+            PageList = pageList;
             VarVersion = varVersion;
             AiFieldNamingLanguage = aiFieldNamingLanguage;
             RedirectUrl = redirectUrl;
@@ -168,6 +172,8 @@ namespace DocSpring.Client.Model
             FooterHtml = footerHtml;
             HtmlEngineOptions = htmlEngineOptions;
             HtmlEscapeData = htmlEscapeData;
+            Markdown = markdown;
+            HtmlEngine = htmlEngine;
             Layout = layout;
             EmbedEditToken = embedEditToken;
             OnCreated();
@@ -216,6 +222,13 @@ namespace DocSpring.Client.Model
         /// <value>How DocSpring&#39;s completed emails send the signed PDF to your signers and CCs: &#x60;attachment&#x60; (attached, or a download link when it&#39;s too big to attach) or &#x60;link&#x60; (a download link). Null uses your account&#39;s rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.</value>
         [JsonPropertyName("signature_request_email_attachments")]
         public SignatureRequestEmailAttachments? SignatureRequestEmailAttachments { get; set; }
+
+        /// <summary>
+        /// What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.
+        /// </summary>
+        /// <value>What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.</value>
+        [JsonPropertyName("html_engine")]
+        public TemplateHTMLEngine? HtmlEngine { get; set; }
 
         /// <summary>
         /// The template&#39;s ID.
@@ -525,6 +538,13 @@ namespace DocSpring.Client.Model
         public DateTime? LastChangedAt { get; set; }
 
         /// <summary>
+        /// A PDF template&#39;s pages in the order its generated PDFs have them, when they&#39;ve been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF&#39;s pages in order, and for other templates. Setting it to null puts the PDF&#39;s pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page&#39;s fields are kept, and left out of the template&#39;s fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of &#x60;pages&#x60;), but not removed from &#x60;blank_pages&#x60;.
+        /// </summary>
+        /// <value>A PDF template&#39;s pages in the order its generated PDFs have them, when they&#39;ve been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF&#39;s pages in order, and for other templates. Setting it to null puts the PDF&#39;s pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page&#39;s fields are kept, and left out of the template&#39;s fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of &#x60;pages&#x60;), but not removed from &#x60;blank_pages&#x60;.</value>
+        [JsonPropertyName("page_list")]
+        public TemplatePageList PageList { get; set; }
+
+        /// <summary>
         /// The published version this is, such as &#x60;1.2.0&#x60;. Null for the draft.
         /// </summary>
         /// <value>The published version this is, such as &#x60;1.2.0&#x60;. Null for the draft.</value>
@@ -630,11 +650,18 @@ namespace DocSpring.Client.Model
         public HtmlEngineOptions HtmlEngineOptions { get; set; }
 
         /// <summary>
-        /// Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+        /// Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
         /// </summary>
-        /// <value>Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.</value>
+        /// <value>Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.</value>
         [JsonPropertyName("html_escape_data")]
         public bool? HtmlEscapeData { get; set; }
+
+        /// <summary>
+        /// Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.
+        /// </summary>
+        /// <value>Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.</value>
+        [JsonPropertyName("markdown")]
+        public bool? Markdown { get; set; }
 
         /// <summary>
         /// A page design&#39;s layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
@@ -712,6 +739,7 @@ namespace DocSpring.Client.Model
             sb.Append("  LatestVersion: ").Append(LatestVersion).Append("\n");
             sb.Append("  VersionPublishedAt: ").Append(VersionPublishedAt).Append("\n");
             sb.Append("  LastChangedAt: ").Append(LastChangedAt).Append("\n");
+            sb.Append("  PageList: ").Append(PageList).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  AiFieldNamingLanguage: ").Append(AiFieldNamingLanguage).Append("\n");
             sb.Append("  RedirectUrl: ").Append(RedirectUrl).Append("\n");
@@ -730,6 +758,8 @@ namespace DocSpring.Client.Model
             sb.Append("  FooterHtml: ").Append(FooterHtml).Append("\n");
             sb.Append("  HtmlEngineOptions: ").Append(HtmlEngineOptions).Append("\n");
             sb.Append("  HtmlEscapeData: ").Append(HtmlEscapeData).Append("\n");
+            sb.Append("  Markdown: ").Append(Markdown).Append("\n");
+            sb.Append("  HtmlEngine: ").Append(HtmlEngine).Append("\n");
             sb.Append("  Layout: ").Append(Layout).Append("\n");
             sb.Append("  EmbedEditToken: ").Append(EmbedEditToken).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -848,6 +878,7 @@ namespace DocSpring.Client.Model
             Option<string> latestVersion = default;
             Option<DateTime?> versionPublishedAt = default;
             Option<DateTime?> lastChangedAt = default;
+            Option<TemplatePageList> pageList = default;
             Option<string> varVersion = default;
             Option<AiFieldNamingLanguage?> aiFieldNamingLanguage = default;
             Option<string> redirectUrl = default;
@@ -866,6 +897,8 @@ namespace DocSpring.Client.Model
             Option<string> footerHtml = default;
             Option<HtmlEngineOptions> htmlEngineOptions = default;
             Option<bool?> htmlEscapeData = default;
+            Option<bool?> markdown = default;
+            Option<TemplateHTMLEngine?> htmlEngine = default;
             Option<Dictionary<string, Object>> layout = default;
             Option<string> embedEditToken = default;
 
@@ -1028,6 +1061,9 @@ namespace DocSpring.Client.Model
                         case "last_changed_at":
                             lastChangedAt = new Option<DateTime?>(JsonSerializer.Deserialize<DateTime?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "page_list":
+                            pageList = new Option<TemplatePageList>(JsonSerializer.Deserialize<TemplatePageList>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "version":
                             varVersion = new Option<string>(utf8JsonReader.GetString());
                             break;
@@ -1081,6 +1117,12 @@ namespace DocSpring.Client.Model
                             break;
                         case "html_escape_data":
                             htmlEscapeData = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "markdown":
+                            markdown = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "html_engine":
+                            htmlEngine = new Option<TemplateHTMLEngine?>(JsonSerializer.Deserialize<TemplateHTMLEngine?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "layout":
                             layout = new Option<Dictionary<string, Object>>(JsonSerializer.Deserialize<Dictionary<string, Object>>(ref utf8JsonReader, jsonSerializerOptions));
@@ -1238,6 +1280,9 @@ namespace DocSpring.Client.Model
             if (!lastChangedAt.IsSet)
                 throw new JsonException("Property is required for class Template: last_changed_at.");
 
+            if (!pageList.IsSet)
+                throw new JsonException("Property is required for class Template: page_list.");
+
             if (!varVersion.IsSet)
                 throw new JsonException("Property is required for class Template: version.");
 
@@ -1291,6 +1336,12 @@ namespace DocSpring.Client.Model
 
             if (!htmlEscapeData.IsSet)
                 throw new JsonException("Property is required for class Template: html_escape_data.");
+
+            if (!markdown.IsSet)
+                throw new JsonException("Property is required for class Template: markdown.");
+
+            if (!htmlEngine.IsSet)
+                throw new JsonException("Property is required for class Template: html_engine.");
 
             if (!layout.IsSet)
                 throw new JsonException("Property is required for class Template: layout.");
@@ -1421,7 +1472,7 @@ namespace DocSpring.Client.Model
             if (overrideAccountExpiry.IsSet && overrideAccountExpiry.Value == null)
                 throw new JsonException("Property is not nullable for class Template: override_account_expiry.");
 
-            return new Template(id.Value, templateType.Value.Value, outputFormat.Value.Value, ready.Value.Value, path.Value, locked.Value.Value, createdAt.Value.Value, updatedAt.Value.Value, addSignatureRequestSubmissionIdFooters.Value.Value, allowAdditionalProperties.Value.Value, allowSkippingOptionalFields.Value.Value, continueBeforeOptionalFields.Value.Value, defaultFormMode.Value.Value, editableSubmissions.Value.Value, embedDomains.Value, embedEditAllowSettings.Value.Value, embedEditAllowVersioning.Value.Value, embedEditAllowDocumentReplacement.Value.Value, encryptPdfs.Value.Value, hasEncryptPdfsPassword.Value.Value, expireSubmissions.Value.Value, expireAfter.Value.Value, expirationInterval.Value.Value, mergeAuditTrailPdf.Value.Value, parseDatesUsingTemplateDateFormat.Value.Value, publicSubmissions.Value.Value, publicWebForm.Value.Value, signatureRequestIncludeSigningToken.Value.Value, signatureRequestNotificationEmails.Value, showFillAgainButton.Value.Value, formSectionsInOrder.Value.Value, hasSlackWebhookUrl.Value.Value, defaults.Value, fieldDependencies.Value, fieldGroups.Value, formSections.Value, signerRoles.Value, signatureRequestCc.Value, predefinedFields.Value, versions.Value, overrideAccountExpiry.Value.Value, name.Value, description.Value, document.Value, parentFolderId.Value, latestVersion.Value, versionPublishedAt.Value, lastChangedAt.Value, varVersion.Value, aiFieldNamingLanguage.Value, redirectUrl.Value, signatureRequestEmailAttachments.Value, signatureRequestFromAddress.Value, signatureRequestFromName.Value, signatureRequestReplyTo.Value, signatureRequestSigningUrl.Value, successTitle.Value, successMessage.Value, lastChangedBy.Value, predefinedFieldsSampleData.Value, html.Value, scss.Value, headerHtml.Value, footerHtml.Value, htmlEngineOptions.Value, htmlEscapeData.Value, layout.Value, embedEditToken.Value);
+            return new Template(id.Value, templateType.Value.Value, outputFormat.Value.Value, ready.Value.Value, path.Value, locked.Value.Value, createdAt.Value.Value, updatedAt.Value.Value, addSignatureRequestSubmissionIdFooters.Value.Value, allowAdditionalProperties.Value.Value, allowSkippingOptionalFields.Value.Value, continueBeforeOptionalFields.Value.Value, defaultFormMode.Value.Value, editableSubmissions.Value.Value, embedDomains.Value, embedEditAllowSettings.Value.Value, embedEditAllowVersioning.Value.Value, embedEditAllowDocumentReplacement.Value.Value, encryptPdfs.Value.Value, hasEncryptPdfsPassword.Value.Value, expireSubmissions.Value.Value, expireAfter.Value.Value, expirationInterval.Value.Value, mergeAuditTrailPdf.Value.Value, parseDatesUsingTemplateDateFormat.Value.Value, publicSubmissions.Value.Value, publicWebForm.Value.Value, signatureRequestIncludeSigningToken.Value.Value, signatureRequestNotificationEmails.Value, showFillAgainButton.Value.Value, formSectionsInOrder.Value.Value, hasSlackWebhookUrl.Value.Value, defaults.Value, fieldDependencies.Value, fieldGroups.Value, formSections.Value, signerRoles.Value, signatureRequestCc.Value, predefinedFields.Value, versions.Value, overrideAccountExpiry.Value.Value, name.Value, description.Value, document.Value, parentFolderId.Value, latestVersion.Value, versionPublishedAt.Value, lastChangedAt.Value, pageList.Value, varVersion.Value, aiFieldNamingLanguage.Value, redirectUrl.Value, signatureRequestEmailAttachments.Value, signatureRequestFromAddress.Value, signatureRequestFromName.Value, signatureRequestReplyTo.Value, signatureRequestSigningUrl.Value, successTitle.Value, successMessage.Value, lastChangedBy.Value, predefinedFieldsSampleData.Value, html.Value, scss.Value, headerHtml.Value, footerHtml.Value, htmlEngineOptions.Value, htmlEscapeData.Value, markdown.Value, htmlEngine.Value, layout.Value, embedEditToken.Value);
         }
 
         /// <summary>
@@ -1569,6 +1620,13 @@ namespace DocSpring.Client.Model
             else
                 writer.WriteNull("last_changed_at");
 
+            if (template.PageList != null)
+            {
+                writer.WritePropertyName("page_list");
+                JsonSerializer.Serialize(writer, template.PageList, jsonSerializerOptions);
+            }
+            else
+                writer.WriteNull("page_list");
             if (template.VarVersion != null)
                 writer.WriteString("version", template.VarVersion);
             else
@@ -1676,6 +1734,22 @@ namespace DocSpring.Client.Model
                 writer.WriteBoolean("html_escape_data", template.HtmlEscapeData.Value);
             else
                 writer.WriteNull("html_escape_data");
+
+            if (template.Markdown != null)
+                writer.WriteBoolean("markdown", template.Markdown.Value);
+            else
+                writer.WriteNull("markdown");
+
+            if (template.HtmlEngine == null)
+                writer.WriteNull("html_engine");
+            else
+            {
+                var htmlEngineRawValue = TemplateHTMLEngineValueConverter.ToJsonValue(template.HtmlEngine.Value);
+                if (htmlEngineRawValue != null)
+                    writer.WriteString("html_engine", htmlEngineRawValue);
+                else
+                    writer.WriteNull("html_engine");
+            }
 
             if (template.Layout != null)
             {

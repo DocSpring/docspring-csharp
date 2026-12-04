@@ -94,6 +94,16 @@ namespace DocSpring.Client.Model
         public static WebhookEventType CombinedPdfFailed { get; } = new WebhookEventType("combined_pdf.failed");
 
         /// <summary>
+        /// job.processed
+        /// </summary>
+        public static WebhookEventType JobProcessed { get; } = new WebhookEventType("job.processed");
+
+        /// <summary>
+        /// job.failed
+        /// </summary>
+        public static WebhookEventType JobFailed { get; } = new WebhookEventType("job.failed");
+
+        /// <summary>
         /// submission_batch.processed
         /// </summary>
         public static WebhookEventType SubmissionBatchProcessed { get; } = new WebhookEventType("submission_batch.processed");
@@ -127,6 +137,11 @@ namespace DocSpring.Client.Model
         /// combined_pdf.expired
         /// </summary>
         public static WebhookEventType CombinedPdfExpired { get; } = new WebhookEventType("combined_pdf.expired");
+
+        /// <summary>
+        /// job.expired
+        /// </summary>
+        public static WebhookEventType JobExpired { get; } = new WebhookEventType("job.expired");
 
         /// <summary>
         /// template.created
@@ -181,7 +196,7 @@ namespace DocSpring.Client.Model
         /// <summary>
         /// The values this client knows
         /// </summary>
-        public static IReadOnlyList<WebhookEventType> Values { get; } = new[] { SubmissionProcessed, SubmissionFailed, SubmissionDeclined, SignatureRequestSent, SignatureRequestViewed, SignatureRequestCompleted, SignatureRequestDeclined, SignatureRequestEmailBounced, CombinedPdfProcessed, CombinedPdfFailed, SubmissionBatchProcessed, SubmissionBatchFailed, SubmissionCreated, SubmissionUpdated, SubmissionExpired, SignatureRequestUpdated, CombinedPdfExpired, TemplateCreated, TemplateUpdated, TemplateDeleted, WebhookCreated, WebhookUpdated, WebhookDeleted, CustomFileCreated, FolderCreated, FolderUpdated, FolderDeleted };
+        public static IReadOnlyList<WebhookEventType> Values { get; } = new[] { SubmissionProcessed, SubmissionFailed, SubmissionDeclined, SignatureRequestSent, SignatureRequestViewed, SignatureRequestCompleted, SignatureRequestDeclined, SignatureRequestEmailBounced, CombinedPdfProcessed, CombinedPdfFailed, JobProcessed, JobFailed, SubmissionBatchProcessed, SubmissionBatchFailed, SubmissionCreated, SubmissionUpdated, SubmissionExpired, SignatureRequestUpdated, CombinedPdfExpired, JobExpired, TemplateCreated, TemplateUpdated, TemplateDeleted, WebhookCreated, WebhookUpdated, WebhookDeleted, CustomFileCreated, FolderCreated, FolderUpdated, FolderDeleted };
 
         /// <summary>
         /// Whether the value is one this client knows: a newer API can return values added after it was released

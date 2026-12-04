@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Filename** | **string** | The file's name. Null until a `document_url` has been downloaded or an OpenDocument file converted. | 
 **ErrorMessage** | **string** | Why the PDF couldn't be processed, or the document downloaded or converted, and how to fix it. Null unless `state` is an error. | 
 **Md5** | **string** | The MD5 hash of the PDF. Null for a Word document. | 
-**PageDimensions** | **List&lt;List&lt;decimal&gt;&gt;** | Each page's width and height in PDF points. Null until the PDF has been processed. | 
+**PageDimensions** | **List&lt;List&lt;decimal&gt;&gt;** | The width and height in PDF points of each page of the PDF, in the PDF's own order: with a `page_list`, page 1 of the generated PDFs is the page `page_list.pages[0]` names. Null until the PDF has been processed. | 
 **HasFillableFields** | **bool** | Whether the PDF has fillable form fields. Null until DocSpring has read the PDF, and for a Word document. | 
 **FieldLogicStatus** | **TemplateFieldLogicStatus** | AI field setup's last step, which reads the whole form once every page is done and can still rename fields and add conditional logic and required fields: `pending` or `processing` until it finishes, then `processed`, `failed` or `skipped`. Null until every page is done, and when there's no logic step to run (`field_logic` is `none`, or the PDF has no fields). Null for a Word document. | 
 **DownloadUrl** | **string** | A temporary link to download the PDF. Null for a Word document (use `permanent_url`). | 

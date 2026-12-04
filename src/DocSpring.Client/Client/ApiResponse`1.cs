@@ -278,26 +278,6 @@ namespace DocSpring.Client.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
-    public interface IUnauthorized<TType> : IApiResponse
-    {
-        /// <summary>
-        /// Deserializes the response if the response is Unauthorized
-        /// </summary>
-        /// <returns></returns>
-        TType Unauthorized();
-
-        /// <summary>
-        /// Returns true if the response is Unauthorized and the deserialized response is not null
-        /// </summary>
-        /// <param name="result"></param>
-        /// <returns></returns>
-        bool TryUnauthorized(out TType result);
-    }
-
-    /// <summary>
-    /// An interface for responses of type 
-    /// </summary>
-    /// <typeparam name="TType"></typeparam>
     public interface IForbidden<TType> : IApiResponse
     {
         /// <summary>
@@ -312,6 +292,26 @@ namespace DocSpring.Client.Client
         /// <param name="result"></param>
         /// <returns></returns>
         bool TryForbidden(out TType result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IUnauthorized<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        TType Unauthorized();
+
+        /// <summary>
+        /// Returns true if the response is Unauthorized and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryUnauthorized(out TType result);
     }
 
     /// <summary>

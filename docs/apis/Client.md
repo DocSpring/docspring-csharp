@@ -4,8 +4,10 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**AddPageNumbers**](Client.md#addpagenumbers) | **POST** /jobs/add_page_numbers | Add page numbers |
 | [**AddTemplateFields**](Client.md#addtemplatefields) | **POST** /templates/{template_id}/fields | Add fields to a template |
 | [**AskSupportHelp**](Client.md#asksupporthelp) | **POST** /support/help | Ask for help |
+| [**CompressPdf**](Client.md#compresspdf) | **POST** /jobs/compress_pdf | Compress a PDF |
 | [**CopyTemplate**](Client.md#copytemplate) | **POST** /templates/{template_id}/copy | Copy a template |
 | [**CreateAccountEmailAction**](Client.md#createaccountemailaction) | **POST** /email_actions | Create an account email action |
 | [**CreateCombinedPdf**](Client.md#createcombinedpdf) | **POST** /combined_pdfs | Combine PDFs |
@@ -20,16 +22,21 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**CreateTemplate**](Client.md#createtemplate) | **POST** /templates | Create a template |
 | [**CreateTemplatePreview**](Client.md#createtemplatepreview) | **POST** /templates/{template_id}/previews | Preview a template with data |
 | [**CreateWebhook**](Client.md#createwebhook) | **POST** /webhooks | Create a webhook |
+| [**DecryptPdf**](Client.md#decryptpdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF |
 | [**DeleteAccountEmailAction**](Client.md#deleteaccountemailaction) | **DELETE** /email_actions/{email_action_id} | Delete an account email action |
 | [**DeleteCustomFile**](Client.md#deletecustomfile) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file |
 | [**DeleteEmailAction**](Client.md#deleteemailaction) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action |
 | [**DeleteEmailActionCustomization**](Client.md#deleteemailactioncustomization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization |
 | [**DeleteEmailDomain**](Client.md#deleteemaildomain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain |
 | [**DeleteFolder**](Client.md#deletefolder) | **DELETE** /folders/{folder_id} | Delete a folder |
+| [**DeleteJob**](Client.md#deletejob) | **DELETE** /jobs/{job_id} | Delete a job |
 | [**DeleteTemplate**](Client.md#deletetemplate) | **DELETE** /templates/{template_id} | Delete a template |
 | [**DeleteWebhook**](Client.md#deletewebhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook |
+| [**EncryptPdf**](Client.md#encryptpdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF |
 | [**ExpireCombinedPdf**](Client.md#expirecombinedpdf) | **DELETE** /combined_pdfs/{combined_pdf_id} | Expire a combined PDF |
 | [**ExpireSubmission**](Client.md#expiresubmission) | **DELETE** /submissions/{submission_id} | Expire a submission |
+| [**ExtractPages**](Client.md#extractpages) | **POST** /jobs/extract_pages | Extract pages from a PDF |
+| [**FlattenPdf**](Client.md#flattenpdf) | **POST** /jobs/flatten_pdf | Flatten a PDF |
 | [**GenerateSubmissionFiles**](Client.md#generatesubmissionfiles) | **POST** /submissions/{submission_id}/generate_files | Generate more files |
 | [**GenerateSubmissionPreview**](Client.md#generatesubmissionpreview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF |
 | [**GetAccountEmailAction**](Client.md#getaccountemailaction) | **GET** /email_actions/{email_action_id} | Get an account email action |
@@ -38,6 +45,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**GetEmailAction**](Client.md#getemailaction) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action |
 | [**GetEmailDomain**](Client.md#getemaildomain) | **GET** /email_domains/{email_domain_id} | Get an email domain |
 | [**GetFolder**](Client.md#getfolder) | **GET** /folders/{folder_id} | Get a folder |
+| [**GetJob**](Client.md#getjob) | **GET** /jobs/{job_id} | Get a job |
 | [**GetPresignUrl**](Client.md#getpresignurl) | **GET** /uploads/presign | Get a presigned URL to upload a file |
 | [**GetSignatureRequest**](Client.md#getsignaturerequest) | **GET** /signature_requests/{signature_request_id} | Get a signature request |
 | [**GetSubmission**](Client.md#getsubmission) | **GET** /submissions/{submission_id} | Get a submission |
@@ -51,30 +59,38 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**GetTemplatePreview**](Client.md#gettemplatepreview) | **GET** /templates/{template_id}/previews/{preview_id} | Get a template preview |
 | [**GetTemplateSchema**](Client.md#gettemplateschema) | **GET** /templates/{template_id}/schema | Get the JSON Schema of a template's submission data |
 | [**GetWebhook**](Client.md#getwebhook) | **GET** /webhooks/{webhook_id} | Get a webhook |
+| [**HtmlToPdf**](Client.md#htmltopdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF |
+| [**ImagesToPdf**](Client.md#imagestopdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF |
 | [**ListAccountEmailActions**](Client.md#listaccountemailactions) | **GET** /email_actions | List account email actions |
 | [**ListCombinedPdfs**](Client.md#listcombinedpdfs) | **GET** /combined_pdfs | List combined PDFs |
 | [**ListCustomFiles**](Client.md#listcustomfiles) | **GET** /custom_files | List custom files |
 | [**ListEmailActions**](Client.md#listemailactions) | **GET** /templates/{template_id}/email_actions | List email actions |
 | [**ListEmailDomains**](Client.md#listemaildomains) | **GET** /email_domains | List email domains |
 | [**ListFolders**](Client.md#listfolders) | **GET** /folders | List folders |
+| [**ListJobs**](Client.md#listjobs) | **GET** /jobs | List jobs |
 | [**ListSubmissions**](Client.md#listsubmissions) | **GET** /submissions | List submissions |
 | [**ListSupportTickets**](Client.md#listsupporttickets) | **GET** /support/tickets | List support tickets |
 | [**ListTemplateFields**](Client.md#listtemplatefields) | **GET** /templates/{template_id}/fields | List a template's fields |
 | [**ListTemplateSubmissions**](Client.md#listtemplatesubmissions) | **GET** /templates/{template_id}/submissions | List a template's submissions |
 | [**ListTemplates**](Client.md#listtemplates) | **GET** /templates | List templates |
 | [**ListWebhooks**](Client.md#listwebhooks) | **GET** /webhooks | List webhooks |
+| [**MarkdownToPdf**](Client.md#markdowntopdf) | **POST** /jobs/markdown_to_pdf | Convert Markdown to a PDF |
 | [**MoveFolder**](Client.md#movefolder) | **POST** /folders/{folder_id}/move | Move a folder |
 | [**MoveTemplate**](Client.md#movetemplate) | **POST** /templates/{template_id}/move | Move a template to a folder |
 | [**OpenSupportTicket**](Client.md#opensupportticket) | **POST** /support/tickets | Open a support ticket |
+| [**PdfToImages**](Client.md#pdftoimages) | **POST** /jobs/pdf_to_images | Render PDF pages as images |
+| [**PdfToText**](Client.md#pdftotext) | **POST** /jobs/pdf_to_text | Extract text from a PDF |
 | [**PublishTemplateVersion**](Client.md#publishtemplateversion) | **POST** /templates/{template_id}/publish_version | Publish a template version |
 | [**RemoveTemplateFields**](Client.md#removetemplatefields) | **POST** /templates/{template_id}/fields/remove | Remove fields from a template |
 | [**RenameFolder**](Client.md#renamefolder) | **POST** /folders/{folder_id}/rename | Rename a folder |
 | [**ReorderTemplateFields**](Client.md#reordertemplatefields) | **POST** /templates/{template_id}/fields/reorder | Reorder a template's fields |
 | [**ReplyToSupportTicket**](Client.md#replytosupportticket) | **POST** /support/tickets/{ticket_id}/replies | Reply to a support ticket |
 | [**RestoreTemplateVersion**](Client.md#restoretemplateversion) | **POST** /templates/{template_id}/restore_version | Restore a template version |
+| [**RotatePages**](Client.md#rotatepages) | **POST** /jobs/rotate_pages | Rotate pages |
 | [**SendAccountEmailActionTestEmail**](Client.md#sendaccountemailactiontestemail) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action |
 | [**SendEmailActionTestEmail**](Client.md#sendemailactiontestemail) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email |
 | [**SendSupportFeedback**](Client.md#sendsupportfeedback) | **POST** /support/feedback | Send feedback |
+| [**SplitPdf**](Client.md#splitpdf) | **POST** /jobs/split_pdf | Split a PDF |
 | [**TestAuthentication**](Client.md#testauthentication) | **GET** /authentication | Test authentication |
 | [**UpdateAccountEmailAction**](Client.md#updateaccountemailaction) | **PUT** /email_actions/{email_action_id} | Update an account email action |
 | [**UpdateEmailAction**](Client.md#updateemailaction) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action |
@@ -88,6 +104,51 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**UploadTemplateDocument**](Client.md#uploadtemplatedocument) | **PUT** /templates/{template_id}/document/upload | Replace a template's document with an uploaded file |
 | [**ValidateSubmission**](Client.md#validatesubmission) | **POST** /templates/{template_id}/submissions/validate | Check a submission without creating it |
 | [**VerifyEmailDomain**](Client.md#verifyemaildomain) | **POST** /email_domains/{email_domain_id}/verify | Verify an email domain |
+| [**WatermarkPdf**](Client.md#watermarkpdf) | **POST** /jobs/watermark_pdf | Watermark a PDF |
+
+<a id="addpagenumbers"></a>
+# **AddPageNumbers**
+> Job AddPageNumbers (AddPageNumbersRequest body, bool wait = null, string idempotencyKey = null)
+
+Add page numbers
+
+Numbers the pages with a label such as "Page 2 of 9", where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**AddPageNumbersRequest**](AddPageNumbersRequest.md) | The PDF, and where to put the page numbers. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
 <a id="addtemplatefields"></a>
 # **AddTemplateFields**
@@ -138,7 +199,7 @@ Adds fields to a template's draft and returns all of its fields. Publish a versi
 
 Ask for help
 
-Asks DocSpring's AI help a question, and answers it at once from DocSpring's documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).  It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
+Asks DocSpring's AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what's planned. It knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`). For a follow-up, send the questions and answers so far as `conversation`.  Tokens and keys it recognises, and the values of a submission's `data` object, are removed from the question before it's stored or answered. It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
 
 
 ### Parameters
@@ -170,6 +231,50 @@ Asks DocSpring's AI help a question, and answers it at once from DocSpring's doc
 | **422** | question too short |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 | **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's support_help_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="compresspdf"></a>
+# **CompressPdf**
+> Job CompressPdf (CompressPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Compress a PDF
+
+Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**CompressPdfRequest**](CompressPdfRequest.md) | The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
@@ -773,6 +878,50 @@ Creates a webhook that sends a POST request to your endpoint whenever a subscrib
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="decryptpdf"></a>
+# **DecryptPdf**
+> Job DecryptPdf (DecryptPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Decrypt a PDF
+
+Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**DecryptPdfRequest**](DecryptPdfRequest.md) | The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="deleteaccountemailaction"></a>
 # **DeleteAccountEmailAction**
 > EmailAction DeleteAccountEmailAction (string emailActionId, string idempotencyKey = null)
@@ -1015,6 +1164,47 @@ Deletes an empty folder and returns it. A folder that still has templates or fol
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="deletejob"></a>
+# **DeleteJob**
+> Job DeleteJob (string jobId, string idempotencyKey = null)
+
+Delete a job
+
+Deletes a job's files now, instead of when it expires, and returns the expired job. A job that hasn't finished is cancelled: it fails with an `error_message` saying it was deleted, and isn't charged.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **jobId** | **string** | The job's ID. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | job deleted |  -  |
+| **403** | test API token |  -  |
+| **404** | job not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="deletetemplate"></a>
 # **DeleteTemplate**
 > Template DeleteTemplate (string templateId, string version = null, string idempotencyKey = null)
@@ -1098,6 +1288,50 @@ Deletes a webhook so it stops receiving events, and returns it.
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="encryptpdf"></a>
+# **EncryptPdf**
+> Job EncryptPdf (EncryptPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Encrypt a PDF
+
+Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job's `options`.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**EncryptPdfRequest**](EncryptPdfRequest.md) | The PDF, and the passwords and permissions to encrypt it with (AES-256). |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="expirecombinedpdf"></a>
 # **ExpireCombinedPdf**
 > CombinedPdf ExpireCombinedPdf (string combinedPdfId, string idempotencyKey = null)
@@ -1177,6 +1411,94 @@ Deletes a submission's data and files now, along with any signature requests and
 | **404** | submission not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="extractpages"></a>
+# **ExtractPages**
+> Job ExtractPages (ExtractPagesRequest body, bool wait = null, string idempotencyKey = null)
+
+Extract pages from a PDF
+
+Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**ExtractPagesRequest**](ExtractPagesRequest.md) | The PDF, and the pages to put in the new one. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="flattenpdf"></a>
+# **FlattenPdf**
+> Job FlattenPdf (FlattenPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Flatten a PDF
+
+Draws a PDF's form fields and annotations into its pages, so they can't be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**FlattenPdfRequest**](FlattenPdfRequest.md) | The PDF whose form fields and annotations become part of its pages, so they can't be changed. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
@@ -1496,6 +1818,45 @@ Returns a folder.
 |-------------|-------------|------------------|
 | **200** | folder found |  -  |
 | **404** | folder not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="getjob"></a>
+# **GetJob**
+> Job GetJob (string jobId)
+
+Get a job
+
+Returns a job, with temporary links to download the files it made once it has run.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **jobId** | **string** | The job's ID. |  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | job |  -  |
+| **404** | job not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -1862,7 +2223,7 @@ Generates types for a template's submission data in TypeScript, JavaScript, Ruby
 
 Get images of a template's pages
 
-Returns a JPEG image of each page of a PDF template's PDF, with temporary links to download them: the draft's PDF, or a published version's. Use them to see the pages that fields are placed on. 
+Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft's pages, or a published version's. Use them to see the pages that fields are placed on. They're the pages the template's generated PDFs have, in their order (its `page_list`). 
 
 
 ### Parameters
@@ -2012,6 +2373,94 @@ Returns a webhook.
 | **404** | webhook not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="htmltopdf"></a>
+# **HtmlToPdf**
+> Job HtmlToPdf (HTMLToPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Convert HTML to a PDF
+
+Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring's Standard engine converts it, which doesn't run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**HTMLToPdfRequest**](HTMLToPdfRequest.md) | A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid document or page |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="imagestopdf"></a>
+# **ImagesToPdf**
+> Job ImagesToPdf (ImagesToPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Convert images to a PDF
+
+Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**ImagesToPdfRequest**](ImagesToPdfRequest.md) | The PNG and JPEG images, one per page, in order. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
@@ -2250,6 +2699,46 @@ Returns the folders in your account, newest first, one page at a time. Pass `par
 |-------------|-------------|------------------|
 | **200** | folders in a folder |  -  |
 | **422** | invalid query parameters |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="listjobs"></a>
+# **ListJobs**
+> JobList ListJobs (JobOperationFilter operation = null, int limit = null, string cursor = null)
+
+List jobs
+
+Returns the jobs in your account, newest first, one page at a time. Filter them by tool with `operation`.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **operation** | **JobOperationFilter** | Only list jobs that ran this tool. | [optional]  |
+| **limit** | **int** | How many items to return (1-100, default 50). | [optional] [default to 50] |
+| **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional]  |
+
+### Return type
+
+[**JobList**](JobList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | jobs |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -2520,6 +3009,50 @@ Returns the webhooks in your account, newest first, one page at a time. Filter t
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="markdowntopdf"></a>
+# **MarkdownToPdf**
+> Job MarkdownToPdf (MarkdownToPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Convert Markdown to a PDF
+
+Converts GitHub Flavored Markdown to PDF with DocSpring's stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**MarkdownToPdfRequest**](MarkdownToPdfRequest.md) | Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid document or page |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="movefolder"></a>
 # **MoveFolder**
 > Folder MoveFolder (string folderId, MoveFolderRequest body, string idempotencyKey = null)
@@ -2610,7 +3143,7 @@ Moves a template and all of its published versions to a folder, or to the root (
 
 Open a support ticket
 
-Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed from tickets and replies before they're stored. 
 
 
 ### Parameters
@@ -2641,6 +3174,94 @@ Opens a support ticket with the DocSpring team, for when you're blocked, got a w
 | **422** | ticket without a title |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="pdftoimages"></a>
+# **PdfToImages**
+> Job PdfToImages (PDFToImagesRequest body, bool wait = null, string idempotencyKey = null)
+
+Render PDF pages as images
+
+Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**PDFToImagesRequest**](PDFToImagesRequest.md) | The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="pdftotext"></a>
+# **PdfToText**
+> Job PdfToText (PDFToTextRequest body, bool wait = null, string idempotencyKey = null)
+
+Extract text from a PDF
+
+Extracts a PDF's text into a .txt file, in reading order. Scanned pages have no text (there's no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**PDFToTextRequest**](PDFToTextRequest.md) | The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet). |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
@@ -2897,6 +3518,50 @@ Replaces the template's draft with a copy of one of its published versions. The 
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="rotatepages"></a>
+# **RotatePages**
+> Job RotatePages (RotatePagesRequest body, bool wait = null, string idempotencyKey = null)
+
+Rotate pages
+
+Turns pages by 90, 180 or 270 degrees, added to each page's own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**RotatePagesRequest**](RotatePagesRequest.md) | The PDF, and the pages to rotate. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="sendaccountemailactiontestemail"></a>
 # **SendAccountEmailActionTestEmail**
 > EmailActionTestEmail SendAccountEmailActionTestEmail (string emailActionId, SendAccountEmailActionTestEmailRequest body = null, string idempotencyKey = null)
@@ -2987,7 +3652,7 @@ Sends the email action's email to the API token's user only, with each field and
 
 Send feedback
 
-Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed before it's stored. 
 
 
 ### Parameters
@@ -3018,6 +3683,51 @@ Tells the DocSpring team about something that got in the way while the work stil
 | **422** | invalid feedback |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="splitpdf"></a>
+# **SplitPdf**
+> Job SplitPdf (SplitPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Split a PDF
+
+Splits a PDF into a file per page, a file every few pages (`pages_per_file`), or a file per range (`ranges`).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**SplitPdfRequest**](SplitPdfRequest.md) | The PDF to split, and where to split it. A job makes at most 100 files. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **409** | a request with the same Idempotency-Key is still being processed |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
@@ -3576,6 +4286,50 @@ Checks the email domain's DNS records now, instead of waiting for the next check
 | **200** | email domain verified |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="watermarkpdf"></a>
+# **WatermarkPdf**
+> Job WatermarkPdf (WatermarkPdfRequest body, bool wait = null, string idempotencyKey = null)
+
+Watermark a PDF
+
+Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**WatermarkPdfRequest**](WatermarkPdfRequest.md) | The PDF, and the text to put across its pages. |  |
+| **wait** | **bool** | Wait until the job has run before responding. Default true on sync.api hosts. | [optional]  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**Job**](Job.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | job created |  -  |
+| **422** | invalid inputs or options |  -  |
+| **402** | not enough credits |  -  |
+| **403** | an account on a legacy plan |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's job_id instead of sending the request again. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 

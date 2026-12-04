@@ -32,7 +32,7 @@ namespace DocSpring.Client.Model
         /// Initializes a new instance of the <see cref="Field" /> class.
         /// </summary>
         /// <param name="id">The field&#39;s ID, an integer that&#39;s unique within the template.</param>
-        /// <param name="page">The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page.</param>
+        /// <param name="page">The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page. Pages are counted as generated PDFs have them: with a &#x60;page_list&#x60; on the template, page 1 is the page &#x60;page_list.pages[0]&#x60; names, and the fields on deleted pages aren&#39;t listed.</param>
         /// <param name="type">The data type of the field&#39;s value: &#x60;string&#x60;, &#x60;number&#x60;, &#x60;boolean&#x60;, &#x60;date&#x60;, &#x60;address&#x60;, &#x60;country&#x60;, &#x60;email&#x60;, &#x60;url&#x60;, &#x60;image&#x60;, &#x60;signature&#x60;, &#x60;initials&#x60;, &#x60;barcode&#x60;, or &#x60;combined&#x60; (made from other fields&#39; values, never sent in submission data). It sets how the value is validated and which &#x60;display_type&#x60;s the field can use. &#x60;object&#x60; and &#x60;array&#x60; are the types of field groups (the template&#39;s &#x60;field_groups&#x60;), not of fields. Shared by every field with the same &#x60;name&#x60;.</param>
         /// <param name="static">The field prints fixed content, its &#x60;default&#x60;, instead of a value from submission data, and it&#39;s left out of the template&#39;s data schema and forms. Static check marks and shapes always print unless &#x60;hidden&#x60;, and a static number field&#39;s &#x60;default&#x60; can be a formula. Shared by every field with the same &#x60;name&#x60;.</param>
         /// <param name="editable">Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an &#x60;option_list&#x60; becomes a dropdown). A submission&#39;s &#x60;editable&#x60; option, when set, overrides this for every field. Shared by every field with the same &#x60;name&#x60;.</param>
@@ -348,9 +348,9 @@ namespace DocSpring.Client.Model
         public int Id { get; set; }
 
         /// <summary>
-        /// The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page.
+        /// The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page. Pages are counted as generated PDFs have them: with a &#x60;page_list&#x60; on the template, page 1 is the page &#x60;page_list.pages[0]&#x60; names, and the fields on deleted pages aren&#39;t listed.
         /// </summary>
-        /// <value>The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page.</value>
+        /// <value>The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page. Pages are counted as generated PDFs have them: with a &#x60;page_list&#x60; on the template, page 1 is the page &#x60;page_list.pages[0]&#x60; names, and the fields on deleted pages aren&#39;t listed.</value>
         [JsonPropertyName("page")]
         public int Page { get; set; }
 

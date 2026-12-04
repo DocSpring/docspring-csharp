@@ -164,10 +164,24 @@ namespace DocSpring.Client.Client
                 return GenerateFilesFormatValueConverter.ToJsonValue(generateFilesFormat);
             if (obj is GeneratedFileState generatedFileState)
                 return GeneratedFileStateValueConverter.ToJsonValue(generatedFileState);
+            if (obj is ImageFormat imageFormat)
+                return ImageFormatValueConverter.ToJsonValue(imageFormat);
             if (obj is ImageGravity imageGravity)
                 return ImageGravityValueConverter.ToJsonValue(imageGravity);
             if (obj is ImageScaleType imageScaleType)
                 return ImageScaleTypeValueConverter.ToJsonValue(imageScaleType);
+            if (obj is JobHtmlEngine jobHtmlEngine)
+                return JobHtmlEngineValueConverter.ToJsonValue(jobHtmlEngine);
+            if (obj is JobOperation jobOperation)
+                return JobOperationValueConverter.ToJsonValue(jobOperation);
+            if (obj is JobOperationFilter jobOperationFilter)
+                return JobOperationFilterValueConverter.ToJsonValue(jobOperationFilter);
+            if (obj is JobPageSize jobPageSize)
+                return JobPageSizeValueConverter.ToJsonValue(jobPageSize);
+            if (obj is JobSourceType jobSourceType)
+                return JobSourceTypeValueConverter.ToJsonValue(jobSourceType);
+            if (obj is JobState jobState)
+                return JobStateValueConverter.ToJsonValue(jobState);
             if (obj is ModelCodeLanguage modelCodeLanguage)
                 return ModelCodeLanguageValueConverter.ToJsonValue(modelCodeLanguage);
             if (obj is NumberConditionType numberConditionType)
@@ -178,6 +192,10 @@ namespace DocSpring.Client.Client
                 return OutputFormatValueConverter.ToJsonValue(outputFormat);
             if (obj is PageFormat pageFormat)
                 return PageFormatValueConverter.ToJsonValue(pageFormat);
+            if (obj is PageNumberPosition pageNumberPosition)
+                return PageNumberPositionValueConverter.ToJsonValue(pageNumberPosition);
+            if (obj is PageSize pageSize)
+                return PageSizeValueConverter.ToJsonValue(pageSize);
             if (obj is ShapeType shapeType)
                 return ShapeTypeValueConverter.ToJsonValue(shapeType);
             if (obj is SignatureRequestAuthSecondFactorType signatureRequestAuthSecondFactorType)
@@ -246,6 +264,8 @@ namespace DocSpring.Client.Client
                 return TemplateFieldLogicStatusValueConverter.ToJsonValue(templateFieldLogicStatus);
             if (obj is TemplateFormMode templateFormMode)
                 return TemplateFormModeValueConverter.ToJsonValue(templateFormMode);
+            if (obj is TemplateHTMLEngine templateHTMLEngine)
+                return TemplateHTMLEngineValueConverter.ToJsonValue(templateHTMLEngine);
             if (obj is TemplatePageAiError templatePageAiError)
                 return TemplatePageAiErrorValueConverter.ToJsonValue(templatePageAiError);
             if (obj is TemplatePageAiNamingStatus templatePageAiNamingStatus)
@@ -270,6 +290,8 @@ namespace DocSpring.Client.Client
                 return TypefaceValueConverter.ToJsonValue(typeface);
             if (obj is UploadMethod uploadMethod)
                 return UploadMethodValueConverter.ToJsonValue(uploadMethod);
+            if (obj is WatermarkLayer watermarkLayer)
+                return WatermarkLayerValueConverter.ToJsonValue(watermarkLayer);
             if (obj is WebhookEventType webhookEventType)
                 return WebhookEventTypeValueConverter.ToJsonValue(webhookEventType);
             if (obj is WebhookMode webhookMode)

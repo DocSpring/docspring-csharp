@@ -99,6 +99,15 @@ namespace DocSpring.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'PageList'
+        /// </summary>
+        [Fact]
+        public void PageListTest()
+        {
+            // TODO unit test for the property 'PageList'
+        }
+
+        /// <summary>
         /// Test the property 'AddSignatureRequestSubmissionIdFooters'
         /// </summary>
         [Fact]
@@ -519,6 +528,24 @@ namespace DocSpring.Client.Test.Model
         public void HtmlEscapeDataTest()
         {
             // TODO unit test for the property 'HtmlEscapeData'
+        }
+
+        /// <summary>
+        /// Test the property 'Markdown'
+        /// </summary>
+        [Fact]
+        public void MarkdownTest()
+        {
+            // TODO unit test for the property 'Markdown'
+        }
+
+        /// <summary>
+        /// Test the property 'HtmlEngine'
+        /// </summary>
+        [Fact]
+        public void HtmlEngineTest()
+        {
+            // TODO unit test for the property 'HtmlEngine'
         }
 
         /// <summary>

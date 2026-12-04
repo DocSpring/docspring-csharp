@@ -24,7 +24,7 @@ using DocSpring.Client.Client;
 namespace DocSpring.Client.Model
 {
     /// <summary>
-    /// An image of one page of a PDF, a PNG of a submission&#39;s page or a JPEG of a template&#39;s.
+    /// An image of one page of a PDF, a PNG of a submission&#39;s page or a JPEG of a template&#39;s. A blank page that was added to a template (its &#x60;page_list&#x60;) has no image file: it&#39;s a white page of this &#x60;width&#x60; and &#x60;height&#x60;.
     /// </summary>
     public partial class PageImage : IValidatableObject
     {
@@ -36,8 +36,8 @@ namespace DocSpring.Client.Model
         /// <param name="height">The image&#39;s height in pixels.</param>
         /// <param name="filename">The image&#39;s file name, such as &#x60;sub_123_page_1.png&#x60;.</param>
         /// <param name="contentType">The image&#39;s media type, &#x60;image/png&#x60; for a submission&#39;s pages or &#x60;image/jpeg&#x60; for a template&#39;s.</param>
-        /// <param name="size">The image&#39;s size in bytes.</param>
-        /// <param name="downloadUrl">A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions.</param>
+        /// <param name="size">The image&#39;s size in bytes. 0 for a template&#39;s blank page.</param>
+        /// <param name="downloadUrl">A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions, and so is a template&#39;s blank page&#39;s, which has no image file.</param>
         /// <param name="permanentUrl">A link to download a submission&#39;s image that doesn&#39;t expire: it redirects to a new temporary link. It needs your API token or a signed-in session, except for a submission of a template that makes its submissions public. Null for a template&#39;s page images.</param>
         /// <param name="sha256">The SHA-256 hash of the image. Null for a template&#39;s page images.</param>
         [JsonConstructor]
@@ -93,16 +93,16 @@ namespace DocSpring.Client.Model
         public string ContentType { get; set; }
 
         /// <summary>
-        /// The image&#39;s size in bytes.
+        /// The image&#39;s size in bytes. 0 for a template&#39;s blank page.
         /// </summary>
-        /// <value>The image&#39;s size in bytes.</value>
+        /// <value>The image&#39;s size in bytes. 0 for a template&#39;s blank page.</value>
         [JsonPropertyName("size")]
         public int Size { get; set; }
 
         /// <summary>
-        /// A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions.
+        /// A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions, and so is a template&#39;s blank page&#39;s, which has no image file.
         /// </summary>
-        /// <value>A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions.</value>
+        /// <value>A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions, and so is a template&#39;s blank page&#39;s, which has no image file.</value>
         [JsonPropertyName("download_url")]
         public string DownloadUrl { get; set; }
 

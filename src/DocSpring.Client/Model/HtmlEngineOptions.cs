@@ -34,7 +34,7 @@ namespace DocSpring.Client.Model
         /// <param name="format">The paper size. &#x60;Custom&#x60; uses &#x60;width&#x60; and &#x60;height&#x60;.</param>
         /// <param name="scale">How much to scale the page, from 0.1 to 2, such as &#x60;0.8&#x60;. &#x60;1&#x60; prints it at its normal size.</param>
         /// <param name="landscape">Print pages in landscape orientation.</param>
-        /// <param name="printBackground">Print background colors and images.</param>
+        /// <param name="printBackground">Print the background the template&#39;s CSS gives the whole page (on &#x60;html&#x60; or &#x60;body&#x60;), inside the page margins. Other elements&#39; backgrounds always print.</param>
         /// <param name="marginTop">The top margin, with a unit, such as &#x60;1in&#x60; or &#x60;20mm&#x60;. The top and bottom margins together must be less than the page&#39;s height.</param>
         /// <param name="marginBottom">The bottom margin, with a unit.</param>
         /// <param name="marginLeft">The left margin, with a unit. The left and right margins together must be less than the page&#39;s width.</param>
@@ -81,9 +81,9 @@ namespace DocSpring.Client.Model
         public bool Landscape { get; set; }
 
         /// <summary>
-        /// Print background colors and images.
+        /// Print the background the template&#39;s CSS gives the whole page (on &#x60;html&#x60; or &#x60;body&#x60;), inside the page margins. Other elements&#39; backgrounds always print.
         /// </summary>
-        /// <value>Print background colors and images.</value>
+        /// <value>Print the background the template&#39;s CSS gives the whole page (on &#x60;html&#x60; or &#x60;body&#x60;), inside the page margins. Other elements&#39; backgrounds always print.</value>
         [JsonPropertyName("print_background")]
         public bool PrintBackground { get; set; }
 

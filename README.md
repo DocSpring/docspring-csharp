@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside C# code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.7.0. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
+Version 4.8.0. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
 
 ## Install and configure
 
@@ -99,8 +99,10 @@ C# code for every method.
 
 | Method | Description |
 | ------ | ----------- |
+| [`AddPageNumbers`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#addpagenumbers) | Add page numbers |
 | [`AddTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#addtemplatefields) | Add fields to a template |
 | [`AskSupportHelp`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#asksupporthelp) | Ask for help |
+| [`CompressPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#compresspdf) | Compress a PDF |
 | [`CopyTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#copytemplate) | Copy a template |
 | [`CreateAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createaccountemailaction) | Create an account email action |
 | [`CreateCombinedPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createcombinedpdf) | Combine PDFs |
@@ -115,16 +117,21 @@ C# code for every method.
 | [`CreateTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createtemplate) | Create a template |
 | [`CreateTemplatePreview`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createtemplatepreview) | Preview a template with data |
 | [`CreateWebhook`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createwebhook) | Create a webhook |
+| [`DecryptPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#decryptpdf) | Decrypt a PDF |
 | [`DeleteAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteaccountemailaction) | Delete an account email action |
 | [`DeleteCustomFile`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletecustomfile) | Delete a custom file |
 | [`DeleteEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemailaction) | Delete an email action |
 | [`DeleteEmailActionCustomization`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemailactioncustomization) | Reset an account email action's customization |
 | [`DeleteEmailDomain`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemaildomain) | Remove an email domain |
 | [`DeleteFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletefolder) | Delete a folder |
+| [`DeleteJob`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletejob) | Delete a job |
 | [`DeleteTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletetemplate) | Delete a template |
 | [`DeleteWebhook`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletewebhook) | Delete a webhook |
+| [`EncryptPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#encryptpdf) | Encrypt a PDF |
 | [`ExpireCombinedPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#expirecombinedpdf) | Expire a combined PDF |
 | [`ExpireSubmission`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#expiresubmission) | Expire a submission |
+| [`ExtractPages`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#extractpages) | Extract pages from a PDF |
+| [`FlattenPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#flattenpdf) | Flatten a PDF |
 | [`GenerateSubmissionFiles`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#generatesubmissionfiles) | Generate more files |
 | [`GenerateSubmissionPreview`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#generatesubmissionpreview) | Generate a preview PDF |
 | [`GetAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getaccountemailaction) | Get an account email action |
@@ -133,6 +140,7 @@ C# code for every method.
 | [`GetEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getemailaction) | Get an email action |
 | [`GetEmailDomain`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getemaildomain) | Get an email domain |
 | [`GetFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getfolder) | Get a folder |
+| [`GetJob`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getjob) | Get a job |
 | [`GetPresignUrl`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getpresignurl) | Get a presigned URL to upload a file |
 | [`GetSignatureRequest`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsignaturerequest) | Get a signature request |
 | [`GetSubmission`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsubmission) | Get a submission |
@@ -146,30 +154,38 @@ C# code for every method.
 | [`GetTemplatePreview`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#gettemplatepreview) | Get a template preview |
 | [`GetTemplateSchema`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#gettemplateschema) | Get the JSON Schema of a template's submission data |
 | [`GetWebhook`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getwebhook) | Get a webhook |
+| [`HtmlToPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#htmltopdf) | Convert HTML to a PDF |
+| [`ImagesToPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#imagestopdf) | Convert images to a PDF |
 | [`ListAccountEmailActions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listaccountemailactions) | List account email actions |
 | [`ListCombinedPdfs`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listcombinedpdfs) | List combined PDFs |
 | [`ListCustomFiles`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listcustomfiles) | List custom files |
 | [`ListEmailActions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listemailactions) | List email actions |
 | [`ListEmailDomains`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listemaildomains) | List email domains |
 | [`ListFolders`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listfolders) | List folders |
+| [`ListJobs`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listjobs) | List jobs |
 | [`ListSubmissions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listsubmissions) | List submissions |
 | [`ListSupportTickets`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listsupporttickets) | List support tickets |
 | [`ListTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listtemplatefields) | List a template's fields |
 | [`ListTemplates`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listtemplates) | List templates |
 | [`ListTemplateSubmissions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listtemplatesubmissions) | List a template's submissions |
 | [`ListWebhooks`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listwebhooks) | List webhooks |
+| [`MarkdownToPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#markdowntopdf) | Convert Markdown to a PDF |
 | [`MoveFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#movefolder) | Move a folder |
 | [`MoveTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#movetemplate) | Move a template to a folder |
 | [`OpenSupportTicket`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#opensupportticket) | Open a support ticket |
+| [`PdfToImages`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#pdftoimages) | Render PDF pages as images |
+| [`PdfToText`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#pdftotext) | Extract text from a PDF |
 | [`PublishTemplateVersion`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#publishtemplateversion) | Publish a template version |
 | [`RemoveTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#removetemplatefields) | Remove fields from a template |
 | [`RenameFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#renamefolder) | Rename a folder |
 | [`ReorderTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#reordertemplatefields) | Reorder a template's fields |
 | [`ReplyToSupportTicket`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#replytosupportticket) | Reply to a support ticket |
 | [`RestoreTemplateVersion`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#restoretemplateversion) | Restore a template version |
+| [`RotatePages`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#rotatepages) | Rotate pages |
 | [`SendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
 | [`SendEmailActionTestEmail`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendemailactiontestemail) | Send a test email |
 | [`SendSupportFeedback`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendsupportfeedback) | Send feedback |
+| [`SplitPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#splitpdf) | Split a PDF |
 | [`TestAuthentication`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#testauthentication) | Test authentication |
 | [`UpdateAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateaccountemailaction) | Update an account email action |
 | [`UpdateEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateemailaction) | Update an email action |
@@ -183,6 +199,7 @@ C# code for every method.
 | [`UploadTemplateDocument`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#uploadtemplatedocument) | Replace a template's document with an uploaded file |
 | [`ValidateSubmission`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#validatesubmission) | Check a submission without creating it |
 | [`VerifyEmailDomain`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#verifyemaildomain) | Verify an email domain |
+| [`WatermarkPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#watermarkpdf) | Watermark a PDF |
 
 ## Errors
 

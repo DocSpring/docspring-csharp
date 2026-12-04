@@ -72,6 +72,15 @@ namespace DocSpring.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AiDailyPool'
+        /// </summary>
+        [Fact]
+        public void AiDailyPoolTest()
+        {
+            // TODO unit test for the property 'AiDailyPool'
+        }
+
+        /// <summary>
         /// Test the property 'AiNaming'
         /// </summary>
         [Fact]

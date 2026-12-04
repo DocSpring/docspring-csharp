@@ -51,6 +51,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test AddPageNumbers
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task AddPageNumbersAsyncTest()
+        {
+            AddPageNumbersRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.AddPageNumbersAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test AddTemplateFields
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -76,6 +90,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.AskSupportHelpAsync(body, wait, idempotencyKey);
             var model = response.Created();
             Assert.IsType<DocSpring.Client.Model.SupportHelp>(model);
+        }
+
+        /// <summary>
+        /// Test CompressPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CompressPdfAsyncTest()
+        {
+            CompressPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.CompressPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
 
         /// <summary>
@@ -273,6 +301,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test DecryptPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task DecryptPdfAsyncTest()
+        {
+            DecryptPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.DecryptPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test DeleteAccountEmailAction
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -353,6 +395,19 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteJob
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task DeleteJobAsyncTest()
+        {
+            string jobId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.DeleteJobAsync(jobId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test DeleteTemplate
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -380,6 +435,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test EncryptPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task EncryptPdfAsyncTest()
+        {
+            EncryptPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.EncryptPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test ExpireCombinedPdf
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -403,6 +472,34 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.ExpireSubmissionAsync(submissionId, idempotencyKey);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.Submission>(model);
+        }
+
+        /// <summary>
+        /// Test ExtractPages
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task ExtractPagesAsyncTest()
+        {
+            ExtractPagesRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.ExtractPagesAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
+        /// Test FlattenPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task FlattenPdfAsyncTest()
+        {
+            FlattenPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.FlattenPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
 
         /// <summary>
@@ -504,6 +601,18 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.GetFolderAsync(folderId);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.Folder>(model);
+        }
+
+        /// <summary>
+        /// Test GetJob
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task GetJobAsyncTest()
+        {
+            string jobId = default;
+            var response = await _instance.GetJobAsync(jobId);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
 
         /// <summary>
@@ -672,6 +781,34 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test HtmlToPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HtmlToPdfAsyncTest()
+        {
+            HTMLToPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.HtmlToPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
+        /// Test ImagesToPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task ImagesToPdfAsyncTest()
+        {
+            ImagesToPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.ImagesToPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test ListAccountEmailActions
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -749,6 +886,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.ListFoldersAsync(parentFolderId, limit, cursor);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.FolderList>(model);
+        }
+
+        /// <summary>
+        /// Test ListJobs
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task ListJobsAsyncTest()
+        {
+            Client.Option<JobOperationFilter> operation = default;
+            Client.Option<int> limit = default;
+            Client.Option<string> cursor = default;
+            var response = await _instance.ListJobsAsync(operation, limit, cursor);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.JobList>(model);
         }
 
         /// <summary>
@@ -854,6 +1005,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test MarkdownToPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task MarkdownToPdfAsyncTest()
+        {
+            MarkdownToPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.MarkdownToPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test MoveFolder
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -892,6 +1057,34 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.OpenSupportTicketAsync(body, idempotencyKey);
             var model = response.Created();
             Assert.IsType<DocSpring.Client.Model.SupportTicket>(model);
+        }
+
+        /// <summary>
+        /// Test PdfToImages
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task PdfToImagesAsyncTest()
+        {
+            PDFToImagesRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.PdfToImagesAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
+        /// Test PdfToText
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task PdfToTextAsyncTest()
+        {
+            PDFToTextRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.PdfToTextAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
 
         /// <summary>
@@ -979,6 +1172,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test RotatePages
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RotatePagesAsyncTest()
+        {
+            RotatePagesRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.RotatePagesAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
         /// Test SendAccountEmailActionTestEmail
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -1017,6 +1224,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.SendSupportFeedbackAsync(body, idempotencyKey);
             var model = response.Created();
             Assert.IsType<DocSpring.Client.Model.SupportFeedback>(model);
+        }
+
+        /// <summary>
+        /// Test SplitPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task SplitPdfAsyncTest()
+        {
+            SplitPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.SplitPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
 
         /// <summary>
@@ -1213,6 +1434,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.VerifyEmailDomainAsync(emailDomainId, idempotencyKey);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.EmailDomain>(model);
+        }
+
+        /// <summary>
+        /// Test WatermarkPdf
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task WatermarkPdfAsyncTest()
+        {
+            WatermarkPdfRequest body = default;
+            Client.Option<bool> wait = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.WatermarkPdfAsync(body, wait, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.Job>(model);
         }
     }
 }

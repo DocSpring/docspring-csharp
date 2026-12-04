@@ -81,7 +81,9 @@ namespace DocSpring.Client.Model
         /// <param name="headerHtml">The HTML printed at the top of each page of an HTML template.</param>
         /// <param name="footerHtml">The HTML printed at the bottom of each page of an HTML template.</param>
         /// <param name="htmlEngineOptions">Null resets the options to their defaults.</param>
-        /// <param name="htmlEscapeData">Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.</param>
+        /// <param name="htmlEscapeData">Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.</param>
+        /// <param name="markdown">Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.</param>
+        /// <param name="htmlEngine">What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.</param>
         /// <param name="layout">A page design&#39;s layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.</param>
         /// <param name="overrideAccountExpiry">Whether the template&#39;s own expiry (&#x60;expire_submissions&#x60;, &#x60;expire_after&#x60; and &#x60;expiration_interval&#x60;) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account&#39;s expiry settings do. Turning &#x60;expire_submissions&#x60; on also turns this on, unless the same request sets it, and so does creating a template with &#x60;expire_submissions&#x60; on or off.</param>
         /// <param name="syncFields">Add a field for each value the template&#39;s code, Word document or layout reads for the first time, with a type worked out from how it&#39;s used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn&#39;t on the template then fails its submissions and previews. Only for HTML templates, Word templates and page designs.</param>
@@ -95,7 +97,7 @@ namespace DocSpring.Client.Model
         /// <param name="fieldLogic">With &#x60;detect_fields&#x60;, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (&#x60;ai&#x60;) or not (&#x60;none&#x60;). Default: your account&#39;s template settings.</param>
         /// <param name="includeOfficeUseFields">With &#x60;detect_fields&#x60;, whether AI field setup keeps the fields that only the office receiving the form fills in, such as a \&quot;For office use only\&quot; box (&#x60;true&#x60;), or leaves them out (&#x60;false&#x60;). Default: your account&#39;s template settings.</param>
         [JsonConstructor]
-        public CreateTemplateRequest(TemplateType templateType, Option<string> name = default, Option<string> description = default, Option<OutputFormat?> outputFormat = default, Option<string> parentFolderId = default, Option<bool?> locked = default, Option<bool?> addSignatureRequestSubmissionIdFooters = default, Option<AiFieldNamingLanguage?> aiFieldNamingLanguage = default, Option<bool?> allowAdditionalProperties = default, Option<bool?> allowSkippingOptionalFields = default, Option<bool?> continueBeforeOptionalFields = default, Option<TemplateFormMode?> defaultFormMode = default, Option<bool?> editableSubmissions = default, Option<List<string>> embedDomains = default, Option<bool?> embedEditAllowSettings = default, Option<bool?> embedEditAllowVersioning = default, Option<bool?> embedEditAllowDocumentReplacement = default, Option<bool?> encryptPdfs = default, Option<string> encryptPdfsPassword = default, Option<bool?> expireSubmissions = default, Option<int?> expireAfter = default, Option<ExpirationInterval?> expirationInterval = default, Option<bool?> mergeAuditTrailPdf = default, Option<bool?> parseDatesUsingTemplateDateFormat = default, Option<bool?> publicSubmissions = default, Option<bool?> publicWebForm = default, Option<string> redirectUrl = default, Option<SignatureRequestEmailAttachments?> signatureRequestEmailAttachments = default, Option<string> signatureRequestFromAddress = default, Option<bool?> signatureRequestIncludeSigningToken = default, Option<string> signatureRequestFromName = default, Option<List<string>> signatureRequestNotificationEmails = default, Option<string> signatureRequestReplyTo = default, Option<string> signatureRequestSigningUrl = default, Option<string> successTitle = default, Option<string> successMessage = default, Option<bool?> showFillAgainButton = default, Option<bool?> formSectionsInOrder = default, Option<string> slackWebhookUrl = default, Option<TemplateDefaultsInput> defaults = default, Option<List<TemplateFieldDependencyInput>> fieldDependencies = default, Option<List<TemplateSignerRoleInput>> signerRoles = default, Option<List<string>> signatureRequestCc = default, Option<List<PredefinedFieldInput>> predefinedFields = default, Option<Dictionary<string, Object>> predefinedFieldsSampleData = default, Option<string> html = default, Option<string> scss = default, Option<string> headerHtml = default, Option<string> footerHtml = default, Option<HtmlEngineOptionsInput> htmlEngineOptions = default, Option<bool?> htmlEscapeData = default, Option<Dictionary<string, Object>> layout = default, Option<bool?> overrideAccountExpiry = default, Option<bool?> syncFields = default, Option<string> cacheId = default, Option<string> documentUrl = default, Option<string> documentBase64 = default, Option<string> filename = default, Option<bool?> detectFields = default, Option<FieldSetupSource?> fieldSource = default, Option<FieldSetupNaming?> fieldNaming = default, Option<FieldSetupLogic?> fieldLogic = default, Option<bool?> includeOfficeUseFields = default)
+        public CreateTemplateRequest(TemplateType templateType, Option<string> name = default, Option<string> description = default, Option<OutputFormat?> outputFormat = default, Option<string> parentFolderId = default, Option<bool?> locked = default, Option<bool?> addSignatureRequestSubmissionIdFooters = default, Option<AiFieldNamingLanguage?> aiFieldNamingLanguage = default, Option<bool?> allowAdditionalProperties = default, Option<bool?> allowSkippingOptionalFields = default, Option<bool?> continueBeforeOptionalFields = default, Option<TemplateFormMode?> defaultFormMode = default, Option<bool?> editableSubmissions = default, Option<List<string>> embedDomains = default, Option<bool?> embedEditAllowSettings = default, Option<bool?> embedEditAllowVersioning = default, Option<bool?> embedEditAllowDocumentReplacement = default, Option<bool?> encryptPdfs = default, Option<string> encryptPdfsPassword = default, Option<bool?> expireSubmissions = default, Option<int?> expireAfter = default, Option<ExpirationInterval?> expirationInterval = default, Option<bool?> mergeAuditTrailPdf = default, Option<bool?> parseDatesUsingTemplateDateFormat = default, Option<bool?> publicSubmissions = default, Option<bool?> publicWebForm = default, Option<string> redirectUrl = default, Option<SignatureRequestEmailAttachments?> signatureRequestEmailAttachments = default, Option<string> signatureRequestFromAddress = default, Option<bool?> signatureRequestIncludeSigningToken = default, Option<string> signatureRequestFromName = default, Option<List<string>> signatureRequestNotificationEmails = default, Option<string> signatureRequestReplyTo = default, Option<string> signatureRequestSigningUrl = default, Option<string> successTitle = default, Option<string> successMessage = default, Option<bool?> showFillAgainButton = default, Option<bool?> formSectionsInOrder = default, Option<string> slackWebhookUrl = default, Option<TemplateDefaultsInput> defaults = default, Option<List<TemplateFieldDependencyInput>> fieldDependencies = default, Option<List<TemplateSignerRoleInput>> signerRoles = default, Option<List<string>> signatureRequestCc = default, Option<List<PredefinedFieldInput>> predefinedFields = default, Option<Dictionary<string, Object>> predefinedFieldsSampleData = default, Option<string> html = default, Option<string> scss = default, Option<string> headerHtml = default, Option<string> footerHtml = default, Option<HtmlEngineOptionsInput> htmlEngineOptions = default, Option<bool?> htmlEscapeData = default, Option<bool?> markdown = default, Option<TemplateHTMLEngine?> htmlEngine = default, Option<Dictionary<string, Object>> layout = default, Option<bool?> overrideAccountExpiry = default, Option<bool?> syncFields = default, Option<string> cacheId = default, Option<string> documentUrl = default, Option<string> documentBase64 = default, Option<string> filename = default, Option<bool?> detectFields = default, Option<FieldSetupSource?> fieldSource = default, Option<FieldSetupNaming?> fieldNaming = default, Option<FieldSetupLogic?> fieldLogic = default, Option<bool?> includeOfficeUseFields = default)
         {
             TemplateType = templateType;
             NameOption = name;
@@ -148,6 +150,8 @@ namespace DocSpring.Client.Model
             FooterHtmlOption = footerHtml;
             HtmlEngineOptionsOption = htmlEngineOptions;
             HtmlEscapeDataOption = htmlEscapeData;
+            MarkdownOption = markdown;
+            HtmlEngineOption = htmlEngine;
             LayoutOption = layout;
             OverrideAccountExpiryOption = overrideAccountExpiry;
             SyncFieldsOption = syncFields;
@@ -241,6 +245,20 @@ namespace DocSpring.Client.Model
         /// <value>How DocSpring&#39;s completed emails send the signed PDF to your signers and CCs: &#x60;attachment&#x60; (attached, or a download link when it&#39;s too big to attach) or &#x60;link&#x60; (a download link). Null uses your account&#39;s rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.</value>
         [JsonPropertyName("signature_request_email_attachments")]
         public SignatureRequestEmailAttachments? SignatureRequestEmailAttachments { get { return this.SignatureRequestEmailAttachmentsOption.Value; } set { this.SignatureRequestEmailAttachmentsOption = new Option<SignatureRequestEmailAttachments?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of HtmlEngine
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<TemplateHTMLEngine?> HtmlEngineOption { get; private set; }
+
+        /// <summary>
+        /// What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.
+        /// </summary>
+        /// <value>What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.</value>
+        [JsonPropertyName("html_engine")]
+        public TemplateHTMLEngine? HtmlEngine { get { return this.HtmlEngineOption.Value; } set { this.HtmlEngineOption = new Option<TemplateHTMLEngine?>(value); } }
 
         /// <summary>
         /// Used to track the state of FieldSource
@@ -908,11 +926,25 @@ namespace DocSpring.Client.Model
         public Option<bool?> HtmlEscapeDataOption { get; private set; }
 
         /// <summary>
-        /// Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+        /// Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
         /// </summary>
-        /// <value>Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.</value>
+        /// <value>Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.</value>
         [JsonPropertyName("html_escape_data")]
         public bool? HtmlEscapeData { get { return this.HtmlEscapeDataOption.Value; } set { this.HtmlEscapeDataOption = new Option<bool?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of Markdown
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> MarkdownOption { get; private set; }
+
+        /// <summary>
+        /// Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.
+        /// </summary>
+        /// <value>Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.</value>
+        [JsonPropertyName("markdown")]
+        public bool? Markdown { get { return this.MarkdownOption.Value; } set { this.MarkdownOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Layout
@@ -1105,6 +1137,8 @@ namespace DocSpring.Client.Model
             sb.Append("  FooterHtml: ").Append(FooterHtml).Append("\n");
             sb.Append("  HtmlEngineOptions: ").Append(HtmlEngineOptions).Append("\n");
             sb.Append("  HtmlEscapeData: ").Append(HtmlEscapeData).Append("\n");
+            sb.Append("  Markdown: ").Append(Markdown).Append("\n");
+            sb.Append("  HtmlEngine: ").Append(HtmlEngine).Append("\n");
             sb.Append("  Layout: ").Append(Layout).Append("\n");
             sb.Append("  OverrideAccountExpiry: ").Append(OverrideAccountExpiry).Append("\n");
             sb.Append("  SyncFields: ").Append(SyncFields).Append("\n");
@@ -1216,6 +1250,8 @@ namespace DocSpring.Client.Model
             Option<string> footerHtml = default;
             Option<HtmlEngineOptionsInput> htmlEngineOptions = default;
             Option<bool?> htmlEscapeData = default;
+            Option<bool?> markdown = default;
+            Option<TemplateHTMLEngine?> htmlEngine = default;
             Option<Dictionary<string, Object>> layout = default;
             Option<bool?> overrideAccountExpiry = default;
             Option<bool?> syncFields = default;
@@ -1397,6 +1433,12 @@ namespace DocSpring.Client.Model
                         case "html_escape_data":
                             htmlEscapeData = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
+                        case "markdown":
+                            markdown = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
+                        case "html_engine":
+                            htmlEngine = new Option<TemplateHTMLEngine?>(JsonSerializer.Deserialize<TemplateHTMLEngine?>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "layout":
                             layout = new Option<Dictionary<string, Object>>(JsonSerializer.Deserialize<Dictionary<string, Object>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -1541,6 +1583,12 @@ namespace DocSpring.Client.Model
             if (htmlEscapeData.IsSet && htmlEscapeData.Value == null)
                 throw new JsonException("Property is not nullable for class CreateTemplateRequest: html_escape_data.");
 
+            if (markdown.IsSet && markdown.Value == null)
+                throw new JsonException("Property is not nullable for class CreateTemplateRequest: markdown.");
+
+            if (htmlEngine.IsSet && htmlEngine.Value == null)
+                throw new JsonException("Property is not nullable for class CreateTemplateRequest: html_engine.");
+
             if (overrideAccountExpiry.IsSet && overrideAccountExpiry.Value == null)
                 throw new JsonException("Property is not nullable for class CreateTemplateRequest: override_account_expiry.");
 
@@ -1574,7 +1622,7 @@ namespace DocSpring.Client.Model
             if (includeOfficeUseFields.IsSet && includeOfficeUseFields.Value == null)
                 throw new JsonException("Property is not nullable for class CreateTemplateRequest: include_office_use_fields.");
 
-            return new CreateTemplateRequest(templateType.Value.Value, name, description, outputFormat, parentFolderId, locked, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, encryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, slackWebhookUrl, defaults, fieldDependencies, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, layout, overrideAccountExpiry, syncFields, cacheId, documentUrl, documentBase64, filename, detectFields, fieldSource, fieldNaming, fieldLogic, includeOfficeUseFields);
+            return new CreateTemplateRequest(templateType.Value.Value, name, description, outputFormat, parentFolderId, locked, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, encryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, slackWebhookUrl, defaults, fieldDependencies, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, overrideAccountExpiry, syncFields, cacheId, documentUrl, documentBase64, filename, detectFields, fieldSource, fieldNaming, fieldLogic, includeOfficeUseFields);
         }
 
         /// <summary>
@@ -1694,6 +1742,12 @@ namespace DocSpring.Client.Model
 
             if (createTemplateRequest.HtmlEscapeDataOption.IsSet && createTemplateRequest.HtmlEscapeData == null)
                 throw new JsonException("Cannot write null property CreateTemplateRequest.HtmlEscapeData to non-nullable JSON property 'html_escape_data'.");
+
+            if (createTemplateRequest.MarkdownOption.IsSet && createTemplateRequest.Markdown == null)
+                throw new JsonException("Cannot write null property CreateTemplateRequest.Markdown to non-nullable JSON property 'markdown'.");
+
+            if (createTemplateRequest.HtmlEngineOption.IsSet && createTemplateRequest.HtmlEngine == null)
+                throw new JsonException("Cannot write null property CreateTemplateRequest.HtmlEngine to non-nullable JSON property 'html_engine'.");
 
             if (createTemplateRequest.OverrideAccountExpiryOption.IsSet && createTemplateRequest.OverrideAccountExpiry == null)
                 throw new JsonException("Cannot write null property CreateTemplateRequest.OverrideAccountExpiry to non-nullable JSON property 'override_account_expiry'.");
@@ -1963,6 +2017,14 @@ namespace DocSpring.Client.Model
             if (createTemplateRequest.HtmlEscapeDataOption.IsSet)
                 writer.WriteBoolean("html_escape_data", createTemplateRequest.HtmlEscapeDataOption.Value.Value);
 
+            if (createTemplateRequest.MarkdownOption.IsSet)
+                writer.WriteBoolean("markdown", createTemplateRequest.MarkdownOption.Value.Value);
+
+            if (createTemplateRequest.HtmlEngineOption.IsSet)
+            {
+                var htmlEngineRawValue = TemplateHTMLEngineValueConverter.ToJsonValue(createTemplateRequest.HtmlEngine.Value);
+                writer.WriteString("html_engine", htmlEngineRawValue);
+            }
             if (createTemplateRequest.LayoutOption.IsSet)
                 if (createTemplateRequest.LayoutOption.Value != null)
                 {

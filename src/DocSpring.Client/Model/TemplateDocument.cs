@@ -38,7 +38,7 @@ namespace DocSpring.Client.Model
         /// <param name="filename">The file&#39;s name. Null until a &#x60;document_url&#x60; has been downloaded or an OpenDocument file converted.</param>
         /// <param name="errorMessage">Why the PDF couldn&#39;t be processed, or the document downloaded or converted, and how to fix it. Null unless &#x60;state&#x60; is an error.</param>
         /// <param name="md5">The MD5 hash of the PDF. Null for a Word document.</param>
-        /// <param name="pageDimensions">Each page&#39;s width and height in PDF points. Null until the PDF has been processed.</param>
+        /// <param name="pageDimensions">The width and height in PDF points of each page of the PDF, in the PDF&#39;s own order: with a &#x60;page_list&#x60;, page 1 of the generated PDFs is the page &#x60;page_list.pages[0]&#x60; names. Null until the PDF has been processed.</param>
         /// <param name="hasFillableFields">Whether the PDF has fillable form fields. Null until DocSpring has read the PDF, and for a Word document.</param>
         /// <param name="fieldLogicStatus">AI field setup&#39;s last step, which reads the whole form once every page is done and can still rename fields and add conditional logic and required fields: &#x60;pending&#x60; or &#x60;processing&#x60; until it finishes, then &#x60;processed&#x60;, &#x60;failed&#x60; or &#x60;skipped&#x60;. Null until every page is done, and when there&#39;s no logic step to run (&#x60;field_logic&#x60; is &#x60;none&#x60;, or the PDF has no fields). Null for a Word document.</param>
         /// <param name="downloadUrl">A temporary link to download the PDF. Null for a Word document (use &#x60;permanent_url&#x60;).</param>
@@ -120,9 +120,9 @@ namespace DocSpring.Client.Model
         public string Md5 { get; set; }
 
         /// <summary>
-        /// Each page&#39;s width and height in PDF points. Null until the PDF has been processed.
+        /// The width and height in PDF points of each page of the PDF, in the PDF&#39;s own order: with a &#x60;page_list&#x60;, page 1 of the generated PDFs is the page &#x60;page_list.pages[0]&#x60; names. Null until the PDF has been processed.
         /// </summary>
-        /// <value>Each page&#39;s width and height in PDF points. Null until the PDF has been processed.</value>
+        /// <value>The width and height in PDF points of each page of the PDF, in the PDF&#39;s own order: with a &#x60;page_list&#x60;, page 1 of the generated PDFs is the page &#x60;page_list.pages[0]&#x60; names. Null until the PDF has been processed.</value>
         [JsonPropertyName("page_dimensions")]
         public List<List<decimal>> PageDimensions { get; set; }
 

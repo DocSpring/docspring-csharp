@@ -42,6 +42,33 @@ namespace DocSpring.Client.Api
         bool ValidateRequests { get; set; }
 
         /// <summary>
+        /// Add page numbers
+        /// </summary>
+        /// <remarks>
+        /// Numbers the pages with a label such as \&quot;Page 2 of 9\&quot;, where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and where to put the page numbers.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IAddPageNumbersApiResponse"/>&gt;</returns>
+        Task<IAddPageNumbersApiResponse> AddPageNumbersAsync(AddPageNumbersRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Add page numbers
+        /// </summary>
+        /// <remarks>
+        /// Numbers the pages with a label such as \&quot;Page 2 of 9\&quot;, where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and where to put the page numbers.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IAddPageNumbersApiResponse"/>&gt;</returns>
+        Task<IAddPageNumbersApiResponse> AddPageNumbersOrDefaultAsync(AddPageNumbersRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Add fields to a template
         /// </summary>
         /// <remarks>
@@ -72,7 +99,7 @@ namespace DocSpring.Client.Api
         /// Ask for help
         /// </summary>
         /// <remarks>
-        /// Asks DocSpring&#39;s AI help a question, and answers it at once from DocSpring&#39;s documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;).  It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
+        /// Asks DocSpring&#39;s AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what&#39;s planned. It knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;). For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.  Tokens and keys it recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from the question before it&#39;s stored or answered. It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">A question about DocSpring. Never include secrets, credentials or your users&#39; data.</param>
@@ -86,7 +113,7 @@ namespace DocSpring.Client.Api
         /// Ask for help
         /// </summary>
         /// <remarks>
-        /// Asks DocSpring&#39;s AI help a question, and answers it at once from DocSpring&#39;s documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;).  It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
+        /// Asks DocSpring&#39;s AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what&#39;s planned. It knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;). For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.  Tokens and keys it recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from the question before it&#39;s stored or answered. It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
         /// </remarks>
         /// <param name="body">A question about DocSpring. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="wait">On a sync.api host, whether to wait for the answer (the default). With &#x60;false&#x60;, and on other hosts, the response is the pending help request: get it until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. (optional)</param>
@@ -94,6 +121,33 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IAskSupportHelpApiResponse"/>&gt;</returns>
         Task<IAskSupportHelpApiResponse> AskSupportHelpOrDefaultAsync(AskSupportHelpRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Compress a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can&#39;t be made smaller comes back as it was.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICompressPdfApiResponse"/>&gt;</returns>
+        Task<ICompressPdfApiResponse> CompressPdfAsync(CompressPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Compress a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can&#39;t be made smaller comes back as it was.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICompressPdfApiResponse"/>&gt;</returns>
+        Task<ICompressPdfApiResponse> CompressPdfOrDefaultAsync(CompressPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Copy a template
@@ -470,6 +524,33 @@ namespace DocSpring.Client.Api
         Task<ICreateWebhookApiResponse> CreateWebhookOrDefaultAsync(CreateWebhookRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Decrypt a PDF
+        /// </summary>
+        /// <remarks>
+        /// Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDecryptPdfApiResponse"/>&gt;</returns>
+        Task<IDecryptPdfApiResponse> DecryptPdfAsync(DecryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Decrypt a PDF
+        /// </summary>
+        /// <remarks>
+        /// Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDecryptPdfApiResponse"/>&gt;</returns>
+        Task<IDecryptPdfApiResponse> DecryptPdfOrDefaultAsync(DecryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Delete an account email action
         /// </summary>
         /// <remarks>
@@ -624,6 +705,31 @@ namespace DocSpring.Client.Api
         Task<IDeleteFolderApiResponse> DeleteFolderOrDefaultAsync(string folderId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Delete a job
+        /// </summary>
+        /// <remarks>
+        /// Deletes a job&#39;s files now, instead of when it expires, and returns the expired job. A job that hasn&#39;t finished is cancelled: it fails with an &#x60;error_message&#x60; saying it was deleted, and isn&#39;t charged.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteJobApiResponse"/>&gt;</returns>
+        Task<IDeleteJobApiResponse> DeleteJobAsync(string jobId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a job
+        /// </summary>
+        /// <remarks>
+        /// Deletes a job&#39;s files now, instead of when it expires, and returns the expired job. A job that hasn&#39;t finished is cancelled: it fails with an &#x60;error_message&#x60; saying it was deleted, and isn&#39;t charged.
+        /// </remarks>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteJobApiResponse"/>&gt;</returns>
+        Task<IDeleteJobApiResponse> DeleteJobOrDefaultAsync(string jobId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Delete a template
         /// </summary>
         /// <remarks>
@@ -676,6 +782,33 @@ namespace DocSpring.Client.Api
         Task<IDeleteWebhookApiResponse> DeleteWebhookOrDefaultAsync(string webhookId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Encrypt a PDF
+        /// </summary>
+        /// <remarks>
+        /// Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job&#39;s &#x60;options&#x60;.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the passwords and permissions to encrypt it with (AES-256).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IEncryptPdfApiResponse"/>&gt;</returns>
+        Task<IEncryptPdfApiResponse> EncryptPdfAsync(EncryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Encrypt a PDF
+        /// </summary>
+        /// <remarks>
+        /// Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job&#39;s &#x60;options&#x60;.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and the passwords and permissions to encrypt it with (AES-256).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IEncryptPdfApiResponse"/>&gt;</returns>
+        Task<IEncryptPdfApiResponse> EncryptPdfOrDefaultAsync(EncryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Expire a combined PDF
         /// </summary>
         /// <remarks>
@@ -724,6 +857,60 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExpireSubmissionApiResponse"/>&gt;</returns>
         Task<IExpireSubmissionApiResponse> ExpireSubmissionOrDefaultAsync(string submissionId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Extract pages from a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the pages to put in the new one.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IExtractPagesApiResponse"/>&gt;</returns>
+        Task<IExtractPagesApiResponse> ExtractPagesAsync(ExtractPagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Extract pages from a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and the pages to put in the new one.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IExtractPagesApiResponse"/>&gt;</returns>
+        Task<IExtractPagesApiResponse> ExtractPagesOrDefaultAsync(ExtractPagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Flatten a PDF
+        /// </summary>
+        /// <remarks>
+        /// Draws a PDF&#39;s form fields and annotations into its pages, so they can&#39;t be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF whose form fields and annotations become part of its pages, so they can&#39;t be changed.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFlattenPdfApiResponse"/>&gt;</returns>
+        Task<IFlattenPdfApiResponse> FlattenPdfAsync(FlattenPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Flatten a PDF
+        /// </summary>
+        /// <remarks>
+        /// Draws a PDF&#39;s form fields and annotations into its pages, so they can&#39;t be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF whose form fields and annotations become part of its pages, so they can&#39;t be changed.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFlattenPdfApiResponse"/>&gt;</returns>
+        Task<IFlattenPdfApiResponse> FlattenPdfOrDefaultAsync(FlattenPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate more files
@@ -918,6 +1105,29 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetFolderApiResponse"/>&gt;</returns>
         Task<IGetFolderApiResponse> GetFolderOrDefaultAsync(string folderId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a job
+        /// </summary>
+        /// <remarks>
+        /// Returns a job, with temporary links to download the files it made once it has run.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetJobApiResponse"/>&gt;</returns>
+        Task<IGetJobApiResponse> GetJobAsync(string jobId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a job
+        /// </summary>
+        /// <remarks>
+        /// Returns a job, with temporary links to download the files it made once it has run.
+        /// </remarks>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetJobApiResponse"/>&gt;</returns>
+        Task<IGetJobApiResponse> GetJobOrDefaultAsync(string jobId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a presigned URL to upload a file
@@ -1142,7 +1352,7 @@ namespace DocSpring.Client.Api
         /// Get images of a template&#39;s pages
         /// </summary>
         /// <remarks>
-        /// Returns a JPEG image of each page of a PDF template&#39;s PDF, with temporary links to download them: the draft&#39;s PDF, or a published version&#39;s. Use them to see the pages that fields are placed on. 
+        /// Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft&#39;s pages, or a published version&#39;s. Use them to see the pages that fields are placed on. They&#39;re the pages the template&#39;s generated PDFs have, in their order (its &#x60;page_list&#x60;). 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s ID.</param>
@@ -1155,7 +1365,7 @@ namespace DocSpring.Client.Api
         /// Get images of a template&#39;s pages
         /// </summary>
         /// <remarks>
-        /// Returns a JPEG image of each page of a PDF template&#39;s PDF, with temporary links to download them: the draft&#39;s PDF, or a published version&#39;s. Use them to see the pages that fields are placed on. 
+        /// Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft&#39;s pages, or a published version&#39;s. Use them to see the pages that fields are placed on. They&#39;re the pages the template&#39;s generated PDFs have, in their order (its &#x60;page_list&#x60;). 
         /// </remarks>
         /// <param name="templateId">The template&#39;s ID.</param>
         /// <param name="version">A published version (&#x60;1.2.0&#x60;, or &#x60;1&#x60; for the latest 1.x.x), &#x60;latest&#x60; (the newest published version, or the draft when none has been published) or &#x60;draft&#x60;. Default &#x60;draft&#x60;. (optional)</param>
@@ -1235,6 +1445,60 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetWebhookApiResponse"/>&gt;</returns>
         Task<IGetWebhookApiResponse> GetWebhookOrDefaultAsync(string webhookId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert HTML to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring&#39;s Standard engine converts it, which doesn&#39;t run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">A page of HTML to convert to PDF, as &#x60;html&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. The Standard engine converts it unless you ask for Chromium: it doesn&#39;t run JavaScript, so a page with a script element fails with a message that says to send &#x60;engine&#x60; &#x60;chromium&#x60;. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can&#39;t be downloaded fails the job with a message naming it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHtmlToPdfApiResponse"/>&gt;</returns>
+        Task<IHtmlToPdfApiResponse> HtmlToPdfAsync(HTMLToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert HTML to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring&#39;s Standard engine converts it, which doesn&#39;t run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">A page of HTML to convert to PDF, as &#x60;html&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. The Standard engine converts it unless you ask for Chromium: it doesn&#39;t run JavaScript, so a page with a script element fails with a message that says to send &#x60;engine&#x60; &#x60;chromium&#x60;. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can&#39;t be downloaded fails the job with a message naming it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHtmlToPdfApiResponse"/>&gt;</returns>
+        Task<IHtmlToPdfApiResponse> HtmlToPdfOrDefaultAsync(HTMLToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert images to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PNG and JPEG images, one per page, in order.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IImagesToPdfApiResponse"/>&gt;</returns>
+        Task<IImagesToPdfApiResponse> ImagesToPdfAsync(ImagesToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert images to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PNG and JPEG images, one per page, in order.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IImagesToPdfApiResponse"/>&gt;</returns>
+        Task<IImagesToPdfApiResponse> ImagesToPdfOrDefaultAsync(ImagesToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List account email actions
@@ -1389,6 +1653,33 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListFoldersApiResponse"/>&gt;</returns>
         Task<IListFoldersApiResponse> ListFoldersOrDefaultAsync(Option<string> parentFolderId = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List jobs
+        /// </summary>
+        /// <remarks>
+        /// Returns the jobs in your account, newest first, one page at a time. Filter them by tool with &#x60;operation&#x60;.
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="operation">Only list jobs that ran this tool. (optional)</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListJobsApiResponse"/>&gt;</returns>
+        Task<IListJobsApiResponse> ListJobsAsync(Option<JobOperationFilter> operation = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List jobs
+        /// </summary>
+        /// <remarks>
+        /// Returns the jobs in your account, newest first, one page at a time. Filter them by tool with &#x60;operation&#x60;.
+        /// </remarks>
+        /// <param name="operation">Only list jobs that ran this tool. (optional)</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListJobsApiResponse"/>&gt;</returns>
+        Task<IListJobsApiResponse> ListJobsOrDefaultAsync(Option<JobOperationFilter> operation = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List submissions
@@ -1589,6 +1880,33 @@ namespace DocSpring.Client.Api
         Task<IListWebhooksApiResponse> ListWebhooksOrDefaultAsync(Option<WebhookEventType> eventType = default, Option<WebhookMode> mode = default, Option<string> templateId = default, Option<string> folderId = default, Option<string> apiTokenId = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Convert Markdown to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Converts GitHub Flavored Markdown to PDF with DocSpring&#39;s stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Markdown to convert to PDF, as &#x60;markdown&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring&#39;s stylesheet for Markdown styles it, and your &#x60;css&#x60; is added after it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IMarkdownToPdfApiResponse"/>&gt;</returns>
+        Task<IMarkdownToPdfApiResponse> MarkdownToPdfAsync(MarkdownToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Convert Markdown to a PDF
+        /// </summary>
+        /// <remarks>
+        /// Converts GitHub Flavored Markdown to PDF with DocSpring&#39;s stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">Markdown to convert to PDF, as &#x60;markdown&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring&#39;s stylesheet for Markdown styles it, and your &#x60;css&#x60; is added after it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IMarkdownToPdfApiResponse"/>&gt;</returns>
+        Task<IMarkdownToPdfApiResponse> MarkdownToPdfOrDefaultAsync(MarkdownToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Move a folder
         /// </summary>
         /// <remarks>
@@ -1646,7 +1964,7 @@ namespace DocSpring.Client.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+        /// Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from tickets and replies before they&#39;re stored. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users&#39; data.</param>
@@ -1659,13 +1977,67 @@ namespace DocSpring.Client.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+        /// Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from tickets and replies before they&#39;re stored. 
         /// </remarks>
         /// <param name="body">A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IOpenSupportTicketApiResponse"/>&gt;</returns>
         Task<IOpenSupportTicketApiResponse> OpenSupportTicketOrDefaultAsync(OpenSupportTicketRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Render PDF pages as images
+        /// </summary>
+        /// <remarks>
+        /// Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToImagesApiResponse"/>&gt;</returns>
+        Task<IPdfToImagesApiResponse> PdfToImagesAsync(PDFToImagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Render PDF pages as images
+        /// </summary>
+        /// <remarks>
+        /// Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToImagesApiResponse"/>&gt;</returns>
+        Task<IPdfToImagesApiResponse> PdfToImagesOrDefaultAsync(PDFToImagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Extract text from a PDF
+        /// </summary>
+        /// <remarks>
+        /// Extracts a PDF&#39;s text into a .txt file, in reading order. Scanned pages have no text (there&#39;s no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF whose text to extract into a .txt file. Scanned pages have no text (there&#39;s no OCR yet).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToTextApiResponse"/>&gt;</returns>
+        Task<IPdfToTextApiResponse> PdfToTextAsync(PDFToTextRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Extract text from a PDF
+        /// </summary>
+        /// <remarks>
+        /// Extracts a PDF&#39;s text into a .txt file, in reading order. Scanned pages have no text (there&#39;s no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF whose text to extract into a .txt file. Scanned pages have no text (there&#39;s no OCR yet).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToTextApiResponse"/>&gt;</returns>
+        Task<IPdfToTextApiResponse> PdfToTextOrDefaultAsync(PDFToTextRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Publish a template version
@@ -1830,6 +2202,33 @@ namespace DocSpring.Client.Api
         Task<IRestoreTemplateVersionApiResponse> RestoreTemplateVersionOrDefaultAsync(string templateId, RestoreTemplateVersionRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Rotate pages
+        /// </summary>
+        /// <remarks>
+        /// Turns pages by 90, 180 or 270 degrees, added to each page&#39;s own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the pages to rotate.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRotatePagesApiResponse"/>&gt;</returns>
+        Task<IRotatePagesApiResponse> RotatePagesAsync(RotatePagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Rotate pages
+        /// </summary>
+        /// <remarks>
+        /// Turns pages by 90, 180 or 270 degrees, added to each page&#39;s own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and the pages to rotate.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRotatePagesApiResponse"/>&gt;</returns>
+        Task<IRotatePagesApiResponse> RotatePagesOrDefaultAsync(RotatePagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Send a test email for an account email action
         /// </summary>
         /// <remarks>
@@ -1887,7 +2286,7 @@ namespace DocSpring.Client.Api
         /// Send feedback
         /// </summary>
         /// <remarks>
-        /// Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+        /// Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed before it&#39;s stored. 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users&#39; data.</param>
@@ -1900,13 +2299,40 @@ namespace DocSpring.Client.Api
         /// Send feedback
         /// </summary>
         /// <remarks>
-        /// Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+        /// Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed before it&#39;s stored. 
         /// </remarks>
         /// <param name="body">Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISendSupportFeedbackApiResponse"/>&gt;</returns>
         Task<ISendSupportFeedbackApiResponse> SendSupportFeedbackOrDefaultAsync(SendSupportFeedbackRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Split a PDF
+        /// </summary>
+        /// <remarks>
+        /// Splits a PDF into a file per page, a file every few pages (&#x60;pages_per_file&#x60;), or a file per range (&#x60;ranges&#x60;).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF to split, and where to split it. A job makes at most 100 files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISplitPdfApiResponse"/>&gt;</returns>
+        Task<ISplitPdfApiResponse> SplitPdfAsync(SplitPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Split a PDF
+        /// </summary>
+        /// <remarks>
+        /// Splits a PDF into a file per page, a file every few pages (&#x60;pages_per_file&#x60;), or a file per range (&#x60;ranges&#x60;).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF to split, and where to split it. A job makes at most 100 files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISplitPdfApiResponse"/>&gt;</returns>
+        Task<ISplitPdfApiResponse> SplitPdfOrDefaultAsync(SplitPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Test authentication
@@ -2286,6 +2712,81 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IVerifyEmailDomainApiResponse"/>&gt;</returns>
         Task<IVerifyEmailDomainApiResponse> VerifyEmailDomainOrDefaultAsync(string emailDomainId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Watermark a PDF
+        /// </summary>
+        /// <remarks>
+        /// Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the text to put across its pages.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IWatermarkPdfApiResponse"/>&gt;</returns>
+        Task<IWatermarkPdfApiResponse> WatermarkPdfAsync(WatermarkPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Watermark a PDF
+        /// </summary>
+        /// <remarks>
+        /// Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </remarks>
+        /// <param name="body">The PDF, and the text to put across its pages.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IWatermarkPdfApiResponse"/>&gt;</returns>
+        Task<IWatermarkPdfApiResponse> WatermarkPdfOrDefaultAsync(WatermarkPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+    }
+
+    /// <summary>
+    /// The <see cref="IAddPageNumbersApiResponse"/>
+    /// </summary>
+    public interface IAddPageNumbersApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
     }
 
     /// <summary>
@@ -2346,6 +2847,54 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ICompressPdfApiResponse"/>
+    /// </summary>
+    public interface ICompressPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
 
         /// <summary>
         /// Returns true if the response is 429 TooManyRequests
@@ -2949,6 +3498,54 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IDecryptPdfApiResponse"/>
+    /// </summary>
+    public interface IDecryptPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IDeleteAccountEmailActionApiResponse"/>
     /// </summary>
     public interface IDeleteAccountEmailActionApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.EmailAction>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -3129,6 +3726,42 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IDeleteJobApiResponse"/>
+    /// </summary>
+    public interface IDeleteJobApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.Job>, IForbidden<DocSpring.Client.Model.ErrorResponse>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IDeleteTemplateApiResponse"/>
     /// </summary>
     public interface IDeleteTemplateApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.Template>, IConflict<DocSpring.Client.Model.ErrorResponse>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -3201,6 +3834,54 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IEncryptPdfApiResponse"/>
+    /// </summary>
+    public interface IEncryptPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IExpireCombinedPdfApiResponse"/>
     /// </summary>
     public interface IExpireCombinedPdfApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.CombinedPdf>, IForbidden<DocSpring.Client.Model.ErrorResponse>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -3270,6 +3951,102 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IExtractPagesApiResponse"/>
+    /// </summary>
+    public interface IExtractPagesApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IFlattenPdfApiResponse"/>
+    /// </summary>
+    public interface IFlattenPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
     }
 
     /// <summary>
@@ -3510,6 +4287,36 @@ namespace DocSpring.Client.Api
     /// The <see cref="IGetFolderApiResponse"/>
     /// </summary>
     public interface IGetFolderApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.Folder>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetJobApiResponse"/>
+    /// </summary>
+    public interface IGetJobApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.Job>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -3933,6 +4740,102 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IHtmlToPdfApiResponse"/>
+    /// </summary>
+    public interface IHtmlToPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IImagesToPdfApiResponse"/>
+    /// </summary>
+    public interface IImagesToPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IListAccountEmailActionsApiResponse"/>
     /// </summary>
     public interface IListAccountEmailActionsApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.EmailActionList>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -4086,6 +4989,30 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IListJobsApiResponse"/>
+    /// </summary>
+    public interface IListJobsApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.JobList>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -4287,6 +5214,54 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IMarkdownToPdfApiResponse"/>
+    /// </summary>
+    public interface IMarkdownToPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IMoveFolderApiResponse"/>
     /// </summary>
     public interface IMoveFolderApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.Folder>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -4386,6 +5361,102 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IPdfToImagesApiResponse"/>
+    /// </summary>
+    public interface IPdfToImagesApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IPdfToTextApiResponse"/>
+    /// </summary>
+    public interface IPdfToTextApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
     }
 
     /// <summary>
@@ -4611,6 +5682,54 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IRotatePagesApiResponse"/>
+    /// </summary>
+    public interface IRotatePagesApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// The <see cref="ISendAccountEmailActionTestEmailApiResponse"/>
     /// </summary>
     public interface ISendAccountEmailActionTestEmailApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.EmailActionTestEmail>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -4710,6 +5829,60 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ISplitPdfApiResponse"/>
+    /// </summary>
+    public interface ISplitPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
     }
 
     /// <summary>
@@ -5187,10 +6360,78 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IWatermarkPdfApiResponse"/>
+    /// </summary>
+    public interface IWatermarkPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.Job>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
+    }
+
+    /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
     public class ClientEvents
     {
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnAddPageNumbers;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorAddPageNumbers;
+
+        internal void ExecuteOnAddPageNumbers(Client.AddPageNumbersApiResponse apiResponse)
+        {
+            OnAddPageNumbers?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorAddPageNumbers(Exception exception)
+        {
+            OnErrorAddPageNumbers?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
         /// <summary>
         /// The event raised after the server response
         /// </summary>
@@ -5229,6 +6470,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorAskSupportHelp(Exception exception)
         {
             OnErrorAskSupportHelp?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnCompressPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorCompressPdf;
+
+        internal void ExecuteOnCompressPdf(Client.CompressPdfApiResponse apiResponse)
+        {
+            OnCompressPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorCompressPdf(Exception exception)
+        {
+            OnErrorCompressPdf?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -5514,6 +6775,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnDecryptPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorDecryptPdf;
+
+        internal void ExecuteOnDecryptPdf(Client.DecryptPdfApiResponse apiResponse)
+        {
+            OnDecryptPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDecryptPdf(Exception exception)
+        {
+            OnErrorDecryptPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnDeleteAccountEmailAction;
 
         /// <summary>
@@ -5634,6 +6915,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnDeleteJob;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorDeleteJob;
+
+        internal void ExecuteOnDeleteJob(Client.DeleteJobApiResponse apiResponse)
+        {
+            OnDeleteJob?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDeleteJob(Exception exception)
+        {
+            OnErrorDeleteJob?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnDeleteTemplate;
 
         /// <summary>
@@ -5674,6 +6975,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnEncryptPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorEncryptPdf;
+
+        internal void ExecuteOnEncryptPdf(Client.EncryptPdfApiResponse apiResponse)
+        {
+            OnEncryptPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorEncryptPdf(Exception exception)
+        {
+            OnErrorEncryptPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnExpireCombinedPdf;
 
         /// <summary>
@@ -5709,6 +7030,46 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorExpireSubmission(Exception exception)
         {
             OnErrorExpireSubmission?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnExtractPages;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorExtractPages;
+
+        internal void ExecuteOnExtractPages(Client.ExtractPagesApiResponse apiResponse)
+        {
+            OnExtractPages?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorExtractPages(Exception exception)
+        {
+            OnErrorExtractPages?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnFlattenPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorFlattenPdf;
+
+        internal void ExecuteOnFlattenPdf(Client.FlattenPdfApiResponse apiResponse)
+        {
+            OnFlattenPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorFlattenPdf(Exception exception)
+        {
+            OnErrorFlattenPdf?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -5869,6 +7230,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorGetFolder(Exception exception)
         {
             OnErrorGetFolder?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnGetJob;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorGetJob;
+
+        internal void ExecuteOnGetJob(Client.GetJobApiResponse apiResponse)
+        {
+            OnGetJob?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetJob(Exception exception)
+        {
+            OnErrorGetJob?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -6134,6 +7515,46 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnHtmlToPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorHtmlToPdf;
+
+        internal void ExecuteOnHtmlToPdf(Client.HtmlToPdfApiResponse apiResponse)
+        {
+            OnHtmlToPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorHtmlToPdf(Exception exception)
+        {
+            OnErrorHtmlToPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnImagesToPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorImagesToPdf;
+
+        internal void ExecuteOnImagesToPdf(Client.ImagesToPdfApiResponse apiResponse)
+        {
+            OnImagesToPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorImagesToPdf(Exception exception)
+        {
+            OnErrorImagesToPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnListAccountEmailActions;
 
         /// <summary>
@@ -6249,6 +7670,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorListFolders(Exception exception)
         {
             OnErrorListFolders?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnListJobs;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorListJobs;
+
+        internal void ExecuteOnListJobs(Client.ListJobsApiResponse apiResponse)
+        {
+            OnListJobs?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorListJobs(Exception exception)
+        {
+            OnErrorListJobs?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -6374,6 +7815,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnMarkdownToPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorMarkdownToPdf;
+
+        internal void ExecuteOnMarkdownToPdf(Client.MarkdownToPdfApiResponse apiResponse)
+        {
+            OnMarkdownToPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorMarkdownToPdf(Exception exception)
+        {
+            OnErrorMarkdownToPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnMoveFolder;
 
         /// <summary>
@@ -6429,6 +7890,46 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorOpenSupportTicket(Exception exception)
         {
             OnErrorOpenSupportTicket?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnPdfToImages;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorPdfToImages;
+
+        internal void ExecuteOnPdfToImages(Client.PdfToImagesApiResponse apiResponse)
+        {
+            OnPdfToImages?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorPdfToImages(Exception exception)
+        {
+            OnErrorPdfToImages?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnPdfToText;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorPdfToText;
+
+        internal void ExecuteOnPdfToText(Client.PdfToTextApiResponse apiResponse)
+        {
+            OnPdfToText?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorPdfToText(Exception exception)
+        {
+            OnErrorPdfToText?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -6554,6 +8055,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnRotatePages;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorRotatePages;
+
+        internal void ExecuteOnRotatePages(Client.RotatePagesApiResponse apiResponse)
+        {
+            OnRotatePages?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorRotatePages(Exception exception)
+        {
+            OnErrorRotatePages?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnSendAccountEmailActionTestEmail;
 
         /// <summary>
@@ -6609,6 +8130,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorSendSupportFeedback(Exception exception)
         {
             OnErrorSendSupportFeedback?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnSplitPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorSplitPdf;
+
+        internal void ExecuteOnSplitPdf(Client.SplitPdfApiResponse apiResponse)
+        {
+            OnSplitPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorSplitPdf(Exception exception)
+        {
+            OnErrorSplitPdf?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -6870,6 +8411,26 @@ namespace DocSpring.Client.Api
         {
             OnErrorVerifyEmailDomain?.Invoke(this, new ExceptionEventArgs(exception));
         }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnWatermarkPdf;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorWatermarkPdf;
+
+        internal void ExecuteOnWatermarkPdf(Client.WatermarkPdfApiResponse apiResponse)
+        {
+            OnWatermarkPdf?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorWatermarkPdf(Exception exception)
+        {
+            OnErrorWatermarkPdf?.Invoke(this, new ExceptionEventArgs(exception));
+        }
     }
 
     /// <summary>
@@ -6917,6 +8478,620 @@ namespace DocSpring.Client.Api
             HttpClient = httpClient;
             Events = clientEvents;
             BasicTokenProvider = basicTokenProvider;
+        }
+
+        partial void FormatAddPageNumbers(AddPageNumbersRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateAddPageNumbers(AddPageNumbersRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterAddPageNumbersDefaultImplementation(IAddPageNumbersApiResponse apiResponseLocalVar, AddPageNumbersRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterAddPageNumbers(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterAddPageNumbers(ref bool suppressDefaultLog, IAddPageNumbersApiResponse apiResponseLocalVar, AddPageNumbersRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorAddPageNumbersDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddPageNumbersRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorAddPageNumbers(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorAddPageNumbers(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddPageNumbersRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Add page numbers Numbers the pages with a label such as \&quot;Page 2 of 9\&quot;, where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and where to put the page numbers.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IAddPageNumbersApiResponse"/>&gt;</returns>
+        public async Task<IAddPageNumbersApiResponse> AddPageNumbersOrDefaultAsync(AddPageNumbersRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await AddPageNumbersAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Add page numbers Numbers the pages with a label such as \&quot;Page 2 of 9\&quot;, where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and where to put the page numbers.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IAddPageNumbersApiResponse"/>&gt;</returns>
+        public async Task<IAddPageNumbersApiResponse> AddPageNumbersAsync(AddPageNumbersRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateAddPageNumbers(body, idempotencyKey);
+
+                FormatAddPageNumbers(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/add_page_numbers"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/add_page_numbers");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("addPageNumbers", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        AddPageNumbersApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new AddPageNumbersApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/add_page_numbers", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterAddPageNumbersDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnAddPageNumbers(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorAddPageNumbersDefaultImplementation(e, "/jobs/add_page_numbers", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorAddPageNumbers(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="AddPageNumbersApiResponse"/>
+        /// </summary>
+        public partial class AddPageNumbersApiResponse : DocSpring.Client.Client.ApiResponse, IAddPageNumbersApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="AddPageNumbersApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public AddPageNumbersApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="AddPageNumbersApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public AddPageNumbersApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
         partial void FormatAddTemplateFields(ref string templateId, AddTemplateFieldsRequest body, ref Option<string> idempotencyKey);
@@ -7553,7 +9728,7 @@ namespace DocSpring.Client.Api
         partial void OnErrorAskSupportHelp(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AskSupportHelpRequest body, Option<bool> wait, Option<string> idempotencyKey);
 
         /// <summary>
-        /// Ask for help Asks DocSpring&#39;s AI help a question, and answers it at once from DocSpring&#39;s documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;).  It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
+        /// Ask for help Asks DocSpring&#39;s AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what&#39;s planned. It knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;). For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.  Tokens and keys it recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from the question before it&#39;s stored or answered. It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
         /// </summary>
         /// <param name="body">A question about DocSpring. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="wait">On a sync.api host, whether to wait for the answer (the default). With &#x60;false&#x60;, and on other hosts, the response is the pending help request: get it until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. (optional)</param>
@@ -7573,7 +9748,7 @@ namespace DocSpring.Client.Api
         }
 
         /// <summary>
-        /// Ask for help Asks DocSpring&#39;s AI help a question, and answers it at once from DocSpring&#39;s documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;).  It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
+        /// Ask for help Asks DocSpring&#39;s AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn&#39;t sure how to do what its user asked. It opens no ticket and reaches no person, so there&#39;s nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what&#39;s planned. It knows nothing about your account, templates or documents. When it doesn&#39;t solve the problem, send feedback or open a support ticket (&#x60;next&#x60;). For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.  Tokens and keys it recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from the question before it&#39;s stored or answered. It needs no credentials. With them, the question counts against your account&#39;s daily limit, which is higher than an anonymous caller&#39;s, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it&#39;s the pending help request, to get until its &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">A question about DocSpring. Never include secrets, credentials or your users&#39; data.</param>
@@ -7829,6 +10004,620 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatCompressPdf(CompressPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateCompressPdf(CompressPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterCompressPdfDefaultImplementation(ICompressPdfApiResponse apiResponseLocalVar, CompressPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterCompressPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterCompressPdf(ref bool suppressDefaultLog, ICompressPdfApiResponse apiResponseLocalVar, CompressPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorCompressPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, CompressPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorCompressPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorCompressPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, CompressPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Compress a PDF Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can&#39;t be made smaller comes back as it was.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICompressPdfApiResponse"/>&gt;</returns>
+        public async Task<ICompressPdfApiResponse> CompressPdfOrDefaultAsync(CompressPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await CompressPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Compress a PDF Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can&#39;t be made smaller comes back as it was.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICompressPdfApiResponse"/>&gt;</returns>
+        public async Task<ICompressPdfApiResponse> CompressPdfAsync(CompressPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateCompressPdf(body, idempotencyKey);
+
+                FormatCompressPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/compress_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/compress_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("compressPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        CompressPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new CompressPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/compress_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterCompressPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnCompressPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorCompressPdfDefaultImplementation(e, "/jobs/compress_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorCompressPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="CompressPdfApiResponse"/>
+        /// </summary>
+        public partial class CompressPdfApiResponse : DocSpring.Client.Client.ApiResponse, ICompressPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="CompressPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CompressPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="CompressPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CompressPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
                 }
 
                 return result != null;
@@ -15813,6 +18602,620 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatDecryptPdf(DecryptPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateDecryptPdf(DecryptPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterDecryptPdfDefaultImplementation(IDecryptPdfApiResponse apiResponseLocalVar, DecryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterDecryptPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterDecryptPdf(ref bool suppressDefaultLog, IDecryptPdfApiResponse apiResponseLocalVar, DecryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorDecryptPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, DecryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDecryptPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorDecryptPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, DecryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Decrypt a PDF Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDecryptPdfApiResponse"/>&gt;</returns>
+        public async Task<IDecryptPdfApiResponse> DecryptPdfOrDefaultAsync(DecryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DecryptPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Decrypt a PDF Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDecryptPdfApiResponse"/>&gt;</returns>
+        public async Task<IDecryptPdfApiResponse> DecryptPdfAsync(DecryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDecryptPdf(body, idempotencyKey);
+
+                FormatDecryptPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/decrypt_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/decrypt_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("decryptPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DecryptPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DecryptPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/decrypt_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDecryptPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnDecryptPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDecryptPdfDefaultImplementation(e, "/jobs/decrypt_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorDecryptPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DecryptPdfApiResponse"/>
+        /// </summary>
+        public partial class DecryptPdfApiResponse : DocSpring.Client.Client.ApiResponse, IDecryptPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DecryptPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DecryptPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DecryptPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DecryptPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatDeleteAccountEmailAction(ref string emailActionId, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -18469,6 +21872,495 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatDeleteJob(ref string jobId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="jobId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateDeleteJob(string jobId, Option<string> idempotencyKey)
+        {
+            if (jobId == null)
+                throw new ArgumentNullException(nameof(jobId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="jobId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterDeleteJobDefaultImplementation(IDeleteJobApiResponse apiResponseLocalVar, string jobId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterDeleteJob(ref suppressDefaultLog, apiResponseLocalVar, jobId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="jobId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterDeleteJob(ref bool suppressDefaultLog, IDeleteJobApiResponse apiResponseLocalVar, string jobId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="jobId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorDeleteJobDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string jobId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDeleteJob(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, jobId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="jobId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorDeleteJob(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string jobId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Delete a job Deletes a job&#39;s files now, instead of when it expires, and returns the expired job. A job that hasn&#39;t finished is cancelled: it fails with an &#x60;error_message&#x60; saying it was deleted, and isn&#39;t charged.
+        /// </summary>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteJobApiResponse"/>&gt;</returns>
+        public async Task<IDeleteJobApiResponse> DeleteJobOrDefaultAsync(string jobId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DeleteJobAsync(jobId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Delete a job Deletes a job&#39;s files now, instead of when it expires, and returns the expired job. A job that hasn&#39;t finished is cancelled: it fails with an &#x60;error_message&#x60; saying it was deleted, and isn&#39;t charged.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteJobApiResponse"/>&gt;</returns>
+        public async Task<IDeleteJobApiResponse> DeleteJobAsync(string jobId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDeleteJob(jobId, idempotencyKey);
+
+                FormatDeleteJob(ref jobId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/{job_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/{job_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bjob_id%7D", Uri.EscapeDataString(jobId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("DELETE");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("deleteJob", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DeleteJobApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DeleteJobApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/{job_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDeleteJobDefaultImplementation(apiResponseLocalVar, jobId, idempotencyKey);
+
+                        Events.ExecuteOnDeleteJob(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDeleteJobDefaultImplementation(e, "/jobs/{job_id}", uriBuilderLocalVar.Path, jobId, idempotencyKey);
+                Events.ExecuteOnErrorDeleteJob(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DeleteJobApiResponse"/>
+        /// </summary>
+        public partial class DeleteJobApiResponse : DocSpring.Client.Client.ApiResponse, IDeleteJobApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DeleteJobApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteJobApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DeleteJobApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteJobApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse NotFound()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatDeleteTemplate(ref string templateId, ref Option<string> version, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -19464,6 +23356,620 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatEncryptPdf(EncryptPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateEncryptPdf(EncryptPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterEncryptPdfDefaultImplementation(IEncryptPdfApiResponse apiResponseLocalVar, EncryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterEncryptPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterEncryptPdf(ref bool suppressDefaultLog, IEncryptPdfApiResponse apiResponseLocalVar, EncryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorEncryptPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, EncryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorEncryptPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorEncryptPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, EncryptPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Encrypt a PDF Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job&#39;s &#x60;options&#x60;.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and the passwords and permissions to encrypt it with (AES-256).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IEncryptPdfApiResponse"/>&gt;</returns>
+        public async Task<IEncryptPdfApiResponse> EncryptPdfOrDefaultAsync(EncryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await EncryptPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Encrypt a PDF Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job&#39;s &#x60;options&#x60;.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the passwords and permissions to encrypt it with (AES-256).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IEncryptPdfApiResponse"/>&gt;</returns>
+        public async Task<IEncryptPdfApiResponse> EncryptPdfAsync(EncryptPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateEncryptPdf(body, idempotencyKey);
+
+                FormatEncryptPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/encrypt_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/encrypt_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("encryptPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        EncryptPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new EncryptPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/encrypt_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterEncryptPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnEncryptPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorEncryptPdfDefaultImplementation(e, "/jobs/encrypt_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorEncryptPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="EncryptPdfApiResponse"/>
+        /// </summary>
+        public partial class EncryptPdfApiResponse : DocSpring.Client.Client.ApiResponse, IEncryptPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="EncryptPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public EncryptPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="EncryptPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public EncryptPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatExpireCombinedPdf(ref string combinedPdfId, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -20426,6 +24932,1234 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatExtractPages(ExtractPagesRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateExtractPages(ExtractPagesRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterExtractPagesDefaultImplementation(IExtractPagesApiResponse apiResponseLocalVar, ExtractPagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterExtractPages(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterExtractPages(ref bool suppressDefaultLog, IExtractPagesApiResponse apiResponseLocalVar, ExtractPagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorExtractPagesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, ExtractPagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorExtractPages(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorExtractPages(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, ExtractPagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Extract pages from a PDF Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and the pages to put in the new one.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IExtractPagesApiResponse"/>&gt;</returns>
+        public async Task<IExtractPagesApiResponse> ExtractPagesOrDefaultAsync(ExtractPagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ExtractPagesAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Extract pages from a PDF Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the pages to put in the new one.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IExtractPagesApiResponse"/>&gt;</returns>
+        public async Task<IExtractPagesApiResponse> ExtractPagesAsync(ExtractPagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateExtractPages(body, idempotencyKey);
+
+                FormatExtractPages(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/extract_pages"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/extract_pages");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("extractPages", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ExtractPagesApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new ExtractPagesApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/extract_pages", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterExtractPagesDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnExtractPages(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorExtractPagesDefaultImplementation(e, "/jobs/extract_pages", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorExtractPages(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ExtractPagesApiResponse"/>
+        /// </summary>
+        public partial class ExtractPagesApiResponse : DocSpring.Client.Client.ApiResponse, IExtractPagesApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ExtractPagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ExtractPagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ExtractPagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ExtractPagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatFlattenPdf(FlattenPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateFlattenPdf(FlattenPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterFlattenPdfDefaultImplementation(IFlattenPdfApiResponse apiResponseLocalVar, FlattenPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterFlattenPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterFlattenPdf(ref bool suppressDefaultLog, IFlattenPdfApiResponse apiResponseLocalVar, FlattenPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorFlattenPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, FlattenPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorFlattenPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorFlattenPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, FlattenPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Flatten a PDF Draws a PDF&#39;s form fields and annotations into its pages, so they can&#39;t be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF whose form fields and annotations become part of its pages, so they can&#39;t be changed.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFlattenPdfApiResponse"/>&gt;</returns>
+        public async Task<IFlattenPdfApiResponse> FlattenPdfOrDefaultAsync(FlattenPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await FlattenPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Flatten a PDF Draws a PDF&#39;s form fields and annotations into its pages, so they can&#39;t be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF whose form fields and annotations become part of its pages, so they can&#39;t be changed.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IFlattenPdfApiResponse"/>&gt;</returns>
+        public async Task<IFlattenPdfApiResponse> FlattenPdfAsync(FlattenPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateFlattenPdf(body, idempotencyKey);
+
+                FormatFlattenPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/flatten_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/flatten_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("flattenPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        FlattenPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new FlattenPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/flatten_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterFlattenPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnFlattenPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorFlattenPdfDefaultImplementation(e, "/jobs/flatten_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorFlattenPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="FlattenPdfApiResponse"/>
+        /// </summary>
+        public partial class FlattenPdfApiResponse : DocSpring.Client.Client.ApiResponse, IFlattenPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="FlattenPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FlattenPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="FlattenPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public FlattenPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
                 }
 
                 return result != null;
@@ -23888,6 +29622,422 @@ namespace DocSpring.Client.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk(out DocSpring.Client.Model.Folder result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse NotFound()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetJob(ref string jobId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="jobId"></param>
+        /// <returns></returns>
+        private void ValidateGetJob(string jobId)
+        {
+            if (jobId == null)
+                throw new ArgumentNullException(nameof(jobId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="jobId"></param>
+        private void AfterGetJobDefaultImplementation(IGetJobApiResponse apiResponseLocalVar, string jobId)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetJob(ref suppressDefaultLog, apiResponseLocalVar, jobId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="jobId"></param>
+        partial void AfterGetJob(ref bool suppressDefaultLog, IGetJobApiResponse apiResponseLocalVar, string jobId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="jobId"></param>
+        private void OnErrorGetJobDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string jobId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetJob(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, jobId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="jobId"></param>
+        partial void OnErrorGetJob(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string jobId);
+
+        /// <summary>
+        /// Get a job Returns a job, with temporary links to download the files it made once it has run.
+        /// </summary>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetJobApiResponse"/>&gt;</returns>
+        public async Task<IGetJobApiResponse> GetJobOrDefaultAsync(string jobId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetJobAsync(jobId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get a job Returns a job, with temporary links to download the files it made once it has run.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="jobId">The job&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetJobApiResponse"/>&gt;</returns>
+        public async Task<IGetJobApiResponse> GetJobAsync(string jobId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetJob(jobId);
+
+                FormatGetJob(ref jobId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/{job_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/{job_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bjob_id%7D", Uri.EscapeDataString(jobId.ToString()));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("getJob", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        GetJobApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new GetJobApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/{job_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetJobDefaultImplementation(apiResponseLocalVar, jobId);
+
+                        Events.ExecuteOnGetJob(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetJobDefaultImplementation(e, "/jobs/{job_id}", uriBuilderLocalVar.Path, jobId);
+                Events.ExecuteOnErrorGetJob(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetJobApiResponse"/>
+        /// </summary>
+        public partial class GetJobApiResponse : DocSpring.Client.Client.ApiResponse, IGetJobApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetJobApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetJobApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetJobApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetJobApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.Job result)
             {
                 result = null;
 
@@ -27999,7 +34149,7 @@ namespace DocSpring.Client.Api
         partial void OnErrorGetTemplatePageImages(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, Option<string> version);
 
         /// <summary>
-        /// Get images of a template&#39;s pages Returns a JPEG image of each page of a PDF template&#39;s PDF, with temporary links to download them: the draft&#39;s PDF, or a published version&#39;s. Use them to see the pages that fields are placed on. 
+        /// Get images of a template&#39;s pages Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft&#39;s pages, or a published version&#39;s. Use them to see the pages that fields are placed on. They&#39;re the pages the template&#39;s generated PDFs have, in their order (its &#x60;page_list&#x60;). 
         /// </summary>
         /// <param name="templateId">The template&#39;s ID.</param>
         /// <param name="version">A published version (&#x60;1.2.0&#x60;, or &#x60;1&#x60; for the latest 1.x.x), &#x60;latest&#x60; (the newest published version, or the draft when none has been published) or &#x60;draft&#x60;. Default &#x60;draft&#x60;. (optional)</param>
@@ -28018,7 +34168,7 @@ namespace DocSpring.Client.Api
         }
 
         /// <summary>
-        /// Get images of a template&#39;s pages Returns a JPEG image of each page of a PDF template&#39;s PDF, with temporary links to download them: the draft&#39;s PDF, or a published version&#39;s. Use them to see the pages that fields are placed on. 
+        /// Get images of a template&#39;s pages Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft&#39;s pages, or a published version&#39;s. Use them to see the pages that fields are placed on. They&#39;re the pages the template&#39;s generated PDFs have, in their order (its &#x60;page_list&#x60;). 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="templateId">The template&#39;s ID.</param>
@@ -29624,6 +35774,1234 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatHtmlToPdf(HTMLToPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateHtmlToPdf(HTMLToPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterHtmlToPdfDefaultImplementation(IHtmlToPdfApiResponse apiResponseLocalVar, HTMLToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterHtmlToPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterHtmlToPdf(ref bool suppressDefaultLog, IHtmlToPdfApiResponse apiResponseLocalVar, HTMLToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorHtmlToPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, HTMLToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorHtmlToPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorHtmlToPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, HTMLToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Convert HTML to a PDF Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring&#39;s Standard engine converts it, which doesn&#39;t run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">A page of HTML to convert to PDF, as &#x60;html&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. The Standard engine converts it unless you ask for Chromium: it doesn&#39;t run JavaScript, so a page with a script element fails with a message that says to send &#x60;engine&#x60; &#x60;chromium&#x60;. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can&#39;t be downloaded fails the job with a message naming it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHtmlToPdfApiResponse"/>&gt;</returns>
+        public async Task<IHtmlToPdfApiResponse> HtmlToPdfOrDefaultAsync(HTMLToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await HtmlToPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Convert HTML to a PDF Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring&#39;s Standard engine converts it, which doesn&#39;t run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">A page of HTML to convert to PDF, as &#x60;html&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. The Standard engine converts it unless you ask for Chromium: it doesn&#39;t run JavaScript, so a page with a script element fails with a message that says to send &#x60;engine&#x60; &#x60;chromium&#x60;. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can&#39;t be downloaded fails the job with a message naming it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHtmlToPdfApiResponse"/>&gt;</returns>
+        public async Task<IHtmlToPdfApiResponse> HtmlToPdfAsync(HTMLToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateHtmlToPdf(body, idempotencyKey);
+
+                FormatHtmlToPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/html_to_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/html_to_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("htmlToPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        HtmlToPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new HtmlToPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/html_to_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterHtmlToPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnHtmlToPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorHtmlToPdfDefaultImplementation(e, "/jobs/html_to_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorHtmlToPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="HtmlToPdfApiResponse"/>
+        /// </summary>
+        public partial class HtmlToPdfApiResponse : DocSpring.Client.Client.ApiResponse, IHtmlToPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="HtmlToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HtmlToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="HtmlToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HtmlToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatImagesToPdf(ImagesToPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateImagesToPdf(ImagesToPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterImagesToPdfDefaultImplementation(IImagesToPdfApiResponse apiResponseLocalVar, ImagesToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterImagesToPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterImagesToPdf(ref bool suppressDefaultLog, IImagesToPdfApiResponse apiResponseLocalVar, ImagesToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorImagesToPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, ImagesToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorImagesToPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorImagesToPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, ImagesToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Convert images to a PDF Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PNG and JPEG images, one per page, in order.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IImagesToPdfApiResponse"/>&gt;</returns>
+        public async Task<IImagesToPdfApiResponse> ImagesToPdfOrDefaultAsync(ImagesToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ImagesToPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Convert images to a PDF Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PNG and JPEG images, one per page, in order.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IImagesToPdfApiResponse"/>&gt;</returns>
+        public async Task<IImagesToPdfApiResponse> ImagesToPdfAsync(ImagesToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateImagesToPdf(body, idempotencyKey);
+
+                FormatImagesToPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/images_to_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/images_to_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("imagesToPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ImagesToPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new ImagesToPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/images_to_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterImagesToPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnImagesToPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorImagesToPdfDefaultImplementation(e, "/jobs/images_to_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorImagesToPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ImagesToPdfApiResponse"/>
+        /// </summary>
+        public partial class ImagesToPdfApiResponse : DocSpring.Client.Client.ApiResponse, IImagesToPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ImagesToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ImagesToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ImagesToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ImagesToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
                 }
 
                 return result != null;
@@ -32034,6 +39412,396 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatListJobs(ref Option<JobOperationFilter> operation, ref Option<int> limit, ref Option<string> cursor);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="cursor"></param>
+        /// <returns></returns>
+        private void ValidateListJobs(Option<string> cursor)
+        {
+            if (cursor.IsSet && cursor.Value == null)
+                throw new ArgumentNullException(nameof(cursor));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="operation"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void AfterListJobsDefaultImplementation(IListJobsApiResponse apiResponseLocalVar, Option<JobOperationFilter> operation, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLog = false;
+            AfterListJobs(ref suppressDefaultLog, apiResponseLocalVar, operation, limit, cursor);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="operation"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void AfterListJobs(ref bool suppressDefaultLog, IListJobsApiResponse apiResponseLocalVar, Option<JobOperationFilter> operation, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="operation"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void OnErrorListJobsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<JobOperationFilter> operation, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorListJobs(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, operation, limit, cursor);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="operation"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void OnErrorListJobs(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<JobOperationFilter> operation, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// List jobs Returns the jobs in your account, newest first, one page at a time. Filter them by tool with &#x60;operation&#x60;.
+        /// </summary>
+        /// <param name="operation">Only list jobs that ran this tool. (optional)</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListJobsApiResponse"/>&gt;</returns>
+        public async Task<IListJobsApiResponse> ListJobsOrDefaultAsync(Option<JobOperationFilter> operation = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ListJobsAsync(operation, limit, cursor, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// List jobs Returns the jobs in your account, newest first, one page at a time. Filter them by tool with &#x60;operation&#x60;.
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="operation">Only list jobs that ran this tool. (optional)</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListJobsApiResponse"/>&gt;</returns>
+        public async Task<IListJobsApiResponse> ListJobsAsync(Option<JobOperationFilter> operation = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateListJobs(cursor);
+
+                FormatListJobs(ref operation, ref limit, ref cursor);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (operation.IsSet)
+                        parseQueryStringLocalVar["operation"] = ClientUtils.ParameterToString(operation.Value);
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    if (cursor.IsSet)
+                        parseQueryStringLocalVar["cursor"] = ClientUtils.ParameterToString(cursor.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("listJobs", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ListJobsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new ListJobsApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterListJobsDefaultImplementation(apiResponseLocalVar, operation, limit, cursor);
+
+                        Events.ExecuteOnListJobs(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorListJobsDefaultImplementation(e, "/jobs", uriBuilderLocalVar.Path, operation, limit, cursor);
+                Events.ExecuteOnErrorListJobs(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ListJobsApiResponse"/>
+        /// </summary>
+        public partial class ListJobsApiResponse : DocSpring.Client.Client.ApiResponse, IListJobsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ListJobsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListJobsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ListJobsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListJobsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.JobList Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.JobList result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.JobList DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.JobList>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.JobList result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.JobList result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
                 }
 
                 return result != null;
@@ -35034,6 +42802,620 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatMarkdownToPdf(MarkdownToPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateMarkdownToPdf(MarkdownToPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterMarkdownToPdfDefaultImplementation(IMarkdownToPdfApiResponse apiResponseLocalVar, MarkdownToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterMarkdownToPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterMarkdownToPdf(ref bool suppressDefaultLog, IMarkdownToPdfApiResponse apiResponseLocalVar, MarkdownToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorMarkdownToPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, MarkdownToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorMarkdownToPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorMarkdownToPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, MarkdownToPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Convert Markdown to a PDF Converts GitHub Flavored Markdown to PDF with DocSpring&#39;s stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">Markdown to convert to PDF, as &#x60;markdown&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring&#39;s stylesheet for Markdown styles it, and your &#x60;css&#x60; is added after it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IMarkdownToPdfApiResponse"/>&gt;</returns>
+        public async Task<IMarkdownToPdfApiResponse> MarkdownToPdfOrDefaultAsync(MarkdownToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await MarkdownToPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Convert Markdown to a PDF Converts GitHub Flavored Markdown to PDF with DocSpring&#39;s stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">Markdown to convert to PDF, as &#x60;markdown&#x60; or as a file in &#x60;input&#x60; (one of them), with the page&#39;s settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring&#39;s stylesheet for Markdown styles it, and your &#x60;css&#x60; is added after it.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IMarkdownToPdfApiResponse"/>&gt;</returns>
+        public async Task<IMarkdownToPdfApiResponse> MarkdownToPdfAsync(MarkdownToPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateMarkdownToPdf(body, idempotencyKey);
+
+                FormatMarkdownToPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/markdown_to_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/markdown_to_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("markdownToPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        MarkdownToPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new MarkdownToPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/markdown_to_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterMarkdownToPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnMarkdownToPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorMarkdownToPdfDefaultImplementation(e, "/jobs/markdown_to_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorMarkdownToPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="MarkdownToPdfApiResponse"/>
+        /// </summary>
+        public partial class MarkdownToPdfApiResponse : DocSpring.Client.Client.ApiResponse, IMarkdownToPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="MarkdownToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public MarkdownToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="MarkdownToPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public MarkdownToPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatMoveFolder(ref string folderId, MoveFolderRequest body, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -36126,7 +44508,7 @@ namespace DocSpring.Client.Api
         partial void OnErrorOpenSupportTicket(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, OpenSupportTicketRequest body, Option<string> idempotencyKey);
 
         /// <summary>
-        /// Open a support ticket Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+        /// Open a support ticket Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from tickets and replies before they&#39;re stored. 
         /// </summary>
         /// <param name="body">A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
@@ -36145,7 +44527,7 @@ namespace DocSpring.Client.Api
         }
 
         /// <summary>
-        /// Open a support ticket Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+        /// Open a support ticket Opens a support ticket with the DocSpring team, for when you&#39;re blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (&#x60;notifications.email&#x60;), and &#x60;watch_url&#x60; says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (&#x60;source: user&#x60;). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed from tickets and replies before they&#39;re stored. 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users&#39; data.</param>
@@ -36493,6 +44875,1234 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatPdfToImages(PDFToImagesRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidatePdfToImages(PDFToImagesRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterPdfToImagesDefaultImplementation(IPdfToImagesApiResponse apiResponseLocalVar, PDFToImagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterPdfToImages(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterPdfToImages(ref bool suppressDefaultLog, IPdfToImagesApiResponse apiResponseLocalVar, PDFToImagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorPdfToImagesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PDFToImagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorPdfToImages(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorPdfToImages(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PDFToImagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Render PDF pages as images Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToImagesApiResponse"/>&gt;</returns>
+        public async Task<IPdfToImagesApiResponse> PdfToImagesOrDefaultAsync(PDFToImagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await PdfToImagesAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Render PDF pages as images Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission&#39;s page images are free with POST /submissions/{submission_id}/generate_files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToImagesApiResponse"/>&gt;</returns>
+        public async Task<IPdfToImagesApiResponse> PdfToImagesAsync(PDFToImagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidatePdfToImages(body, idempotencyKey);
+
+                FormatPdfToImages(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/pdf_to_images"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/pdf_to_images");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("pdfToImages", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        PdfToImagesApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new PdfToImagesApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/pdf_to_images", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterPdfToImagesDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnPdfToImages(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorPdfToImagesDefaultImplementation(e, "/jobs/pdf_to_images", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorPdfToImages(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="PdfToImagesApiResponse"/>
+        /// </summary>
+        public partial class PdfToImagesApiResponse : DocSpring.Client.Client.ApiResponse, IPdfToImagesApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="PdfToImagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PdfToImagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="PdfToImagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PdfToImagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatPdfToText(PDFToTextRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidatePdfToText(PDFToTextRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterPdfToTextDefaultImplementation(IPdfToTextApiResponse apiResponseLocalVar, PDFToTextRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterPdfToText(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterPdfToText(ref bool suppressDefaultLog, IPdfToTextApiResponse apiResponseLocalVar, PDFToTextRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorPdfToTextDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PDFToTextRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorPdfToText(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorPdfToText(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PDFToTextRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Extract text from a PDF Extracts a PDF&#39;s text into a .txt file, in reading order. Scanned pages have no text (there&#39;s no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF whose text to extract into a .txt file. Scanned pages have no text (there&#39;s no OCR yet).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToTextApiResponse"/>&gt;</returns>
+        public async Task<IPdfToTextApiResponse> PdfToTextOrDefaultAsync(PDFToTextRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await PdfToTextAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Extract text from a PDF Extracts a PDF&#39;s text into a .txt file, in reading order. Scanned pages have no text (there&#39;s no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF whose text to extract into a .txt file. Scanned pages have no text (there&#39;s no OCR yet).</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPdfToTextApiResponse"/>&gt;</returns>
+        public async Task<IPdfToTextApiResponse> PdfToTextAsync(PDFToTextRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidatePdfToText(body, idempotencyKey);
+
+                FormatPdfToText(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/pdf_to_text"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/pdf_to_text");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("pdfToText", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        PdfToTextApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new PdfToTextApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/pdf_to_text", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterPdfToTextDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnPdfToText(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorPdfToTextDefaultImplementation(e, "/jobs/pdf_to_text", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorPdfToText(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="PdfToTextApiResponse"/>
+        /// </summary>
+        public partial class PdfToTextApiResponse : DocSpring.Client.Client.ApiResponse, IPdfToTextApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="PdfToTextApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PdfToTextApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="PdfToTextApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PdfToTextApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
                 }
 
                 return result != null;
@@ -39631,6 +49241,620 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatRotatePages(RotatePagesRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateRotatePages(RotatePagesRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterRotatePagesDefaultImplementation(IRotatePagesApiResponse apiResponseLocalVar, RotatePagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterRotatePages(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterRotatePages(ref bool suppressDefaultLog, IRotatePagesApiResponse apiResponseLocalVar, RotatePagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorRotatePagesDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, RotatePagesRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorRotatePages(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorRotatePages(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, RotatePagesRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Rotate pages Turns pages by 90, 180 or 270 degrees, added to each page&#39;s own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and the pages to rotate.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRotatePagesApiResponse"/>&gt;</returns>
+        public async Task<IRotatePagesApiResponse> RotatePagesOrDefaultAsync(RotatePagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await RotatePagesAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Rotate pages Turns pages by 90, 180 or 270 degrees, added to each page&#39;s own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the pages to rotate.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IRotatePagesApiResponse"/>&gt;</returns>
+        public async Task<IRotatePagesApiResponse> RotatePagesAsync(RotatePagesRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateRotatePages(body, idempotencyKey);
+
+                FormatRotatePages(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/rotate_pages"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/rotate_pages");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("rotatePages", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        RotatePagesApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new RotatePagesApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/rotate_pages", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterRotatePagesDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnRotatePages(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorRotatePagesDefaultImplementation(e, "/jobs/rotate_pages", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorRotatePages(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="RotatePagesApiResponse"/>
+        /// </summary>
+        public partial class RotatePagesApiResponse : DocSpring.Client.Client.ApiResponse, IRotatePagesApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="RotatePagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RotatePagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="RotatePagesApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public RotatePagesApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatSendAccountEmailActionTestEmail(ref string emailActionId, Option<SendAccountEmailActionTestEmailRequest> body, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -40714,7 +50938,7 @@ namespace DocSpring.Client.Api
         partial void OnErrorSendSupportFeedback(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, SendSupportFeedbackRequest body, Option<string> idempotencyKey);
 
         /// <summary>
-        /// Send feedback Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+        /// Send feedback Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed before it&#39;s stored. 
         /// </summary>
         /// <param name="body">Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users&#39; data.</param>
         /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
@@ -40733,7 +50957,7 @@ namespace DocSpring.Client.Api
         }
 
         /// <summary>
-        /// Send feedback Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+        /// Send feedback Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can&#39;t be read back. When you&#39;re blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission&#39;s &#x60;data&#x60; object, are removed before it&#39;s stored. 
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="body">Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users&#39; data.</param>
@@ -41081,6 +51305,670 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatSplitPdf(SplitPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateSplitPdf(SplitPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterSplitPdfDefaultImplementation(ISplitPdfApiResponse apiResponseLocalVar, SplitPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterSplitPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterSplitPdf(ref bool suppressDefaultLog, ISplitPdfApiResponse apiResponseLocalVar, SplitPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorSplitPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, SplitPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorSplitPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorSplitPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, SplitPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Split a PDF Splits a PDF into a file per page, a file every few pages (&#x60;pages_per_file&#x60;), or a file per range (&#x60;ranges&#x60;).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF to split, and where to split it. A job makes at most 100 files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISplitPdfApiResponse"/>&gt;</returns>
+        public async Task<ISplitPdfApiResponse> SplitPdfOrDefaultAsync(SplitPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await SplitPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Split a PDF Splits a PDF into a file per page, a file every few pages (&#x60;pages_per_file&#x60;), or a file per range (&#x60;ranges&#x60;).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF to split, and where to split it. A job makes at most 100 files.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISplitPdfApiResponse"/>&gt;</returns>
+        public async Task<ISplitPdfApiResponse> SplitPdfAsync(SplitPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateSplitPdf(body, idempotencyKey);
+
+                FormatSplitPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/split_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/split_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("splitPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        SplitPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new SplitPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/split_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterSplitPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnSplitPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorSplitPdfDefaultImplementation(e, "/jobs/split_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorSplitPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="SplitPdfApiResponse"/>
+        /// </summary>
+        public partial class SplitPdfApiResponse : DocSpring.Client.Client.ApiResponse, ISplitPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="SplitPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SplitPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="SplitPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SplitPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
                 }
 
                 return result != null;
@@ -47902,6 +58790,620 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatWatermarkPdf(WatermarkPdfRequest body, ref Option<bool> wait, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateWatermarkPdf(WatermarkPdfRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterWatermarkPdfDefaultImplementation(IWatermarkPdfApiResponse apiResponseLocalVar, WatermarkPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterWatermarkPdf(ref suppressDefaultLog, apiResponseLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterWatermarkPdf(ref bool suppressDefaultLog, IWatermarkPdfApiResponse apiResponseLocalVar, WatermarkPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorWatermarkPdfDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, WatermarkPdfRequest body, Option<bool> wait, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorWatermarkPdf(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, wait, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="wait"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorWatermarkPdf(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, WatermarkPdfRequest body, Option<bool> wait, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Watermark a PDF Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <param name="body">The PDF, and the text to put across its pages.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IWatermarkPdfApiResponse"/>&gt;</returns>
+        public async Task<IWatermarkPdfApiResponse> WatermarkPdfOrDefaultAsync(WatermarkPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await WatermarkPdfAsync(body, wait, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Watermark a PDF Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The PDF, and the text to put across its pages.</param>
+        /// <param name="wait">Wait until the job has run before responding. Default true on sync.api hosts. (optional)</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IWatermarkPdfApiResponse"/>&gt;</returns>
+        public async Task<IWatermarkPdfApiResponse> WatermarkPdfAsync(WatermarkPdfRequest body, Option<bool> wait = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateWatermarkPdf(body, idempotencyKey);
+
+                FormatWatermarkPdf(body, ref wait, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/jobs/watermark_pdf"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/jobs/watermark_pdf");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (wait.IsSet)
+                        parseQueryStringLocalVar["wait"] = ClientUtils.ParameterToString(wait.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("watermarkPdf", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        WatermarkPdfApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new WatermarkPdfApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/jobs/watermark_pdf", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterWatermarkPdfDefaultImplementation(apiResponseLocalVar, body, wait, idempotencyKey);
+
+                        Events.ExecuteOnWatermarkPdf(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorWatermarkPdfDefaultImplementation(e, "/jobs/watermark_pdf", uriBuilderLocalVar.Path, body, wait, idempotencyKey);
+                Events.ExecuteOnErrorWatermarkPdf(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="WatermarkPdfApiResponse"/>
+        /// </summary>
+        public partial class WatermarkPdfApiResponse : DocSpring.Client.Client.ApiResponse, IWatermarkPdfApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="WatermarkPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public WatermarkPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="WatermarkPdfApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public WatermarkPdfApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.Job Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.Job result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.Job DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.Job>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.Job result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.Job result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse PaymentRequired()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnPaymentRequired(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultPaymentRequired();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultPaymentRequired()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsPaymentRequired
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnPaymentRequired(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryPaymentRequired(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = PaymentRequired();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)402);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse GatewayTimeout()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnGatewayTimeout(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultGatewayTimeout();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultGatewayTimeout()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnGatewayTimeout(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
                 }
 
                 return result != null;

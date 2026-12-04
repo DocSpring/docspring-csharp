@@ -513,6 +513,24 @@ namespace DocSpring.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Markdown'
+        /// </summary>
+        [Fact]
+        public void MarkdownTest()
+        {
+            // TODO unit test for the property 'Markdown'
+        }
+
+        /// <summary>
+        /// Test the property 'HtmlEngine'
+        /// </summary>
+        [Fact]
+        public void HtmlEngineTest()
+        {
+            // TODO unit test for the property 'HtmlEngine'
+        }
+
+        /// <summary>
         /// Test the property 'Layout'
         /// </summary>
         [Fact]

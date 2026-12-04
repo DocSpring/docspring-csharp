@@ -178,5 +178,14 @@ namespace DocSpring.Client.Test.Model
         {
             // TODO unit test for the property 'EmailDomainId'
         }
+
+        /// <summary>
+        /// Test the property 'JobId'
+        /// </summary>
+        [Fact]
+        public void JobIdTest()
+        {
+            // TODO unit test for the property 'JobId'
+        }
     }
 }

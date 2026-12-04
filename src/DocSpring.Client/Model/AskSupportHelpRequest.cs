@@ -31,7 +31,7 @@ namespace DocSpring.Client.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AskSupportHelpRequest" /> class.
         /// </summary>
-        /// <param name="question">What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.</param>
+        /// <param name="question">What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.</param>
         /// <param name="tool">The API operation, MCP tool or CLI command involved, if any.</param>
         /// <param name="error">The exact error text, if any.</param>
         /// <param name="conversation">For a chat: the questions and answers so far, oldest first, when &#x60;question&#x60; follows on from them. At most 40 turns: start a new conversation after that.</param>
@@ -48,9 +48,9 @@ namespace DocSpring.Client.Model
         partial void OnCreated();
 
         /// <summary>
-        /// What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.
+        /// What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.
         /// </summary>
-        /// <value>What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.</value>
+        /// <value>What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as &#x60;conversation&#x60;.</value>
         [JsonPropertyName("question")]
         public string Question { get; set; }
 
