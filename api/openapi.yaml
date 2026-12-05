@@ -24301,7 +24301,7 @@ components:
           - $ref: "#/components/schemas/Typeface"
           description: "Text display only: the font, one of `Helvetica`, `Arial`,\
             \ `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`,\
-            \ `Questrial`, `Times New Roman`, `Dancing Script`, `Lovtony Script`,\
+            \ `Questrial`, `Times New Roman`, `Dancing Script`, `Mrs Saint Delafield`,\
             \ or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and\
             \ `Ubuntu Mono`. Empty uses the template's default typeface."
           x-nullable: true
@@ -30677,7 +30677,7 @@ components:
       - Questrial
       - Times New Roman
       - Dancing Script
-      - Lovtony Script
+      - Mrs Saint Delafield
       title: Typeface
       type: string
     TextOverflow:
@@ -33370,7 +33370,7 @@ components:
           - $ref: "#/components/schemas/Typeface"
           description: "Text display only: the font, one of `Helvetica`, `Arial`,\
             \ `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`,\
-            \ `Questrial`, `Times New Roman`, `Dancing Script`, `Lovtony Script`,\
+            \ `Questrial`, `Times New Roman`, `Dancing Script`, `Mrs Saint Delafield`,\
             \ or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and\
             \ `Ubuntu Mono`. Empty uses the template's default typeface."
           x-nullable: true

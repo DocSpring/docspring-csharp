@@ -47,6 +47,10 @@ namespace DocSpring.Client.Client
                     options.AddApiHttpClients(client =>
                     {
                         client.BaseAddress = new Uri(baseUrl);
+                        // Wait for the API's answer. HttpClient gives up after 100 seconds, before an Enterprise
+                        // install's synchronous API answers (it waits up to 300 seconds by default for a PDF, then
+                        // sends the pending submission), and a call that gave up looks failed though the PDF was made
+                        client.Timeout = System.Threading.Timeout.InfiniteTimeSpan;
                     }, http => { });
                 });
 

@@ -124,14 +124,14 @@ namespace DocSpring.Client.Model
         public static Typeface DancingScript { get; } = new Typeface("Dancing Script");
 
         /// <summary>
-        /// Lovtony Script
+        /// Mrs Saint Delafield
         /// </summary>
-        public static Typeface LovtonyScript { get; } = new Typeface("Lovtony Script");
+        public static Typeface MrsSaintDelafield { get; } = new Typeface("Mrs Saint Delafield");
 
         /// <summary>
         /// The values this client knows
         /// </summary>
-        public static IReadOnlyList<Typeface> Values { get; } = new[] { Inconsolata, RobotoMono, UbuntuMono, Menlo, Courier, Helvetica, Arial, Calibri, OpenSans, Roboto, Lato, Poppins, PublicSans, Questrial, TimesNewRoman, DancingScript, LovtonyScript };
+        public static IReadOnlyList<Typeface> Values { get; } = new[] { Inconsolata, RobotoMono, UbuntuMono, Menlo, Courier, Helvetica, Arial, Calibri, OpenSans, Roboto, Lato, Poppins, PublicSans, Questrial, TimesNewRoman, DancingScript, MrsSaintDelafield };
 
         /// <summary>
         /// Whether the value is one this client knows: a newer API can return values added after it was released

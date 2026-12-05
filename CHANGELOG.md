@@ -1,3 +1,9 @@
+### 4.8.1 [December 4, 2026]
+
+- Fixed: a client from `DocSpring.Sdk.NewClient` or `NewClientFromEnv` waits for the API's answer. It gave up after
+  100 seconds, `HttpClient`'s default, before an Enterprise install's synchronous API answers a slow PDF (it waits up
+  to 300 seconds by default, then answers with the pending submission).
+
 ### 4.8.0 [December 4, 2026]
 
 - New: the PDF tools, which run on files you send, with no template. `split_pdf`, `extract_pages`,
@@ -354,6 +360,8 @@
   going on each page: its image, its fields and AI naming) and `field_logic_status` (the AI logic step that runs once
   every page's fields are done, and can still rename fields and add rules). Field setup is finished when
   `document.state` is `processed` and `field_logic_status` isn't `pending` or `processing`.
+- Templates: `alignment` can be `justify`, in a template's `defaults` and in `add_fields`: each line of a text
+  field's paragraphs stretches to the width of the field, except the last.
 
 ### 3.5.0 [October 18, 2026]
 

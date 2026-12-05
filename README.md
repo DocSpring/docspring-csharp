@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside C# code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.8.0. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
+Version 4.8.1. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
 
 ## Install and configure
 
@@ -235,7 +235,7 @@ The fork changes the C# generator:
 On top of the generated code, we add:
 
 - A client constructor that reads your credentials, region and host from the environment.
-- `DocSpring.Sdk.NewClient(...)` and `DocSpring.Sdk.NewClientFromEnv()`, which build a client without a .NET host builder.
+- `DocSpring.Sdk.NewClient(...)` and `DocSpring.Sdk.NewClientFromEnv()`, which build a client without a .NET host builder. Its calls wait for the API's answer, where `HttpClient` gives up after 100 seconds.
 - `DocSpring.Webhooks.VerifyWebhookSignature(payload, signatureHeader, secret)` checks a webhook request's `X-DocSpring-Signature` header, with `toleranceSeconds` and `now` arguments.
 
 Each release regenerates every file, so a change made only here would be lost in the next one. Issues and pull
