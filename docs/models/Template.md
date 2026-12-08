@@ -36,7 +36,6 @@ Name | Type | Description | Notes
 **SignatureRequestNotificationEmails** | **List&lt;string&gt;** | Who DocSpring tells when a signature request's document is completed or declined, or an email bounces or can't be sent: members of your DocSpring team or addresses at your verified email domains. Empty means your account's owner. A submission's `notification_emails` replaces them. | 
 **ShowFillAgainButton** | **bool** | Whether the web form's success screen has a "Fill out again" button, which clears the form so someone can fill it in again. | 
 **FormSectionsInOrder** | **bool** | Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers. | 
-**HasSlackWebhookUrl** | **bool** | Whether `slack_webhook_url` is set. | 
 **Defaults** | [**TemplateDefaults**](TemplateDefaults.md) |  | 
 **FieldDependencies** | [**List&lt;TemplateFieldDependency&gt;**](TemplateFieldDependency.md) | Conditional logic: each rule shows or hides its target fields, or makes them required, depending on the values of other fields. | 
 **FieldGroups** | [**List&lt;FieldGroup&gt;**](FieldGroup.md) | The groups of the template's fields, with their settings. A field's name puts it in groups: `address/city` is in the group `address`, and `items/0/price` is in the list `items` and its items' group `items/~`. | 

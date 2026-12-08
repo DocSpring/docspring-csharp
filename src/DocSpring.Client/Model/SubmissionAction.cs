@@ -24,22 +24,24 @@ using DocSpring.Client.Client;
 namespace DocSpring.Client.Model
 {
     /// <summary>
-    /// An upload of a PDF to your storage, such as an S3 bucket, or an email action&#39;s email.
+    /// An upload of a PDF to your storage, such as an S3 bucket, an email action&#39;s email, or a Slack notification&#39;s message.
     /// </summary>
     public partial class SubmissionAction : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SubmissionAction" /> class.
         /// </summary>
-        /// <param name="id">The upload&#39;s ID.</param>
-        /// <param name="state">&#x60;pending&#x60; until the upload or email has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage or the email service rejected it. &#x60;error&#x60;: it failed in DocSpring.</param>
-        /// <param name="actionType">The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, or &#x60;email&#x60; for an email action&#39;s email.</param>
-        /// <param name="resultData">Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.</param>
+        /// <param name="id">The ID of the upload, email or Slack message.</param>
+        /// <param name="state">&#x60;pending&#x60; until the upload, email or Slack message has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage, the email service or Slack rejected it. &#x60;error&#x60;: it failed in DocSpring.</param>
+        /// <param name="actionType">The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, &#x60;email&#x60; for an email action&#39;s email, or &#x60;slack_webhook&#x60; for a Slack notification&#39;s message.</param>
+        /// <param name="resultData">Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the &#x60;message&#x60; that was posted and Slack&#39;s &#x60;response_code&#x60;, or &#x60;response_code&#x60; and &#x60;response_body&#x60; when Slack refused it, or only &#x60;skipped&#x60; when the Slack notification was deleted or turned off before the message was posted. The &#x60;message&#x60; is null when the submission&#39;s data is left out.</param>
         /// <param name="integrationId">The ID of the account integration it used.</param>
-        /// <param name="emailActionId">The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.</param>
-        /// <param name="errorMessage">Why the upload failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;.</param>
+        /// <param name="emailActionId">The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.</param>
+        /// <param name="slackNotificationId">The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.</param>
+        /// <param name="event">The event a Slack notification posted the message for, such as &#x60;submission.processed&#x60; or &#x60;signature_request.completed&#x60;. Null for an upload or an email.</param>
+        /// <param name="errorMessage">Why the upload, email or Slack message failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;, or why a Slack message was skipped.</param>
         [JsonConstructor]
-        public SubmissionAction(string id, SubmissionActionState state, SubmissionActionType actionType, Dictionary<string, Object> resultData, string integrationId = default, string emailActionId = default, string errorMessage = default)
+        public SubmissionAction(string id, SubmissionActionState state, SubmissionActionType actionType, Dictionary<string, Object> resultData, string integrationId = default, string emailActionId = default, string slackNotificationId = default, string @event = default, string errorMessage = default)
         {
             Id = id;
             State = state;
@@ -47,6 +49,8 @@ namespace DocSpring.Client.Model
             ResultData = resultData;
             IntegrationId = integrationId;
             EmailActionId = emailActionId;
+            SlackNotificationId = slackNotificationId;
+            Event = @event;
             ErrorMessage = errorMessage;
             OnCreated();
         }
@@ -54,30 +58,30 @@ namespace DocSpring.Client.Model
         partial void OnCreated();
 
         /// <summary>
-        /// &#x60;pending&#x60; until the upload or email has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage or the email service rejected it. &#x60;error&#x60;: it failed in DocSpring.
+        /// &#x60;pending&#x60; until the upload, email or Slack message has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage, the email service or Slack rejected it. &#x60;error&#x60;: it failed in DocSpring.
         /// </summary>
-        /// <value>&#x60;pending&#x60; until the upload or email has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage or the email service rejected it. &#x60;error&#x60;: it failed in DocSpring.</value>
+        /// <value>&#x60;pending&#x60; until the upload, email or Slack message has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage, the email service or Slack rejected it. &#x60;error&#x60;: it failed in DocSpring.</value>
         [JsonPropertyName("state")]
         public SubmissionActionState State { get; set; }
 
         /// <summary>
-        /// The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, or &#x60;email&#x60; for an email action&#39;s email.
+        /// The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, &#x60;email&#x60; for an email action&#39;s email, or &#x60;slack_webhook&#x60; for a Slack notification&#39;s message.
         /// </summary>
-        /// <value>The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, or &#x60;email&#x60; for an email action&#39;s email.</value>
+        /// <value>The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, &#x60;email&#x60; for an email action&#39;s email, or &#x60;slack_webhook&#x60; for a Slack notification&#39;s message.</value>
         [JsonPropertyName("action_type")]
         public SubmissionActionType ActionType { get; set; }
 
         /// <summary>
-        /// The upload&#39;s ID.
+        /// The ID of the upload, email or Slack message.
         /// </summary>
-        /// <value>The upload&#39;s ID.</value>
+        /// <value>The ID of the upload, email or Slack message.</value>
         [JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
-        /// Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.
+        /// Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the &#x60;message&#x60; that was posted and Slack&#39;s &#x60;response_code&#x60;, or &#x60;response_code&#x60; and &#x60;response_body&#x60; when Slack refused it, or only &#x60;skipped&#x60; when the Slack notification was deleted or turned off before the message was posted. The &#x60;message&#x60; is null when the submission&#39;s data is left out.
         /// </summary>
-        /// <value>Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.</value>
+        /// <value>Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the &#x60;message&#x60; that was posted and Slack&#39;s &#x60;response_code&#x60;, or &#x60;response_code&#x60; and &#x60;response_body&#x60; when Slack refused it, or only &#x60;skipped&#x60; when the Slack notification was deleted or turned off before the message was posted. The &#x60;message&#x60; is null when the submission&#39;s data is left out.</value>
         [JsonPropertyName("result_data")]
         public Dictionary<string, Object> ResultData { get; set; }
 
@@ -89,16 +93,30 @@ namespace DocSpring.Client.Model
         public string IntegrationId { get; set; }
 
         /// <summary>
-        /// The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.
+        /// The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.
         /// </summary>
-        /// <value>The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.</value>
+        /// <value>The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.</value>
         [JsonPropertyName("email_action_id")]
         public string EmailActionId { get; set; }
 
         /// <summary>
-        /// Why the upload failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;.
+        /// The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.
         /// </summary>
-        /// <value>Why the upload failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;.</value>
+        /// <value>The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.</value>
+        [JsonPropertyName("slack_notification_id")]
+        public string SlackNotificationId { get; set; }
+
+        /// <summary>
+        /// The event a Slack notification posted the message for, such as &#x60;submission.processed&#x60; or &#x60;signature_request.completed&#x60;. Null for an upload or an email.
+        /// </summary>
+        /// <value>The event a Slack notification posted the message for, such as &#x60;submission.processed&#x60; or &#x60;signature_request.completed&#x60;. Null for an upload or an email.</value>
+        [JsonPropertyName("event")]
+        public string Event { get; set; }
+
+        /// <summary>
+        /// Why the upload, email or Slack message failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;, or why a Slack message was skipped.
+        /// </summary>
+        /// <value>Why the upload, email or Slack message failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;, or why a Slack message was skipped.</value>
         [JsonPropertyName("error_message")]
         public string ErrorMessage { get; set; }
 
@@ -122,6 +140,8 @@ namespace DocSpring.Client.Model
             sb.Append("  ResultData: ").Append(ResultData).Append("\n");
             sb.Append("  IntegrationId: ").Append(IntegrationId).Append("\n");
             sb.Append("  EmailActionId: ").Append(EmailActionId).Append("\n");
+            sb.Append("  SlackNotificationId: ").Append(SlackNotificationId).Append("\n");
+            sb.Append("  Event: ").Append(Event).Append("\n");
             sb.Append("  ErrorMessage: ").Append(ErrorMessage).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
             sb.Append("}\n");
@@ -177,6 +197,8 @@ namespace DocSpring.Client.Model
             Option<Dictionary<string, Object>> resultData = default;
             Option<string> integrationId = default;
             Option<string> emailActionId = default;
+            Option<string> slackNotificationId = default;
+            Option<string> varEvent = default;
             Option<string> errorMessage = default;
 
             while (utf8JsonReader.Read())
@@ -212,6 +234,12 @@ namespace DocSpring.Client.Model
                         case "email_action_id":
                             emailActionId = new Option<string>(utf8JsonReader.GetString());
                             break;
+                        case "slack_notification_id":
+                            slackNotificationId = new Option<string>(utf8JsonReader.GetString());
+                            break;
+                        case "event":
+                            varEvent = new Option<string>(utf8JsonReader.GetString());
+                            break;
                         case "error_message":
                             errorMessage = new Option<string>(utf8JsonReader.GetString());
                             break;
@@ -239,6 +267,12 @@ namespace DocSpring.Client.Model
             if (!emailActionId.IsSet)
                 throw new JsonException("Property is required for class SubmissionAction: email_action_id.");
 
+            if (!slackNotificationId.IsSet)
+                throw new JsonException("Property is required for class SubmissionAction: slack_notification_id.");
+
+            if (!varEvent.IsSet)
+                throw new JsonException("Property is required for class SubmissionAction: event.");
+
             if (!errorMessage.IsSet)
                 throw new JsonException("Property is required for class SubmissionAction: error_message.");
 
@@ -254,7 +288,7 @@ namespace DocSpring.Client.Model
             if (resultData.IsSet && resultData.Value == null)
                 throw new JsonException("Property is not nullable for class SubmissionAction: result_data.");
 
-            return new SubmissionAction(id.Value, state.Value.Value, actionType.Value.Value, resultData.Value, integrationId.Value, emailActionId.Value, errorMessage.Value);
+            return new SubmissionAction(id.Value, state.Value.Value, actionType.Value.Value, resultData.Value, integrationId.Value, emailActionId.Value, slackNotificationId.Value, varEvent.Value, errorMessage.Value);
         }
 
         /// <summary>
@@ -298,6 +332,16 @@ namespace DocSpring.Client.Model
                 writer.WriteString("email_action_id", submissionAction.EmailActionId);
             else
                 writer.WriteNull("email_action_id");
+
+            if (submissionAction.SlackNotificationId != null)
+                writer.WriteString("slack_notification_id", submissionAction.SlackNotificationId);
+            else
+                writer.WriteNull("slack_notification_id");
+
+            if (submissionAction.Event != null)
+                writer.WriteString("event", submissionAction.Event);
+            else
+                writer.WriteNull("event");
 
             if (submissionAction.ErrorMessage != null)
                 writer.WriteString("error_message", submissionAction.ErrorMessage);

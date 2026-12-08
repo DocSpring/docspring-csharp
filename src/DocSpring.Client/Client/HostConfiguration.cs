@@ -65,6 +65,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new CompressPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new CopyTemplateRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateAccountEmailActionRequestJsonConverter());
+            _jsonOptions.Converters.Add(new CreateAccountSlackNotificationRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateCombinedPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateCustomFileFromUploadRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateEmailActionRequestJsonConverter());
@@ -72,6 +73,7 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new CreateFolderRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateSignatureRequestEventRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateSignatureRequestTokenRequestJsonConverter());
+            _jsonOptions.Converters.Add(new CreateSlackNotificationRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateSubmissionBatchRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateSubmissionRequestJsonConverter());
             _jsonOptions.Converters.Add(new CreateTemplatePreviewRequestJsonConverter());
@@ -247,6 +249,16 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new SignatureRequestTokenTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new SigningOrderJsonConverter());
             _jsonOptions.Converters.Add(new SigningOrderNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationCustomizationJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationEventJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationEventNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationListJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationSettingJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationSettingNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationSubmissionTypeJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationSubmissionTypeNullableJsonConverter());
+            _jsonOptions.Converters.Add(new SlackNotificationTestMessageJsonConverter());
             _jsonOptions.Converters.Add(new SplitPdfRequestJsonConverter());
             _jsonOptions.Converters.Add(new StringConditionTypeJsonConverter());
             _jsonOptions.Converters.Add(new StringConditionTypeNullableJsonConverter());
@@ -374,9 +386,12 @@ namespace DocSpring.Client.Client
             _jsonOptions.Converters.Add(new TypefaceJsonConverter());
             _jsonOptions.Converters.Add(new TypefaceNullableJsonConverter());
             _jsonOptions.Converters.Add(new UpdateAccountEmailActionRequestJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateAccountSlackNotificationRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateEmailActionCustomizationRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateEmailActionRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateSignatureRequestRequestJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateSlackNotificationCustomizationRequestJsonConverter());
+            _jsonOptions.Converters.Add(new UpdateSlackNotificationRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateTemplateDocumentRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateTemplateFieldsRequestJsonConverter());
             _jsonOptions.Converters.Add(new UpdateTemplateRequestJsonConverter());
@@ -447,7 +462,7 @@ namespace DocSpring.Client.Client
 
             List<IHttpClientBuilder> builders = new List<IHttpClientBuilder>();
 
-            builders.Add(_services.AddHttpClient<DocSpring.Client.Api.IClient, DocSpring.Client.Api.Client>("DocSpring.Client.Api.IClient", (serviceProvider, c) => { c.DefaultRequestHeaders.UserAgent.ParseAdd("docspring-csharp-4.8.1"); client(serviceProvider, c); }));
+            builders.Add(_services.AddHttpClient<DocSpring.Client.Api.IClient, DocSpring.Client.Api.Client>("DocSpring.Client.Api.IClient", (serviceProvider, c) => { c.DefaultRequestHeaders.UserAgent.ParseAdd("docspring-csharp-4.9.0"); client(serviceProvider, c); }));
 
             foreach (IHttpClientBuilder instance in builders)
             {

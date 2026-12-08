@@ -396,15 +396,6 @@ namespace DocSpring.Client.Test.Model
         }
 
         /// <summary>
-        /// Test the property 'SlackWebhookUrl'
-        /// </summary>
-        [Fact]
-        public void SlackWebhookUrlTest()
-        {
-            // TODO unit test for the property 'SlackWebhookUrl'
-        }
-
-        /// <summary>
         /// Test the property 'Defaults'
         /// </summary>
         [Fact]

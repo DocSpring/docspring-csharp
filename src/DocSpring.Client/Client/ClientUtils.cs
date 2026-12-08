@@ -216,6 +216,12 @@ namespace DocSpring.Client.Client
                 return SignatureRequestTokenTypeValueConverter.ToJsonValue(signatureRequestTokenType);
             if (obj is SigningOrder signingOrder)
                 return SigningOrderValueConverter.ToJsonValue(signingOrder);
+            if (obj is SlackNotificationEvent slackNotificationEvent)
+                return SlackNotificationEventValueConverter.ToJsonValue(slackNotificationEvent);
+            if (obj is SlackNotificationSetting slackNotificationSetting)
+                return SlackNotificationSettingValueConverter.ToJsonValue(slackNotificationSetting);
+            if (obj is SlackNotificationSubmissionType slackNotificationSubmissionType)
+                return SlackNotificationSubmissionTypeValueConverter.ToJsonValue(slackNotificationSubmissionType);
             if (obj is StringConditionType stringConditionType)
                 return StringConditionTypeValueConverter.ToJsonValue(stringConditionType);
             if (obj is SubmissionActionState submissionActionState)

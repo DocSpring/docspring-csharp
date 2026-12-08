@@ -10,6 +10,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**CompressPdf**](Client.md#compresspdf) | **POST** /jobs/compress_pdf | Compress a PDF |
 | [**CopyTemplate**](Client.md#copytemplate) | **POST** /templates/{template_id}/copy | Copy a template |
 | [**CreateAccountEmailAction**](Client.md#createaccountemailaction) | **POST** /email_actions | Create an account email action |
+| [**CreateAccountSlackNotification**](Client.md#createaccountslacknotification) | **POST** /slack_notifications | Create an account Slack notification |
 | [**CreateCombinedPdf**](Client.md#createcombinedpdf) | **POST** /combined_pdfs | Combine PDFs |
 | [**CreateCustomFileFromUpload**](Client.md#createcustomfilefromupload) | **POST** /custom_files | Create a custom file from an upload |
 | [**CreateEmailAction**](Client.md#createemailaction) | **POST** /templates/{template_id}/email_actions | Create an email action |
@@ -17,6 +18,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**CreateFolder**](Client.md#createfolder) | **POST** /folders | Create a folder |
 | [**CreateSignatureRequestEvent**](Client.md#createsignaturerequestevent) | **POST** /signature_requests/{signature_request_id}/events | Record a signature request event |
 | [**CreateSignatureRequestToken**](Client.md#createsignaturerequesttoken) | **POST** /signature_requests/{signature_request_id}/tokens | Create a signature request token |
+| [**CreateSlackNotification**](Client.md#createslacknotification) | **POST** /templates/{template_id}/slack_notifications | Create a Slack notification |
 | [**CreateSubmission**](Client.md#createsubmission) | **POST** /templates/{template_id}/submissions | Generate a PDF |
 | [**CreateSubmissionBatch**](Client.md#createsubmissionbatch) | **POST** /submissions/batches | Generate PDFs in a batch |
 | [**CreateTemplate**](Client.md#createtemplate) | **POST** /templates | Create a template |
@@ -24,12 +26,15 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**CreateWebhook**](Client.md#createwebhook) | **POST** /webhooks | Create a webhook |
 | [**DecryptPdf**](Client.md#decryptpdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF |
 | [**DeleteAccountEmailAction**](Client.md#deleteaccountemailaction) | **DELETE** /email_actions/{email_action_id} | Delete an account email action |
+| [**DeleteAccountSlackNotification**](Client.md#deleteaccountslacknotification) | **DELETE** /slack_notifications/{slack_notification_id} | Delete an account Slack notification |
 | [**DeleteCustomFile**](Client.md#deletecustomfile) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file |
 | [**DeleteEmailAction**](Client.md#deleteemailaction) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action |
 | [**DeleteEmailActionCustomization**](Client.md#deleteemailactioncustomization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization |
 | [**DeleteEmailDomain**](Client.md#deleteemaildomain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain |
 | [**DeleteFolder**](Client.md#deletefolder) | **DELETE** /folders/{folder_id} | Delete a folder |
 | [**DeleteJob**](Client.md#deletejob) | **DELETE** /jobs/{job_id} | Delete a job |
+| [**DeleteSlackNotification**](Client.md#deleteslacknotification) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id} | Delete a Slack notification |
+| [**DeleteSlackNotificationCustomization**](Client.md#deleteslacknotificationcustomization) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Reset an account Slack notification's customization |
 | [**DeleteTemplate**](Client.md#deletetemplate) | **DELETE** /templates/{template_id} | Delete a template |
 | [**DeleteWebhook**](Client.md#deletewebhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook |
 | [**EncryptPdf**](Client.md#encryptpdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF |
@@ -40,6 +45,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**GenerateSubmissionFiles**](Client.md#generatesubmissionfiles) | **POST** /submissions/{submission_id}/generate_files | Generate more files |
 | [**GenerateSubmissionPreview**](Client.md#generatesubmissionpreview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF |
 | [**GetAccountEmailAction**](Client.md#getaccountemailaction) | **GET** /email_actions/{email_action_id} | Get an account email action |
+| [**GetAccountSlackNotification**](Client.md#getaccountslacknotification) | **GET** /slack_notifications/{slack_notification_id} | Get an account Slack notification |
 | [**GetCombinedPdf**](Client.md#getcombinedpdf) | **GET** /combined_pdfs/{combined_pdf_id} | Get a combined PDF |
 | [**GetCustomFile**](Client.md#getcustomfile) | **GET** /custom_files/{custom_file_id} | Get a custom file |
 | [**GetEmailAction**](Client.md#getemailaction) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action |
@@ -48,6 +54,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**GetJob**](Client.md#getjob) | **GET** /jobs/{job_id} | Get a job |
 | [**GetPresignUrl**](Client.md#getpresignurl) | **GET** /uploads/presign | Get a presigned URL to upload a file |
 | [**GetSignatureRequest**](Client.md#getsignaturerequest) | **GET** /signature_requests/{signature_request_id} | Get a signature request |
+| [**GetSlackNotification**](Client.md#getslacknotification) | **GET** /templates/{template_id}/slack_notifications/{slack_notification_id} | Get a Slack notification |
 | [**GetSubmission**](Client.md#getsubmission) | **GET** /submissions/{submission_id} | Get a submission |
 | [**GetSubmissionBatch**](Client.md#getsubmissionbatch) | **GET** /submissions/batches/{submission_batch_id} | Get a batch |
 | [**GetSupportHelp**](Client.md#getsupporthelp) | **GET** /support/help/{support_help_id} | Get a help request |
@@ -62,12 +69,14 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**HtmlToPdf**](Client.md#htmltopdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF |
 | [**ImagesToPdf**](Client.md#imagestopdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF |
 | [**ListAccountEmailActions**](Client.md#listaccountemailactions) | **GET** /email_actions | List account email actions |
+| [**ListAccountSlackNotifications**](Client.md#listaccountslacknotifications) | **GET** /slack_notifications | List account Slack notifications |
 | [**ListCombinedPdfs**](Client.md#listcombinedpdfs) | **GET** /combined_pdfs | List combined PDFs |
 | [**ListCustomFiles**](Client.md#listcustomfiles) | **GET** /custom_files | List custom files |
 | [**ListEmailActions**](Client.md#listemailactions) | **GET** /templates/{template_id}/email_actions | List email actions |
 | [**ListEmailDomains**](Client.md#listemaildomains) | **GET** /email_domains | List email domains |
 | [**ListFolders**](Client.md#listfolders) | **GET** /folders | List folders |
 | [**ListJobs**](Client.md#listjobs) | **GET** /jobs | List jobs |
+| [**ListSlackNotifications**](Client.md#listslacknotifications) | **GET** /templates/{template_id}/slack_notifications | List Slack notifications |
 | [**ListSubmissions**](Client.md#listsubmissions) | **GET** /submissions | List submissions |
 | [**ListSupportTickets**](Client.md#listsupporttickets) | **GET** /support/tickets | List support tickets |
 | [**ListTemplateFields**](Client.md#listtemplatefields) | **GET** /templates/{template_id}/fields | List a template's fields |
@@ -88,14 +97,19 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**RestoreTemplateVersion**](Client.md#restoretemplateversion) | **POST** /templates/{template_id}/restore_version | Restore a template version |
 | [**RotatePages**](Client.md#rotatepages) | **POST** /jobs/rotate_pages | Rotate pages |
 | [**SendAccountEmailActionTestEmail**](Client.md#sendaccountemailactiontestemail) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action |
+| [**SendAccountSlackNotificationTestMessage**](Client.md#sendaccountslacknotificationtestmessage) | **POST** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification |
 | [**SendEmailActionTestEmail**](Client.md#sendemailactiontestemail) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email |
+| [**SendSlackNotificationTestMessage**](Client.md#sendslacknotificationtestmessage) | **POST** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message |
 | [**SendSupportFeedback**](Client.md#sendsupportfeedback) | **POST** /support/feedback | Send feedback |
 | [**SplitPdf**](Client.md#splitpdf) | **POST** /jobs/split_pdf | Split a PDF |
 | [**TestAuthentication**](Client.md#testauthentication) | **GET** /authentication | Test authentication |
 | [**UpdateAccountEmailAction**](Client.md#updateaccountemailaction) | **PUT** /email_actions/{email_action_id} | Update an account email action |
+| [**UpdateAccountSlackNotification**](Client.md#updateaccountslacknotification) | **PUT** /slack_notifications/{slack_notification_id} | Update an account Slack notification |
 | [**UpdateEmailAction**](Client.md#updateemailaction) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action |
 | [**UpdateEmailActionCustomization**](Client.md#updateemailactioncustomization) | **PUT** /templates/{template_id}/email_actions/{email_action_id}/customization | Customize an account email action for a template |
 | [**UpdateSignatureRequest**](Client.md#updatesignaturerequest) | **PUT** /signature_requests/{signature_request_id} | Update a signature request |
+| [**UpdateSlackNotification**](Client.md#updateslacknotification) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id} | Update a Slack notification |
+| [**UpdateSlackNotificationCustomization**](Client.md#updateslacknotificationcustomization) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Customize an account Slack notification for a template |
 | [**UpdateTemplate**](Client.md#updatetemplate) | **PUT** /templates/{template_id} | Update a template |
 | [**UpdateTemplateDocument**](Client.md#updatetemplatedocument) | **PUT** /templates/{template_id}/document | Replace a template's document |
 | [**UpdateTemplateFields**](Client.md#updatetemplatefields) | **PUT** /templates/{template_id}/fields | Update a template's fields |
@@ -357,6 +371,47 @@ Adds an email action to your account. It sends for every template, or only for t
 | **201** | account email action created |  -  |
 | **422** | unknown template |  -  |
 | **403** | email actions turned off for the account |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="createaccountslacknotification"></a>
+# **CreateAccountSlackNotification**
+> SlackNotification CreateAccountSlackNotification (CreateAccountSlackNotificationRequest body, string idempotencyKey = null)
+
+Create an account Slack notification
+
+Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | [**CreateAccountSlackNotificationRequest**](CreateAccountSlackNotificationRequest.md) | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | account Slack notification created |  -  |
+| **422** | invalid Slack notification |  -  |
+| **403** | over the plan's active integrations |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -654,6 +709,49 @@ Creates a token that opens the signature request without signing in, in a form e
 | **409** | signature request finished |  -  |
 | **422** | invalid token request |  -  |
 | **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="createslacknotification"></a>
+# **CreateSlackNotification**
+> SlackNotification CreateSlackNotification (string templateId, CreateSlackNotificationRequest body, string idempotencyKey = null)
+
+Create a Slack notification
+
+Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **body** | [**CreateSlackNotificationRequest**](CreateSlackNotificationRequest.md) | The Slack notification to create. Properties left out get their defaults. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Slack notification created |  -  |
+| **422** | invalid Slack notification |  -  |
+| **403** | over the plan's active integrations |  -  |
+| **409** | locked template |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -961,6 +1059,45 @@ Deletes one of your account's email actions, with every template's customization
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="deleteaccountslacknotification"></a>
+# **DeleteAccountSlackNotification**
+> SlackNotification DeleteAccountSlackNotification (string slackNotificationId, string idempotencyKey = null)
+
+Delete an account Slack notification
+
+Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **slackNotificationId** | **string** | The account Slack notification's ID. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification deleted |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="deletecustomfile"></a>
 # **DeleteCustomFile**
 > CustomFile DeleteCustomFile (string customFileId, string idempotencyKey = null)
@@ -1200,6 +1337,88 @@ Deletes a job's files now, instead of when it expires, and returns the expired j
 | **200** | job deleted |  -  |
 | **403** | test API token |  -  |
 | **404** | job not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="deleteslacknotification"></a>
+# **DeleteSlackNotification**
+> SlackNotification DeleteSlackNotification (string templateId, string slackNotificationId, string idempotencyKey = null)
+
+Delete a Slack notification
+
+Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The Slack notification's ID. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification deleted |  -  |
+| **409** | locked template |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="deleteslacknotificationcustomization"></a>
+# **DeleteSlackNotificationCustomization**
+> SlackNotification DeleteSlackNotificationCustomization (string templateId, string slackNotificationId, string idempotencyKey = null)
+
+Reset an account Slack notification's customization
+
+Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The ID of one of your account's Slack notifications that posts for the template. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | customization reset |  -  |
+| **409** | locked template |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -1627,6 +1846,45 @@ Returns one of your account's email actions, with its settings and whether its e
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="getaccountslacknotification"></a>
+# **GetAccountSlackNotification**
+> SlackNotification GetAccountSlackNotification (string slackNotificationId)
+
+Get an account Slack notification
+
+Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **slackNotificationId** | **string** | The account Slack notification's ID. |  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification |  -  |
+| **404** | account Slack notification not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="getcombinedpdf"></a>
 # **GetCombinedPdf**
 > CombinedPdf GetCombinedPdf (string combinedPdfId)
@@ -1930,6 +2188,46 @@ Returns a signature request, with the values the person has entered so far.
 |-------------|-------------|------------------|
 | **200** | signature request |  -  |
 | **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="getslacknotification"></a>
+# **GetSlackNotification**
+> SlackNotification GetSlackNotification (string templateId, string slackNotificationId)
+
+Get a Slack notification
+
+Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The Slack notification's ID. |  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification |  -  |
+| **404** | Slack notification not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -2503,6 +2801,45 @@ Returns your account's email actions, newest first, one page at a time. Each one
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="listaccountslacknotifications"></a>
+# **ListAccountSlackNotifications**
+> SlackNotificationList ListAccountSlackNotifications (int limit = null, string cursor = null)
+
+List account Slack notifications
+
+Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **limit** | **int** | How many items to return (1-100, default 50). | [optional] [default to 50] |
+| **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional]  |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notifications |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="listcombinedpdfs"></a>
 # **ListCombinedPdfs**
 > CombinedPdfList ListCombinedPdfs (int limit = null, string cursor = null)
@@ -2739,6 +3076,47 @@ Returns the jobs in your account, newest first, one page at a time. Filter them 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | jobs |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="listslacknotifications"></a>
+# **ListSlackNotifications**
+> SlackNotificationList ListSlackNotifications (string templateId, int limit = null, string cursor = null)
+
+List Slack notifications
+
+Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **limit** | **int** | How many items to return (1-100, default 50). | [optional] [default to 50] |
+| **cursor** | **string** | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional]  |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notifications |  -  |
+| **404** | template not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -3604,6 +3982,46 @@ Sends the account email action's email to the API token's user only, as it would
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="sendaccountslacknotificationtestmessage"></a>
+# **SendAccountSlackNotificationTestMessage**
+> SlackNotificationTestMessage SendAccountSlackNotificationTestMessage (string slackNotificationId, string idempotencyKey = null)
+
+Send a test message for an account Slack notification
+
+Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **slackNotificationId** | **string** | The account Slack notification's ID. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | test message posted |  -  |
+| **409** | Slack refused the message |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="sendemailactiontestemail"></a>
 # **SendEmailActionTestEmail**
 > EmailActionTestEmail SendEmailActionTestEmail (string templateId, string emailActionId, string idempotencyKey = null)
@@ -3641,6 +4059,47 @@ Sends the email action's email to the API token's user only, with each field and
 | **200** | test email sent |  -  |
 | **409** | email action that cannot send |  -  |
 | **403** | email actions turned off for the account |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="sendslacknotificationtestmessage"></a>
+# **SendSlackNotificationTestMessage**
+> SlackNotificationTestMessage SendSlackNotificationTestMessage (string templateId, string slackNotificationId, string idempotencyKey = null)
+
+Send a test Slack message
+
+Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The Slack notification's ID. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | test message posted |  -  |
+| **409** | Slack refused the message |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -3805,6 +4264,47 @@ Changes one of your account's email actions. Properties left out keep their valu
 
 [[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
 
+<a id="updateaccountslacknotification"></a>
+# **UpdateAccountSlackNotification**
+> SlackNotification UpdateAccountSlackNotification (string slackNotificationId, UpdateAccountSlackNotificationRequest body, string idempotencyKey = null)
+
+Update an account Slack notification
+
+Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **slackNotificationId** | **string** | The account Slack notification's ID. |  |
+| **body** | [**UpdateAccountSlackNotificationRequest**](UpdateAccountSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification updated |  -  |
+| **422** | invalid Slack notification |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
 <a id="updateemailaction"></a>
 # **UpdateEmailAction**
 > EmailAction UpdateEmailAction (string templateId, string emailActionId, UpdateEmailActionRequest body, string idempotencyKey = null)
@@ -3929,6 +4429,92 @@ Changes a pending signature request's metadata, or how your app authenticated th
 | **409** | signature request completed |  -  |
 | **422** | invalid request |  -  |
 | **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="updateslacknotification"></a>
+# **UpdateSlackNotification**
+> SlackNotification UpdateSlackNotification (string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, string idempotencyKey = null)
+
+Update a Slack notification
+
+Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The Slack notification's ID. |  |
+| **body** | [**UpdateSlackNotificationRequest**](UpdateSlackNotificationRequest.md) | The settings to change. Properties left out keep their values. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification updated |  -  |
+| **422** | invalid Slack notification |  -  |
+| **409** | account Slack notification |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#methods) [[Back to Model list]](../../README.md#methods) [[Back to README]](../../README.md)
+
+<a id="updateslacknotificationcustomization"></a>
+# **UpdateSlackNotificationCustomization**
+> SlackNotification UpdateSlackNotificationCustomization (string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, string idempotencyKey = null)
+
+Customize an account Slack notification for a template
+
+Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **templateId** | **string** | The template's ID. |  |
+| **slackNotificationId** | **string** | The ID of one of your account's Slack notifications that posts for the template. |  |
+| **body** | [**UpdateSlackNotificationCustomizationRequest**](UpdateSlackNotificationCustomizationRequest.md) | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts. |  |
+| **idempotencyKey** | **string** | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional]  |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | customization saved |  -  |
+| **422** | invalid customization |  -  |
+| **409** | template's own Slack notification |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 

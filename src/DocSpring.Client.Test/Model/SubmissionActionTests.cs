@@ -108,6 +108,24 @@ namespace DocSpring.Client.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SlackNotificationId'
+        /// </summary>
+        [Fact]
+        public void SlackNotificationIdTest()
+        {
+            // TODO unit test for the property 'SlackNotificationId'
+        }
+
+        /// <summary>
+        /// Test the property 'Event'
+        /// </summary>
+        [Fact]
+        public void EventTest()
+        {
+            // TODO unit test for the property 'Event'
+        }
+
+        /// <summary>
         /// Test the property 'ErrorMessage'
         /// </summary>
         [Fact]

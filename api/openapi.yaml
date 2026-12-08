@@ -832,6 +832,794 @@ paths:
       tags:
       - Client
       x-codegen-request-body-name: body
+  /slack_notifications:
+    get:
+      description: |
+        Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a
+        Slack channel for the events it lists, for every template or for the templates and folders it lists. A
+        template's own Slack notifications are listed with the template
+        (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned.
+      operationId: listAccountSlackNotifications
+      parameters:
+      - description: "How many items to return (1-100, default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          type: integer
+        style: form
+      - description: "The previous page's `next_cursor`, to get the next page. It's\
+          \ the ID of that page's last item, so get the next page before you delete\
+          \ or change the items on this one."
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can't be blank
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                account Slack notifications:
+                  summary: account Slack notifications
+                  value:
+                    data:
+                    - id: tpa_1234567890abcdef01
+                      template_id: null
+                      template_ids: []
+                      folder_ids: []
+                      name: Errors
+                      enabled: true
+                      channel: null
+                      events:
+                      - submission.failed
+                      messages: {}
+                      include_links: true
+                      submission_type: live
+                      failure_notifications_enabled: true
+                      consecutive_failures: 0
+                      failing_since: null
+                      last_failure_at: null
+                      last_failure_message: null
+                      disabled_at: null
+                      disabled_reason: null
+                      customization: null
+                      created_at: 2018-10-20T09:00:00Z
+                      updated_at: 2018-10-20T09:00:00Z
+                    next_cursor: null
+              schema:
+                $ref: "#/components/schemas/SlackNotificationList"
+          description: account Slack notifications
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: List account Slack notifications
+      tags:
+      - Client
+    post:
+      description: |
+        Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for
+        every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids`
+        (and the folders inside them). Each template can turn it off or change its settings for that template only
+        (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an
+        incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard.
+      operationId: createAccountSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              account Slack notification created:
+                summary: account Slack notification created
+                value:
+                  name: Lease errors
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/abcdefghijklmnopqrstuvwx
+                  events:
+                  - submission.failed
+                  - signature_request.declined
+                  messages:
+                    submission.failed: ":x: {{ template.name }} failed: {{ submission.error\
+                      \ }}"
+                  folder_ids:
+                  - fld_1234567890abcdef01
+              account Slack notification with the defaults:
+                summary: account Slack notification with the defaults
+                value:
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/abcdefghijklmnopqrstuvwx
+              Slack notification that is off, for an account at its limit:
+                summary: "Slack notification that is off, for an account at its limit"
+                value:
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/abcdefghijklmnopqrstuvwx
+                  enabled: false
+            schema:
+              $ref: "#/components/schemas/CreateAccountSlackNotificationRequest"
+        description: "The account Slack notification to create. Properties left out\
+          \ get their defaults, and it posts for every template unless it lists `template_ids`\
+          \ or `folder_ids`."
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                account Slack notification created:
+                  summary: account Slack notification created
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids: []
+                    folder_ids:
+                    - fld_1234567890abcdef01
+                    name: Lease errors
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.failed
+                    - signature_request.declined
+                    messages:
+                      submission.failed: ":x: {{ template.name }} failed: {{ submission.error\
+                        \ }}"
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: account Slack notification created
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid Slack notification:
+                  summary: invalid Slack notification
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /messages for submission.processed:\
+                        \ Variable '{{' was not properly terminated with regexp: /\\\
+                        }\\}/; /template_ids has an ID that isn't one of your templates:\
+                        \ tpl_missing"
+                      details:
+                      - code: invalid
+                        message: "for submission.processed: Variable '{{' was not\
+                          \ properly terminated with regexp: /\\}\\}/"
+                        pointer: /messages
+                      - code: invalid
+                        message: "has an ID that isn't one of your templates: tpl_missing"
+                        pointer: /template_ids
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: invalid Slack notification
+        "403":
+          content:
+            application/json:
+              examples:
+                over the plan's active integrations:
+                  summary: over the plan's active integrations
+                  value:
+                    error:
+                      code: upgrade_required
+                      message: "Your Developer plan includes 3 active integrations\
+                        \ (storage destinations, webhooks and Slack notifications),\
+                        \ and this account has 3: 3 webhooks. To add another, turn\
+                        \ one off or upgrade to Starter or higher. You can try Starter\
+                        \ free for 14 days from the Billing page."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: over the plan's active integrations
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Create an account Slack notification
+      tags:
+      - Client
+      x-codegen-request-body-name: body
+  /slack_notifications/{slack_notification_id}:
+    delete:
+      description: |
+        Deletes one of your account's Slack notifications, with every template's customization of it. Messages it
+        has already queued aren't posted. Submissions keep the record of the messages it posted.
+      operationId: deleteAccountSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The account Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                account Slack notification deleted:
+                  summary: account Slack notification deleted
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids: []
+                    folder_ids: []
+                    name: Errors
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.failed
+                    messages: {}
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: account Slack notification deleted
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Delete an account Slack notification
+      tags:
+      - Client
+    get:
+      description: |
+        Returns one of your account's Slack notifications, with its settings and whether its messages are failing.
+        Its webhook URL is never returned.
+      operationId: getAccountSlackNotification
+      parameters:
+      - description: The account Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                account Slack notification:
+                  summary: account Slack notification
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids: []
+                    folder_ids: []
+                    name: Errors
+                    enabled: true
+                    channel: "#errors in Acme"
+                    events:
+                    - submission.failed
+                    messages: {}
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: account Slack notification
+        "404":
+          content:
+            application/json:
+              examples:
+                account Slack notification not found:
+                  summary: account Slack notification not found
+                  value:
+                    error:
+                      code: not_found
+                      message: There's no Slack notification with ID tpa_1234567890abcdef01
+                        in this account.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: account Slack notification not found
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Get an account Slack notification
+      tags:
+      - Client
+    parameters:
+    - description: The account Slack notification's ID.
+      explode: false
+      in: path
+      name: slack_notification_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    put:
+      description: |
+        Changes one of your account's Slack notifications. Properties left out keep their values. Its templates'
+        customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for
+        every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post
+        to another channel.
+      operationId: updateAccountSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The account Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              account Slack notification updated:
+                summary: account Slack notification updated
+                value:
+                  template_ids:
+                  - tpl_1234567890abcdef01
+                  events:
+                  - submission.failed
+                  - submission.processed
+                  submission_type: all
+              account Slack notification that posts to another channel:
+                summary: account Slack notification that posts to another channel
+                value:
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/another
+            schema:
+              $ref: "#/components/schemas/UpdateAccountSlackNotificationRequest"
+        description: The settings to change. Properties left out keep their values.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                account Slack notification updated:
+                  summary: account Slack notification updated
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids:
+                    - tpl_1234567890abcdef01
+                    folder_ids: []
+                    name: Errors
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.failed
+                    - submission.processed
+                    messages: {}
+                    include_links: true
+                    submission_type: all
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: account Slack notification updated
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid Slack notification:
+                  summary: invalid Slack notification
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /messages/submission.failed must\
+                        \ be at most 2000 characters"
+                      details:
+                      - code: maxLength
+                        message: must be at most 2000 characters
+                        pointer: /messages/submission.failed
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: invalid Slack notification
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Update an account Slack notification
+      tags:
+      - Client
+      x-codegen-request-body-name: body
+  /slack_notifications/{slack_notification_id}/test_message:
+    parameters:
+    - description: The account Slack notification's ID.
+      explode: false
+      in: path
+      name: slack_notification_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    post:
+      description: |
+        Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The
+        message says it's a test, names the API token's user and lists the events the Slack notification posts. It
+        isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.
+
+        An app connected with OAuth can only send a test message for a Slack notification it created. You can send
+        20 test messages an hour.
+      operationId: sendAccountSlackNotificationTestMessage
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The account Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                test message posted:
+                  summary: test message posted
+                  value:
+                    channel: "#errors in Acme"
+              schema:
+                $ref: "#/components/schemas/SlackNotificationTestMessage"
+          description: test message posted
+        "409":
+          content:
+            application/json:
+              examples:
+                Slack refused the message:
+                  summary: Slack refused the message
+                  value:
+                    error:
+                      code: conflict
+                      message: "Slack refused the message (404: no_service)."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Slack refused the message
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Send a test message for an account Slack notification
+      tags:
+      - Client
   /authentication:
     get:
       description: |
@@ -9250,6 +10038,1272 @@ paths:
       tags:
       - Client
       x-codegen-request-body-name: body
+  /templates/{template_id}/slack_notifications:
+    get:
+      description: |
+        Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for
+        it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists.
+        An account Slack notification (`template_id` null) shows the settings it posts with for this template, with
+        the template's changes in `customization`. A Slack notification's webhook URL is never returned.
+      operationId: listSlackNotifications
+      parameters:
+      - description: "How many items to return (1-100, default 50)."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          type: integer
+        style: form
+      - description: "The previous page's `next_cursor`, to get the next page. It's\
+          \ the ID of that page's last item, so get the next page before you delete\
+          \ or change the items on this one."
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can't be blank
+        style: form
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Slack notifications:
+                  summary: Slack notifications
+                  value:
+                    data:
+                    - id: tpa_1234567890abcdef01
+                      template_id: tpl_1234567890abcdef01
+                      template_ids: []
+                      folder_ids: []
+                      name: Leases
+                      enabled: true
+                      channel: null
+                      events:
+                      - submission.processed
+                      - signature_request.completed
+                      messages: {}
+                      include_links: true
+                      submission_type: live
+                      failure_notifications_enabled: true
+                      consecutive_failures: 0
+                      failing_since: null
+                      last_failure_at: null
+                      last_failure_message: null
+                      disabled_at: null
+                      disabled_reason: null
+                      customization: null
+                      created_at: 2018-10-20T09:00:00Z
+                      updated_at: 2018-10-20T09:00:00Z
+                    next_cursor: null
+              schema:
+                $ref: "#/components/schemas/SlackNotificationList"
+          description: Slack notifications
+        "404":
+          content:
+            application/json:
+              examples:
+                template not found:
+                  summary: template not found
+                  value:
+                    error:
+                      code: not_found
+                      message: "There's no template with ID tpl_1234567890abcdef01\
+                        \ in this account. Check the ID, and that the API token is\
+                        \ from the template's account."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: template not found
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: List Slack notifications
+      tags:
+      - Client
+    parameters:
+    - description: The template's ID.
+      explode: false
+      in: path
+      name: template_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    post:
+      description: |
+        Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each
+        of its `events`: a document that's generated, a submission that fails, or a signature request that's sent,
+        opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your
+        own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account
+        Slack notification instead (`POST /slack_notifications`).
+      operationId: createSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Slack notification created:
+                summary: Slack notification created
+                value:
+                  name: Signed leases
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/abcdefghijklmnopqrstuvwx
+                  events:
+                  - signature_request.completed
+                  - submission.processed
+                  messages:
+                    signature_request.completed: "{{ signer.name }} signed the lease\
+                      \ for {{ data.tenant_name }}"
+                  submission_type: all
+              Slack notification with the defaults:
+                summary: Slack notification with the defaults
+                value:
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/abcdefghijklmnopqrstuvwx
+            schema:
+              $ref: "#/components/schemas/CreateSlackNotificationRequest"
+        description: The Slack notification to create. Properties left out get their
+          defaults.
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                Slack notification created:
+                  summary: Slack notification created
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: tpl_1234567890abcdef01
+                    template_ids: []
+                    folder_ids: []
+                    name: Signed leases
+                    enabled: true
+                    channel: null
+                    events:
+                    - signature_request.completed
+                    - submission.processed
+                    messages:
+                      signature_request.completed: "{{ signer.name }} signed the lease\
+                        \ for {{ data.tenant_name }}"
+                    include_links: true
+                    submission_type: all
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: Slack notification created
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid Slack notification:
+                  summary: invalid Slack notification
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /messages for submission.processed:\
+                        \ undefined variable data.missing_field; /webhook_url must\
+                        \ start with https:// or http://"
+                      details:
+                      - code: invalid
+                        message: "for submission.processed: undefined variable data.missing_field"
+                        pointer: /messages
+                      - code: invalid
+                        message: must start with https:// or http://
+                        pointer: /webhook_url
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: invalid Slack notification
+        "403":
+          content:
+            application/json:
+              examples:
+                over the plan's active integrations:
+                  summary: over the plan's active integrations
+                  value:
+                    error:
+                      code: upgrade_required
+                      message: "Your Developer plan includes 3 active integrations\
+                        \ (storage destinations, webhooks and Slack notifications),\
+                        \ and this account has 3: 3 webhooks. To add another, turn\
+                        \ one off or upgrade to Starter or higher. You can try Starter\
+                        \ free for 14 days from the Billing page."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: over the plan's active integrations
+        "409":
+          content:
+            application/json:
+              examples:
+                locked template:
+                  summary: locked template
+                  value:
+                    error:
+                      code: conflict
+                      message: "Template tpl_1234567890abcdef01 is locked, so its\
+                        \ Slack notifications can't change. Set locked to false first\
+                        \ (PUT /templates/tpl_1234567890abcdef01)."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: locked template
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Create a Slack notification
+      tags:
+      - Client
+      x-codegen-request-body-name: body
+  /templates/{template_id}/slack_notifications/{slack_notification_id}:
+    delete:
+      description: |
+        Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of
+        the messages it posted.
+      operationId: deleteSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Slack notification deleted:
+                  summary: Slack notification deleted
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: tpl_1234567890abcdef01
+                    template_ids: []
+                    folder_ids: []
+                    name: Leases
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.processed
+                    - signature_request.completed
+                    messages: {}
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: Slack notification deleted
+        "409":
+          content:
+            application/json:
+              examples:
+                locked template:
+                  summary: locked template
+                  value:
+                    error:
+                      code: conflict
+                      message: "Template tpl_1234567890abcdef01 is locked, so its\
+                        \ Slack notifications can't change. Set locked to false first\
+                        \ (PUT /templates/tpl_1234567890abcdef01)."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: locked template
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Delete a Slack notification
+      tags:
+      - Client
+    get:
+      description: |
+        Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its
+        webhook URL is never returned.
+      operationId: getSlackNotification
+      parameters:
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Slack notification:
+                  summary: Slack notification
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: tpl_1234567890abcdef01
+                    template_ids: []
+                    folder_ids: []
+                    name: Leases
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.processed
+                    - signature_request.completed
+                    messages: {}
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 2
+                    failing_since: 2018-10-19T09:00:00Z
+                    last_failure_at: 2018-10-20T08:00:00Z
+                    last_failure_message: "Slack refused the message (500: server_error)"
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: Slack notification
+        "404":
+          content:
+            application/json:
+              examples:
+                Slack notification not found:
+                  summary: Slack notification not found
+                  value:
+                    error:
+                      code: not_found
+                      message: Template tpl_1234567890abcdef01 has no Slack notification
+                        with ID tpa_missing.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Slack notification not found
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Get a Slack notification
+      tags:
+      - Client
+    parameters:
+    - description: The template's ID.
+      explode: false
+      in: path
+      name: template_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    - description: The Slack notification's ID.
+      explode: false
+      in: path
+      name: slack_notification_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    put:
+      description: |
+        Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to
+        stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to
+        post to another channel.
+      operationId: updateSlackNotification
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Slack notification updated:
+                summary: Slack notification updated
+                value:
+                  events:
+                  - submission.failed
+                  include_links: false
+              Slack notification turned back on with a new webhook URL:
+                summary: Slack notification turned back on with a new webhook URL
+                value:
+                  enabled: true
+                  webhook_url: https://hooks.slack.com/services/T0000/B0000/new
+            schema:
+              $ref: "#/components/schemas/UpdateSlackNotificationRequest"
+        description: The settings to change. Properties left out keep their values.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Slack notification updated:
+                  summary: Slack notification updated
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: tpl_1234567890abcdef01
+                    template_ids: []
+                    folder_ids: []
+                    name: Leases
+                    enabled: true
+                    channel: null
+                    events:
+                    - submission.failed
+                    messages: {}
+                    include_links: false
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: Slack notification updated
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid Slack notification:
+                  summary: invalid Slack notification
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /webhook_url can't be a DocSpring\
+                        \ URL"
+                      details:
+                      - code: invalid
+                        message: can't be a DocSpring URL
+                        pointer: /webhook_url
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: invalid Slack notification
+        "409":
+          content:
+            application/json:
+              examples:
+                account Slack notification:
+                  summary: account Slack notification
+                  value:
+                    error:
+                      code: conflict
+                      message: "Slack notification tpa_1234567890abcdef01 is one of\
+                        \ your account's Slack notifications: change it with PUT /slack_notifications/tpa_1234567890abcdef01,\
+                        \ or change it for this template only with PUT /templates/tpl_1234567890abcdef01/slack_notifications/tpa_1234567890abcdef01/customization."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: account Slack notification
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Update a Slack notification
+      tags:
+      - Client
+      x-codegen-request-body-name: body
+  /templates/{template_id}/slack_notifications/{slack_notification_id}/customization:
+    delete:
+      description: |
+        Removes the template's changes to one of your account's Slack notifications: it posts for this template as it
+        is, and again if the template had turned it off.
+      operationId: deleteSlackNotificationCustomization
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The ID of one of your account's Slack notifications that posts
+          for the template.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                customization reset:
+                  summary: customization reset
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids: []
+                    folder_ids: []
+                    name: Errors
+                    enabled: true
+                    channel: "#errors in Acme"
+                    events:
+                    - submission.failed
+                    messages: {}
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization: null
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: customization reset
+        "409":
+          content:
+            application/json:
+              examples:
+                locked template:
+                  summary: locked template
+                  value:
+                    error:
+                      code: conflict
+                      message: "Template tpl_1234567890abcdef01 is locked, so its\
+                        \ Slack notifications can't change. Set locked to false first\
+                        \ (PUT /templates/tpl_1234567890abcdef01)."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: locked template
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Reset an account Slack notification's customization
+      tags:
+      - Client
+    parameters:
+    - description: The template's ID.
+      explode: false
+      in: path
+      name: template_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    - description: The ID of one of your account's Slack notifications that posts
+        for the template.
+      explode: false
+      in: path
+      name: slack_notification_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    put:
+      description: |
+        Changes one of your account's Slack notifications for this template only, replacing any changes the template
+        had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack
+        notification, including later changes to it. A template's `messages` replace the account's event by event.
+        Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another
+        channel, create a Slack notification on the template.
+      operationId: updateSlackNotificationCustomization
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The ID of one of your account's Slack notifications that posts
+          for the template.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              customization saved:
+                summary: customization saved
+                value:
+                  events:
+                  - submission.failed
+                  - signature_request.declined
+                  messages:
+                    submission.failed: ":x: The lease for {{ data.tenant_name }} failed"
+              account Slack notification turned off for the template:
+                summary: account Slack notification turned off for the template
+                value:
+                  enabled: false
+              customization that changes nothing:
+                summary: customization that changes nothing
+                value:
+                  enabled: true
+            schema:
+              $ref: "#/components/schemas/UpdateSlackNotificationCustomizationRequest"
+        description: "The template's changes to the account Slack notification, replacing\
+          \ any it had. Each setting you send is changed for this template, and the\
+          \ ones you leave out follow the account Slack notification. `enabled: false`\
+          \ stops it posting for this template; left out, it posts."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                customization saved:
+                  summary: customization saved
+                  value:
+                    id: tpa_1234567890abcdef01
+                    template_id: null
+                    template_ids: []
+                    folder_ids: []
+                    name: Errors
+                    enabled: true
+                    channel: "#errors in Acme"
+                    events:
+                    - submission.failed
+                    - signature_request.declined
+                    messages:
+                      submission.failed: ":x: The lease for {{ data.tenant_name }}\
+                        \ failed"
+                    include_links: true
+                    submission_type: live
+                    failure_notifications_enabled: true
+                    consecutive_failures: 0
+                    failing_since: null
+                    last_failure_at: null
+                    last_failure_message: null
+                    disabled_at: null
+                    disabled_reason: null
+                    customization:
+                      enabled: true
+                      customized:
+                      - events
+                      - messages
+                      created_at: 2018-10-20T09:00:00Z
+                      updated_at: 2018-10-20T09:00:00Z
+                    created_at: 2018-10-20T09:00:00Z
+                    updated_at: 2018-10-20T09:00:00Z
+              schema:
+                $ref: "#/components/schemas/SlackNotification"
+          description: customization saved
+        "422":
+          content:
+            application/json:
+              examples:
+                invalid customization:
+                  summary: invalid customization
+                  value:
+                    error:
+                      code: validation_failed
+                      message: "Invalid request: /messages for submission.failed:\
+                        \ undefined variable data.missing_field"
+                      details:
+                      - code: invalid
+                        message: "for submission.failed: undefined variable data.missing_field"
+                        pointer: /messages
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: invalid customization
+        "409":
+          content:
+            application/json:
+              examples:
+                template's own Slack notification:
+                  summary: template's own Slack notification
+                  value:
+                    error:
+                      code: conflict
+                      message: "Slack notification tpa_1234567890abcdef01 belongs\
+                        \ to this template, so it has no customization: change it\
+                        \ with PUT /templates/tpl_1234567890abcdef01/slack_notifications/tpa_1234567890abcdef01."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: template's own Slack notification
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Customize an account Slack notification for a template
+      tags:
+      - Client
+      x-codegen-request-body-name: body
+  /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message:
+    parameters:
+    - description: The template's ID.
+      explode: false
+      in: path
+      name: template_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    - description: The Slack notification's ID.
+      explode: false
+      in: path
+      name: slack_notification_id
+      required: true
+      schema:
+        type: string
+      style: simple
+    post:
+      description: |
+        Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message
+        says it's a test, names the API token's user and lists the events the Slack notification posts for this
+        template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack
+        notification.
+
+        An app connected with OAuth can only send a test message for a Slack notification it created. You can send
+        20 test messages an hour.
+      operationId: sendSlackNotificationTestMessage
+      parameters:
+      - description: "A key of your own, such as a UUID, that makes it safe to send\
+          \ this request again: for 24 hours, DocSpring answers a request with the\
+          \ same key from the same API token with the first request's response (and\
+          \ an `Idempotent-Replayed: true` header) instead of processing it again.\
+          \ Send a new key with each new request, and the same key each time you send\
+          \ the same request again, such as after a timeout, a network error or a\
+          \ 5xx. The same key with a different request is a 422 `idempotency_key_reused`.\
+          \ A 409 `idempotency_key_in_use` with a `Retry-After` header means the first\
+          \ request is still being processed: send the request again then. A repeated\
+          \ response is the first one as it was, so its `download_url` links may have\
+          \ expired: use `permanent_url`, or get the record again for new links."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+          x-pattern-message: can only contain printable ASCII characters
+        style: simple
+      - description: The template's ID.
+        explode: false
+        in: path
+        name: template_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The Slack notification's ID.
+        explode: false
+        in: path
+        name: slack_notification_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                test message posted:
+                  summary: test message posted
+                  value:
+                    channel: null
+              schema:
+                $ref: "#/components/schemas/SlackNotificationTestMessage"
+          description: test message posted
+        "409":
+          content:
+            application/json:
+              examples:
+                Slack refused the message:
+                  summary: Slack refused the message
+                  value:
+                    error:
+                      code: conflict
+                      message: "Slack refused the message (404: no_service)."
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Slack refused the message
+        "401":
+          content:
+            application/json:
+              examples:
+                authentication failed:
+                  summary: authentication failed
+                  value:
+                    error:
+                      code: unauthorized
+                      message: The Authorization header is missing. Send your API
+                        token ID and secret with HTTP Basic auth (our client libraries
+                        read DOCSPRING_TOKEN_ID and DOCSPRING_TOKEN_SECRET). See https://docspring.com/docs/api-guide/authentication/
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: authentication failed
+        "429":
+          content:
+            application/json:
+              examples:
+                rate limited:
+                  summary: rate limited
+                  value:
+                    error:
+                      code: rate_limited
+                      message: Too many requests. Try again in 12 seconds.
+                      details: []
+                      request_id: req_1234567890abcdef01
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Too many requests: wait the number of seconds in the Retry-After\
+            \ header, then send the request again."
+          headers:
+            Retry-After:
+              description: Seconds until you can send the request again.
+              explode: false
+              schema:
+                type: integer
+              style: simple
+      summary: Send a test Slack message
+      tags:
+      - Client
   /submissions/batches:
     post:
       description: |
@@ -13864,7 +15918,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -13972,7 +16025,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14072,7 +16124,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14172,7 +16223,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14272,7 +16322,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14360,7 +16409,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14517,7 +16565,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14782,7 +16829,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -14882,7 +16928,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -15132,7 +17177,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by: null
                     defaults:
                       typeface: Helvetica
@@ -15371,7 +17415,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: user
                       user_id: usr_1234567890abcdef01
@@ -15471,7 +17514,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by: null
                     defaults:
                       typeface: Helvetica
@@ -15562,7 +17604,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by: null
                     defaults:
                       typeface: Helvetica
@@ -15653,7 +17694,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by: null
                     defaults:
                       typeface: Helvetica
@@ -15813,7 +17853,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: user
                       user_id: usr_1234567890abcdef01
@@ -15988,7 +18027,6 @@ paths:
                 value:
                   name: Rental Contract 2025
                   parent_folder_id: null
-                  slack_webhook_url: https://hooks.slack.com/services/T000/B000/XXXX
                   encrypt_pdfs_password: null
                   default_form_mode: dual
                   ai_field_naming_language: form_language
@@ -16246,7 +18284,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: true
                     last_changed_by:
                       type: api
                       user_id: null
@@ -16328,7 +18365,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -16683,7 +18719,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -16791,7 +18826,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -17085,7 +19119,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -17353,7 +19386,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: user
                       user_id: usr_1234567890abcdef01
@@ -17611,7 +19643,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: user
                       user_id: usr_1234567890abcdef01
@@ -18039,7 +20070,6 @@ paths:
                     success_message: null
                     show_fill_again_button: true
                     form_sections_in_order: false
-                    has_slack_webhook_url: false
                     last_changed_by:
                       type: api
                       user_id: null
@@ -22833,6 +24863,8 @@ components:
         - id: id
           integration_id: integration_id
           email_action_id: email_action_id
+          slack_notification_id: slack_notification_id
+          event: event
           state: ""
           action_type: ""
           result_data:
@@ -22841,6 +24873,8 @@ components:
         - id: id
           integration_id: integration_id
           email_action_id: email_action_id
+          slack_notification_id: slack_notification_id
+          event: event
           state: ""
           action_type: ""
           result_data:
@@ -22971,6 +25005,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -22979,6 +25015,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -23012,6 +25050,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -23020,6 +25060,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -23742,6 +25784,7 @@ components:
           email_action_id: email_action_id
           email_domain_id: email_domain_id
           job_id: job_id
+          slack_notification_id: slack_notification_id
       properties:
         error:
           $ref: "#/components/schemas/ErrorInfo"
@@ -23777,6 +25820,7 @@ components:
         email_action_id: email_action_id
         email_domain_id: email_domain_id
         job_id: job_id
+        slack_notification_id: slack_notification_id
       properties:
         code:
           allOf:
@@ -23791,33 +25835,34 @@ components:
             \ a live signature request that DocSpring would email, so nothing was\
             \ saved. Add credits and send the request again. `upgrade_required` (403):\
             \ your plan doesn't include this, such as more templates, another active\
-            \ integration (webhooks count), the embedded template editor, email actions,\
-            \ the PDF tools on a legacy plan, or live signature requests before your\
-            \ account's first payment. `account_suspended` (403): the account is suspended,\
-            \ so it can't create submissions, or it's scheduled for deletion, so every\
-            \ request is refused until one of its users signs in to cancel that. `polling_timeout`:\
-            \ on a sync.api host, the files weren't ready in time. The record was\
-            \ created and is still being processed: its ID is in `submission_id`,\
-            \ `submission_batch_id`, `combined_pdf_id`, `template_id` or `job_id`\
-            \ (`support_help_id` for a question to the AI help that wasn't answered\
-            \ in time). Without one of these IDs, the request itself got no answer\
-            \ in time, and the record may or may not have been created. `idempotency_key_in_use`\
-            \ (409): the first request with the same Idempotency-Key is still being\
-            \ processed, and the response has a `Retry-After` header: send the request\
-            \ again then. Without the header, the first request was processed but\
-            \ its response is no longer kept, or it failed after creating or changing\
-            \ a record, and the message says which. When the first request created\
-            \ a record, or changed a template's fields or published a version of it,\
-            \ the message names it, and its ID is in `submission_id`, `submission_batch_id`,\
-            \ `combined_pdf_id`, `template_id`, `folder_id`, `custom_file_id`, `webhook_id`,\
-            \ `email_action_id`, `email_domain_id` or `job_id` (a signature request's\
-            \ events and tokens have no member). `idempotency_key_reused` (422): the\
-            \ Idempotency-Key was already used for a different request. `rate_limited`\
-            \ (429): too many API requests. Wait for the `Retry-After` header's seconds.\
-            \ `daily_email_limit_reached` (429): a submission that DocSpring would\
-            \ email would take your account over its daily email limit, so nothing\
-            \ was saved. Send it again after the `Retry-After` header's seconds (midnight\
-            \ UTC), or send the signing links yourself (`send_email: false`). `support_feedback_limit_reached`\
+            \ integration (webhooks and Slack notifications count), the embedded template\
+            \ editor, email actions, the PDF tools on a legacy plan, or live signature\
+            \ requests before your account's first payment. `account_suspended` (403):\
+            \ the account is suspended, so it can't create submissions, or it's scheduled\
+            \ for deletion, so every request is refused until one of its users signs\
+            \ in to cancel that. `polling_timeout`: on a sync.api host, the files\
+            \ weren't ready in time. The record was created and is still being processed:\
+            \ its ID is in `submission_id`, `submission_batch_id`, `combined_pdf_id`,\
+            \ `template_id` or `job_id` (`support_help_id` for a question to the AI\
+            \ help that wasn't answered in time). Without one of these IDs, the request\
+            \ itself got no answer in time, and the record may or may not have been\
+            \ created. `idempotency_key_in_use` (409): the first request with the\
+            \ same Idempotency-Key is still being processed, and the response has\
+            \ a `Retry-After` header: send the request again then. Without the header,\
+            \ the first request was processed but its response is no longer kept,\
+            \ or it failed after creating or changing a record, and the message says\
+            \ which. When the first request created a record, or changed a template's\
+            \ fields or published a version of it, the message names it, and its ID\
+            \ is in `submission_id`, `submission_batch_id`, `combined_pdf_id`, `template_id`,\
+            \ `folder_id`, `custom_file_id`, `webhook_id`, `email_action_id`, `email_domain_id`,\
+            \ `job_id` or `slack_notification_id` (a signature request's events and\
+            \ tokens have no member). `idempotency_key_reused` (422): the Idempotency-Key\
+            \ was already used for a different request. `rate_limited` (429): too\
+            \ many API requests. Wait for the `Retry-After` header's seconds. `daily_email_limit_reached`\
+            \ (429): a submission that DocSpring would email would take your account\
+            \ over its daily email limit, so nothing was saved. Send it again after\
+            \ the `Retry-After` header's seconds (midnight UTC), or send the signing\
+            \ links yourself (`send_email: false`). `support_feedback_limit_reached`\
             \ and `support_ticket_limit_reached` (429): the account has sent its 50\
             \ pieces of feedback or opened its 20 support tickets in 24 hours. Send\
             \ it again after the `Retry-After` header's seconds. `support_help_limit_reached`\
@@ -23891,6 +25936,10 @@ components:
         job_id:
           description: "With `polling_timeout`, the job that's still running. With\
             \ `idempotency_key_in_use`, the job the first request with the key created."
+          type: string
+        slack_notification_id:
+          description: "With `idempotency_key_in_use`, the Slack notification the\
+            \ first request with the key created."
           type: string
       required:
       - code
@@ -26003,6 +28052,292 @@ components:
       - signature_request_id
       - submission_id
       title: SignatureRequestEvent
+    SlackNotification:
+      additionalProperties: true
+      description: "Posts a message to a Slack channel when something happens to a\
+        \ template's submissions or signature requests, such as a document that was\
+        \ generated, a submission that failed, or a signer who signed. A Slack notification\
+        \ belongs to a template's draft, or to your account (an account Slack notification,\
+        \ with no `template_id`), which posts for every template or for the templates\
+        \ and folders it lists. Each template can turn an account Slack notification\
+        \ off or change its settings for that template only (`customization`). It\
+        \ posts to a webhook URL, which is never returned. Slack notifications are\
+        \ on every plan. On a plan with a limit on active integrations, each channel\
+        \ that notifications post to counts as one."
+      example:
+        id: id
+        template_id: template_id
+        template_ids:
+        - template_ids
+        - template_ids
+        folder_ids:
+        - folder_ids
+        - folder_ids
+        name: name
+        enabled: true
+        channel: channel
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+        failure_notifications_enabled: true
+        consecutive_failures: 0
+        failing_since: 2000-01-23T04:56:07.000+00:00
+        last_failure_at: 2000-01-23T04:56:07.000+00:00
+        last_failure_message: last_failure_message
+        disabled_at: 2000-01-23T04:56:07.000+00:00
+        disabled_reason: disabled_reason
+        customization: ""
+        created_at: 2000-01-23T04:56:07.000+00:00
+        updated_at: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: The Slack notification's ID.
+          type: string
+        template_id:
+          description: "The ID of the template it belongs to. Null for an account\
+            \ Slack notification, which posts for many templates."
+          type: string
+          x-nullable: true
+        template_ids:
+          description: "For an account Slack notification: the IDs of the templates\
+            \ it posts for. With `folder_ids`, it posts for a template that either\
+            \ list includes. Both empty posts for every template. Always empty for\
+            \ a template's own Slack notification."
+          items:
+            type: string
+          type: array
+          default: null
+        folder_ids:
+          description: "For an account Slack notification: the IDs of folders whose\
+            \ templates it posts for, including the templates in the folders inside\
+            \ them. Always empty for a template's own Slack notification."
+          items:
+            type: string
+          type: array
+          default: null
+        name:
+          description: "A name for the Slack notification, shown in the dashboard.\
+            \ Null shows its channel instead."
+          type: string
+          x-nullable: true
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        channel:
+          description: "The Slack channel and workspace it posts to, such as \"#errors\
+            \ in Acme\", for a Slack notification that was connected with Add to Slack\
+            \ in the dashboard. Null for one that was given a webhook URL."
+          type: string
+          x-nullable: true
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+          x-open-enum: true
+        failure_notifications_enabled:
+          description: Whether the account's owner gets an email when the Slack notification's
+            messages keep failing.
+          type: boolean
+        consecutive_failures:
+          description: How many messages in a row have failed.
+          type: integer
+        failing_since:
+          description: When the current run of failures started. Null when the last
+            message was posted.
+          format: date-time
+          type: string
+          x-nullable: true
+        last_failure_at:
+          description: When a message last failed.
+          format: date-time
+          type: string
+          x-nullable: true
+        last_failure_message:
+          description: Why the last failed message failed.
+          type: string
+          x-nullable: true
+        disabled_at:
+          description: When the Slack notification was turned off. Null while it is
+            on.
+          format: date-time
+          type: string
+          x-nullable: true
+        disabled_reason:
+          description: "Why DocSpring turned the Slack notification off, such as after\
+            \ 3 days of failed messages or a webhook that Slack says no longer works."
+          type: string
+          x-nullable: true
+        customization:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationCustomization"
+          description: "In a template's list of Slack notifications, its changes to\
+            \ an account Slack notification, or null when it changes nothing. The\
+            \ Slack notification's settings are then the ones it posts with for that\
+            \ template. Null everywhere else."
+          x-nullable: true
+        created_at:
+          description: When the Slack notification was created.
+          format: date-time
+          type: string
+        updated_at:
+          description: When the Slack notification was last changed.
+          format: date-time
+          type: string
+      required:
+      - channel
+      - consecutive_failures
+      - created_at
+      - customization
+      - disabled_at
+      - disabled_reason
+      - enabled
+      - events
+      - failing_since
+      - failure_notifications_enabled
+      - folder_ids
+      - id
+      - include_links
+      - last_failure_at
+      - last_failure_message
+      - messages
+      - name
+      - submission_type
+      - template_id
+      - template_ids
+      - updated_at
+      title: SlackNotification
+    SlackNotificationList:
+      additionalProperties: true
+      description: "A page of Slack notifications, newest first."
+      example:
+        data:
+        - id: id
+          template_id: template_id
+          template_ids:
+          - template_ids
+          - template_ids
+          folder_ids:
+          - folder_ids
+          - folder_ids
+          name: name
+          enabled: true
+          channel: channel
+          events:
+          - submission.processed
+          - submission.processed
+          messages:
+            key: messages
+          include_links: true
+          submission_type: ""
+          failure_notifications_enabled: true
+          consecutive_failures: 0
+          failing_since: 2000-01-23T04:56:07.000+00:00
+          last_failure_at: 2000-01-23T04:56:07.000+00:00
+          last_failure_message: last_failure_message
+          disabled_at: 2000-01-23T04:56:07.000+00:00
+          disabled_reason: disabled_reason
+          customization: ""
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        - id: id
+          template_id: template_id
+          template_ids:
+          - template_ids
+          - template_ids
+          folder_ids:
+          - folder_ids
+          - folder_ids
+          name: name
+          enabled: true
+          channel: channel
+          events:
+          - submission.processed
+          - submission.processed
+          messages:
+            key: messages
+          include_links: true
+          submission_type: ""
+          failure_notifications_enabled: true
+          consecutive_failures: 0
+          failing_since: 2000-01-23T04:56:07.000+00:00
+          last_failure_at: 2000-01-23T04:56:07.000+00:00
+          last_failure_message: last_failure_message
+          disabled_at: 2000-01-23T04:56:07.000+00:00
+          disabled_reason: disabled_reason
+          customization: ""
+          created_at: 2000-01-23T04:56:07.000+00:00
+          updated_at: 2000-01-23T04:56:07.000+00:00
+        next_cursor: next_cursor
+      properties:
+        data:
+          description: The items on this page.
+          items:
+            $ref: "#/components/schemas/SlackNotification"
+          type: array
+          default: null
+        next_cursor:
+          description: Pass it as `cursor` to get the next page. Null on the last
+            page.
+          type: string
+          x-nullable: true
+      required:
+      - data
+      - next_cursor
+      title: SlackNotificationList
+    SlackNotificationTestMessage:
+      additionalProperties: true
+      description: A test message that was posted.
+      example:
+        channel: channel
+      properties:
+        channel:
+          description: "The Slack channel and workspace the test message was posted\
+            \ to, such as \"#errors in Acme\". Null for a Slack notification that\
+            \ was given a webhook URL."
+          type: string
+          x-nullable: true
+      required:
+      - channel
+      title: SlackNotificationTestMessage
     SubmissionBatch:
       additionalProperties: {}
       description: Submissions created together in one request. Their files are only
@@ -26121,6 +28456,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -26129,6 +28466,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -26246,6 +28585,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -26254,6 +28595,8 @@ components:
           - id: id
             integration_id: integration_id
             email_action_id: email_action_id
+            slack_notification_id: slack_notification_id
+            event: event
             state: ""
             action_type: ""
             result_data:
@@ -26618,6 +28961,8 @@ components:
         - id: id
           integration_id: integration_id
           email_action_id: email_action_id
+          slack_notification_id: slack_notification_id
+          event: event
           state: ""
           action_type: ""
           result_data:
@@ -26626,6 +28971,8 @@ components:
         - id: id
           integration_id: integration_id
           email_action_id: email_action_id
+          slack_notification_id: slack_notification_id
+          event: event
           state: ""
           action_type: ""
           result_data:
@@ -26877,6 +29224,7 @@ components:
           email_action_id: email_action_id
           email_domain_id: email_domain_id
           job_id: job_id
+          slack_notification_id: slack_notification_id
       properties:
         valid:
           description: True when creating the submission would succeed.
@@ -26982,12 +29330,14 @@ components:
       title: SubmissionList
     SubmissionAction:
       additionalProperties: {}
-      description: "An upload of a PDF to your storage, such as an S3 bucket, or an\
-        \ email action's email."
+      description: "An upload of a PDF to your storage, such as an S3 bucket, an email\
+        \ action's email, or a Slack notification's message."
       example:
         id: id
         integration_id: integration_id
         email_action_id: email_action_id
+        slack_notification_id: slack_notification_id
+        event: event
         state: ""
         action_type: ""
         result_data:
@@ -26995,7 +29345,7 @@ components:
         error_message: error_message
       properties:
         id:
-          description: The upload's ID.
+          description: "The ID of the upload, email or Slack message."
           type: string
         integration_id:
           description: The ID of the account integration it used.
@@ -27003,21 +29353,33 @@ components:
           x-nullable: true
         email_action_id:
           description: "The ID of the email action that sent the email. Null for an\
-            \ upload, or once the email action is deleted."
+            \ upload or a Slack message, or once the email action is deleted."
+          type: string
+          x-nullable: true
+        slack_notification_id:
+          description: "The ID of the Slack notification that posted the message.\
+            \ Null for an upload or an email, or once the Slack notification is deleted."
+          type: string
+          x-nullable: true
+        event:
+          description: "The event a Slack notification posted the message for, such\
+            \ as `submission.processed` or `signature_request.completed`. Null for\
+            \ an upload or an email."
           type: string
           x-nullable: true
         state:
           allOf:
           - $ref: "#/components/schemas/SubmissionActionState"
-          description: "`pending` until the upload or email has run, then `processed`.\
-            \ `failed`: your storage or the email service rejected it. `error`: it\
-            \ failed in DocSpring."
+          description: "`pending` until the upload, email or Slack message has run,\
+            \ then `processed`. `failed`: your storage, the email service or Slack\
+            \ rejected it. `error`: it failed in DocSpring."
           x-open-enum: true
         action_type:
           allOf:
           - $ref: "#/components/schemas/SubmissionActionType"
           description: "The kind of storage, such as `aws_s3_upload` for an S3 bucket,\
-            \ or `email` for an email action's email."
+            \ `email` for an email action's email, or `slack_webhook` for a Slack\
+            \ notification's message."
           x-open-enum: true
         result_data:
           additionalProperties: true
@@ -27033,19 +29395,26 @@ components:
             \ and the action's `file_formats`, and its state is `processed` too. When\
             \ the submission's data is left out (a batch, or a webhook without submission\
             \ data), the subject and the addresses that came from fields or metadata\
-            \ are null."
+            \ are null. For a Slack message: the `message` that was posted and Slack's\
+            \ `response_code`, or `response_code` and `response_body` when Slack refused\
+            \ it, or only `skipped` when the Slack notification was deleted or turned\
+            \ off before the message was posted. The `message` is null when the submission's\
+            \ data is left out."
           type: object
         error_message:
-          description: "Why the upload failed, when `state` is `failed` or `error`."
+          description: "Why the upload, email or Slack message failed, when `state`\
+            \ is `failed` or `error`, or why a Slack message was skipped."
           type: string
           x-nullable: true
       required:
       - action_type
       - email_action_id
       - error_message
+      - event
       - id
       - integration_id
       - result_data
+      - slack_notification_id
       - state
       title: SubmissionAction
     FieldOverride:
@@ -28220,7 +30589,6 @@ components:
         success_message: success_message
         show_fill_again_button: true
         form_sections_in_order: true
-        has_slack_webhook_url: true
         last_changed_by: ""
         defaults:
           typeface: ""
@@ -28663,9 +31031,6 @@ components:
             \ with Next. When false, they can open any section from the list, and\
             \ Next and Submit still check their answers."
           type: boolean
-        has_slack_webhook_url:
-          description: Whether `slack_webhook_url` is set.
-          type: boolean
         last_changed_by:
           allOf:
           - $ref: "#/components/schemas/TemplateActor"
@@ -28854,7 +31219,6 @@ components:
       - form_sections
       - form_sections_in_order
       - has_encrypt_pdfs_password
-      - has_slack_webhook_url
       - header_html
       - html
       - html_engine
@@ -31002,6 +33366,66 @@ components:
       - whatsapp
       title: SignatureRequestMessageType
       type: string
+    SlackNotificationEvent:
+      description: An event that a Slack notification can post a message for.
+      enum:
+      - submission.processed
+      - submission.failed
+      - submission.declined
+      - signature_request.sent
+      - signature_request.viewed
+      - signature_request.completed
+      - signature_request.declined
+      - signature_request.email_bounced
+      title: SlackNotificationEvent
+      type: string
+    SlackNotificationSubmissionType:
+      description: Which submissions a Slack notification posts messages for.
+      enum:
+      - live
+      - test
+      - all
+      title: SlackNotificationSubmissionType
+      type: string
+    SlackNotificationSetting:
+      description: "The name of one of a Slack notification's settings, such as `events`\
+        \ or `messages`."
+      enum:
+      - events
+      - messages
+      - include_links
+      - submission_type
+      title: SlackNotificationSetting
+      type: string
+    SlackNotificationCustomization:
+      additionalProperties: false
+      description: A template's changes to an account Slack notification.
+      properties:
+        enabled:
+          description: Whether the account Slack notification posts for this template.
+            It also needs to be on itself (`enabled`).
+          type: boolean
+        customized:
+          description: The settings this template changes. The others follow the account
+            Slack notification.
+          items:
+            $ref: "#/components/schemas/SlackNotificationSetting"
+          type: array
+          default: null
+        created_at:
+          description: When the template first changed the Slack notification.
+          format: date-time
+          type: string
+        updated_at:
+          description: When the template's changes last changed.
+          format: date-time
+          type: string
+      required:
+      - created_at
+      - customized
+      - enabled
+      - updated_at
+      title: SlackNotificationCustomization
     SubmissionBatchState:
       description: Where a submission batch is in its processing.
       enum:
@@ -31067,8 +33491,8 @@ components:
       title: OutputFormat
       type: string
     SubmissionActionState:
-      description: "Where a submission action (an upload to your storage, or an email)\
-        \ is."
+      description: "Where a submission action (an upload to your storage, an email\
+        \ or a Slack message) is."
       enum:
       - pending
       - processed
@@ -31077,8 +33501,8 @@ components:
       title: SubmissionActionState
       type: string
     SubmissionActionType:
-      description: "The kind of storage a submission action uploads the PDF to, or\
-        \ `email`."
+      description: "The kind of storage a submission action uploads the PDF to, `email`\
+        \ or `slack_webhook`."
       enum:
       - webhook
       - slack_webhook
@@ -34116,6 +36540,217 @@ components:
           type: string
           x-pattern-message: can't be blank
       title: SendAccountEmailActionTestEmailRequest
+    CreateAccountSlackNotificationRequest:
+      additionalProperties: false
+      description: "The account Slack notification to create. Properties left out\
+        \ get their defaults, and it posts for every template unless it lists `template_ids`\
+        \ or `folder_ids`."
+      example:
+        template_ids:
+        - template_ids
+        - template_ids
+        folder_ids:
+        - folder_ids
+        - folder_ids
+        name: name
+        enabled: true
+        webhook_url: webhook_url
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+        failure_notifications_enabled: true
+      properties:
+        template_ids:
+          description: "For an account Slack notification: the IDs of the templates\
+            \ it posts for. With `folder_ids`, it posts for a template that either\
+            \ list includes. Both empty posts for every template. Always empty for\
+            \ a template's own Slack notification."
+          items:
+            type: string
+            x-pattern-message: can't be blank
+          type: array
+          default: null
+        folder_ids:
+          description: "For an account Slack notification: the IDs of folders whose\
+            \ templates it posts for, including the templates in the folders inside\
+            \ them. Always empty for a template's own Slack notification."
+          items:
+            type: string
+            x-pattern-message: can't be blank
+          type: array
+          default: null
+        name:
+          description: "A name for the Slack notification, shown in the dashboard.\
+            \ Null shows its channel instead."
+          type: string
+          x-nullable: true
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        webhook_url:
+          description: "The webhook URL that messages are posted to: a Slack incoming\
+            \ webhook URL, or any public http or https URL that takes Slack's messages,\
+            \ such as a Mattermost incoming webhook or a Discord webhook URL that\
+            \ ends in `/slack`. Anyone who has the URL can post to the channel, so\
+            \ it's never returned. Sending another URL makes the notification post\
+            \ there instead, and `channel` becomes null."
+          type: string
+          writeOnly: true
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          uniqueItems: true
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+        failure_notifications_enabled:
+          description: Whether the account's owner gets an email when the Slack notification's
+            messages keep failing.
+          type: boolean
+      required:
+      - webhook_url
+      title: CreateAccountSlackNotificationRequest
+    UpdateAccountSlackNotificationRequest:
+      additionalProperties: false
+      description: The settings to change. Properties left out keep their values.
+      example:
+        template_ids:
+        - template_ids
+        - template_ids
+        folder_ids:
+        - folder_ids
+        - folder_ids
+        name: name
+        enabled: true
+        webhook_url: webhook_url
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+        failure_notifications_enabled: true
+      minProperties: 1
+      properties:
+        template_ids:
+          description: "For an account Slack notification: the IDs of the templates\
+            \ it posts for. With `folder_ids`, it posts for a template that either\
+            \ list includes. Both empty posts for every template. Always empty for\
+            \ a template's own Slack notification."
+          items:
+            type: string
+            x-pattern-message: can't be blank
+          type: array
+          default: null
+        folder_ids:
+          description: "For an account Slack notification: the IDs of folders whose\
+            \ templates it posts for, including the templates in the folders inside\
+            \ them. Always empty for a template's own Slack notification."
+          items:
+            type: string
+            x-pattern-message: can't be blank
+          type: array
+          default: null
+        name:
+          description: "A name for the Slack notification, shown in the dashboard.\
+            \ Null shows its channel instead."
+          type: string
+          x-nullable: true
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        webhook_url:
+          description: "The webhook URL that messages are posted to: a Slack incoming\
+            \ webhook URL, or any public http or https URL that takes Slack's messages,\
+            \ such as a Mattermost incoming webhook or a Discord webhook URL that\
+            \ ends in `/slack`. Anyone who has the URL can post to the channel, so\
+            \ it's never returned. Sending another URL makes the notification post\
+            \ there instead, and `channel` becomes null."
+          type: string
+          writeOnly: true
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          uniqueItems: true
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+        failure_notifications_enabled:
+          description: Whether the account's owner gets an email when the Slack notification's
+            messages keep failing.
+          type: boolean
+      title: UpdateAccountSlackNotificationRequest
     CreateCombinedPdfRequest:
       additionalProperties: {}
       description: "The PDFs to merge, and the combined PDF's settings."
@@ -35519,6 +38154,226 @@ components:
       required:
       - event_type
       title: CreateSignatureRequestEventRequest
+    CreateSlackNotificationRequest:
+      additionalProperties: false
+      description: The Slack notification to create. Properties left out get their
+        defaults.
+      example:
+        name: name
+        enabled: true
+        webhook_url: webhook_url
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+        failure_notifications_enabled: true
+      properties:
+        name:
+          description: "A name for the Slack notification, shown in the dashboard.\
+            \ Null shows its channel instead."
+          type: string
+          x-nullable: true
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        webhook_url:
+          description: "The webhook URL that messages are posted to: a Slack incoming\
+            \ webhook URL, or any public http or https URL that takes Slack's messages,\
+            \ such as a Mattermost incoming webhook or a Discord webhook URL that\
+            \ ends in `/slack`. Anyone who has the URL can post to the channel, so\
+            \ it's never returned. Sending another URL makes the notification post\
+            \ there instead, and `channel` becomes null."
+          type: string
+          writeOnly: true
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          uniqueItems: true
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+        failure_notifications_enabled:
+          description: Whether the account's owner gets an email when the Slack notification's
+            messages keep failing.
+          type: boolean
+      required:
+      - webhook_url
+      title: CreateSlackNotificationRequest
+    UpdateSlackNotificationRequest:
+      additionalProperties: false
+      description: The settings to change. Properties left out keep their values.
+      example:
+        name: name
+        enabled: true
+        webhook_url: webhook_url
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+        failure_notifications_enabled: true
+      minProperties: 1
+      properties:
+        name:
+          description: "A name for the Slack notification, shown in the dashboard.\
+            \ Null shows its channel instead."
+          type: string
+          x-nullable: true
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        webhook_url:
+          description: "The webhook URL that messages are posted to: a Slack incoming\
+            \ webhook URL, or any public http or https URL that takes Slack's messages,\
+            \ such as a Mattermost incoming webhook or a Discord webhook URL that\
+            \ ends in `/slack`. Anyone who has the URL can post to the channel, so\
+            \ it's never returned. Sending another URL makes the notification post\
+            \ there instead, and `channel` becomes null."
+          type: string
+          writeOnly: true
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          uniqueItems: true
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+        failure_notifications_enabled:
+          description: Whether the account's owner gets an email when the Slack notification's
+            messages keep failing.
+          type: boolean
+      title: UpdateSlackNotificationRequest
+    UpdateSlackNotificationCustomizationRequest:
+      additionalProperties: false
+      description: "The template's changes to the account Slack notification, replacing\
+        \ any it had. Each setting you send is changed for this template, and the\
+        \ ones you leave out follow the account Slack notification. `enabled: false`\
+        \ stops it posting for this template; left out, it posts."
+      example:
+        enabled: true
+        events:
+        - submission.processed
+        - submission.processed
+        messages:
+          key: messages
+        include_links: true
+        submission_type: ""
+      properties:
+        enabled:
+          description: "Whether it posts messages. DocSpring turns a Slack notification\
+            \ off after 3 days of failed messages, or straight away when Slack says\
+            \ its webhook no longer works, such as when the channel was archived or\
+            \ the webhook removed."
+          type: boolean
+        events:
+          description: The events it posts a message for. Each one is posted when
+            a webhook for the same event would be sent. A new Slack notification posts
+            for `submission.processed` only.
+          items:
+            $ref: "#/components/schemas/SlackNotificationEvent"
+          type: array
+          uniqueItems: true
+          default: null
+        messages:
+          additionalProperties:
+            type: string
+          description: "Your own message for any of the events, by event name, such\
+            \ as `{\"submission.failed\": \"{{ template.name }} failed: {{ submission.error\
+            \ }}\"}`. An event without one posts its default message. Each message\
+            \ is a Liquid template with the variables `account.name`, `template.name`,\
+            \ `template.id`, `template.url`, `submission.id`, `submission.url`, `submission.document`\
+            \ (\"PDF\" or \"Word document\"), `submission.error` (why a submission\
+            \ failed), `event.name`, the submission's values as `data.<field name>`\
+            \ (`data[\"field name\"]` for a name with spaces) and its metadata as\
+            \ `metadata.<key>`. A signature request's events also have `signer.name`,\
+            \ `signer.email` and `signer.description`, such as \"Ada Lovelace (ada@example.com)\"\
+            . The text is Slack's mrkdwn, so it can use `*bold*` and `<url|text>`\
+            \ links. Every value a variable prints is escaped, so it shows as text\
+            \ and never as a mention or a link. Sending `messages` replaces all of\
+            \ them."
+          type: object
+        include_links:
+          description: "Whether each message has links under it to the submission\
+            \ in the dashboard, and to its files once they're generated. True for\
+            \ a new Slack notification."
+          type: boolean
+        submission_type:
+          allOf:
+          - $ref: "#/components/schemas/SlackNotificationSubmissionType"
+          description: "Which submissions post messages: `live`, `test` or `all`.\
+            \ A new Slack notification posts for `live` submissions."
+      title: UpdateSlackNotificationCustomizationRequest
     CreateSubmissionBatchRequest:
       additionalProperties: {}
       description: "The submissions to create, and the settings they share."
@@ -36654,7 +39509,6 @@ components:
         success_message: success_message
         show_fill_again_button: true
         form_sections_in_order: true
-        slack_webhook_url: slack_webhook_url
         defaults: ""
         field_dependencies:
         - action: ""
@@ -36971,13 +39825,6 @@ components:
             \ with Next. When false, they can open any section from the list, and\
             \ Next and Submit still check their answers."
           type: boolean
-        slack_webhook_url:
-          description: A Slack incoming webhook URL that is notified about the template's
-            submissions. It's never returned; `has_slack_webhook_url` says if it's
-            set.
-          type: string
-          writeOnly: true
-          x-nullable: true
         defaults:
           allOf:
           - $ref: "#/components/schemas/TemplateDefaultsInput"
@@ -37220,7 +40067,6 @@ components:
         success_message: success_message
         show_fill_again_button: true
         form_sections_in_order: true
-        slack_webhook_url: slack_webhook_url
         defaults: ""
         field_dependencies:
         - action: ""
@@ -37562,13 +40408,6 @@ components:
             \ with Next. When false, they can open any section from the list, and\
             \ Next and Submit still check their answers."
           type: boolean
-        slack_webhook_url:
-          description: A Slack incoming webhook URL that is notified about the template's
-            submissions. It's never returned; `has_slack_webhook_url` says if it's
-            set.
-          type: string
-          writeOnly: true
-          x-nullable: true
         defaults:
           allOf:
           - $ref: "#/components/schemas/TemplateDefaultsInput"

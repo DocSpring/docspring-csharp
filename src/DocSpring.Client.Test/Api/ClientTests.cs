@@ -134,6 +134,19 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test CreateAccountSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CreateAccountSlackNotificationAsyncTest()
+        {
+            CreateAccountSlackNotificationRequest body = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.CreateAccountSlackNotificationAsync(body, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
         /// Test CreateCombinedPdf
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -226,6 +239,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.CreateSignatureRequestTokenAsync(signatureRequestId, body, idempotencyKey);
             var model = response.Created();
             Assert.IsType<DocSpring.Client.Model.SignatureRequestToken>(model);
+        }
+
+        /// <summary>
+        /// Test CreateSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task CreateSlackNotificationAsyncTest()
+        {
+            string templateId = default;
+            CreateSlackNotificationRequest body = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.CreateSlackNotificationAsync(templateId, body, idempotencyKey);
+            var model = response.Created();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
         }
 
         /// <summary>
@@ -328,6 +355,19 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test DeleteAccountSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task DeleteAccountSlackNotificationAsyncTest()
+        {
+            string slackNotificationId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.DeleteAccountSlackNotificationAsync(slackNotificationId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
         /// Test DeleteCustomFile
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -405,6 +445,34 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.DeleteJobAsync(jobId, idempotencyKey);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.Job>(model);
+        }
+
+        /// <summary>
+        /// Test DeleteSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task DeleteSlackNotificationAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.DeleteSlackNotificationAsync(templateId, slackNotificationId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
+        /// Test DeleteSlackNotificationCustomization
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task DeleteSlackNotificationCustomizationAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.DeleteSlackNotificationCustomizationAsync(templateId, slackNotificationId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
         }
 
         /// <summary>
@@ -543,6 +611,18 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test GetAccountSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task GetAccountSlackNotificationAsyncTest()
+        {
+            string slackNotificationId = default;
+            var response = await _instance.GetAccountSlackNotificationAsync(slackNotificationId);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
         /// Test GetCombinedPdf
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -636,6 +716,19 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.GetSignatureRequestAsync(signatureRequestId);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.SignatureRequest>(model);
+        }
+
+        /// <summary>
+        /// Test GetSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task GetSlackNotificationAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            var response = await _instance.GetSlackNotificationAsync(templateId, slackNotificationId);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
         }
 
         /// <summary>
@@ -822,6 +915,19 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test ListAccountSlackNotifications
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task ListAccountSlackNotificationsAsyncTest()
+        {
+            Client.Option<int> limit = default;
+            Client.Option<string> cursor = default;
+            var response = await _instance.ListAccountSlackNotificationsAsync(limit, cursor);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotificationList>(model);
+        }
+
+        /// <summary>
         /// Test ListCombinedPdfs
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -900,6 +1006,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.ListJobsAsync(operation, limit, cursor);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.JobList>(model);
+        }
+
+        /// <summary>
+        /// Test ListSlackNotifications
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task ListSlackNotificationsAsyncTest()
+        {
+            string templateId = default;
+            Client.Option<int> limit = default;
+            Client.Option<string> cursor = default;
+            var response = await _instance.ListSlackNotificationsAsync(templateId, limit, cursor);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotificationList>(model);
         }
 
         /// <summary>
@@ -1200,6 +1320,19 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test SendAccountSlackNotificationTestMessage
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task SendAccountSlackNotificationTestMessageAsyncTest()
+        {
+            string slackNotificationId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.SendAccountSlackNotificationTestMessageAsync(slackNotificationId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotificationTestMessage>(model);
+        }
+
+        /// <summary>
         /// Test SendEmailActionTestEmail
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -1211,6 +1344,20 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.SendEmailActionTestEmailAsync(templateId, emailActionId, idempotencyKey);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.EmailActionTestEmail>(model);
+        }
+
+        /// <summary>
+        /// Test SendSlackNotificationTestMessage
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task SendSlackNotificationTestMessageAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.SendSlackNotificationTestMessageAsync(templateId, slackNotificationId, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotificationTestMessage>(model);
         }
 
         /// <summary>
@@ -1266,6 +1413,20 @@ namespace DocSpring.Client.Test.Api
         }
 
         /// <summary>
+        /// Test UpdateAccountSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task UpdateAccountSlackNotificationAsyncTest()
+        {
+            string slackNotificationId = default;
+            UpdateAccountSlackNotificationRequest body = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.UpdateAccountSlackNotificationAsync(slackNotificationId, body, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
         /// Test UpdateEmailAction
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -1307,6 +1468,36 @@ namespace DocSpring.Client.Test.Api
             var response = await _instance.UpdateSignatureRequestAsync(signatureRequestId, body, idempotencyKey);
             var model = response.Ok();
             Assert.IsType<DocSpring.Client.Model.SignatureRequest>(model);
+        }
+
+        /// <summary>
+        /// Test UpdateSlackNotification
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task UpdateSlackNotificationAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            UpdateSlackNotificationRequest body = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.UpdateSlackNotificationAsync(templateId, slackNotificationId, body, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
+        }
+
+        /// <summary>
+        /// Test UpdateSlackNotificationCustomization
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task UpdateSlackNotificationCustomizationAsyncTest()
+        {
+            string templateId = default;
+            string slackNotificationId = default;
+            UpdateSlackNotificationCustomizationRequest body = default;
+            Client.Option<string> idempotencyKey = default;
+            var response = await _instance.UpdateSlackNotificationCustomizationAsync(templateId, slackNotificationId, body, idempotencyKey);
+            var model = response.Ok();
+            Assert.IsType<DocSpring.Client.Model.SlackNotification>(model);
         }
 
         /// <summary>

@@ -202,6 +202,31 @@ namespace DocSpring.Client.Api
         Task<ICreateAccountEmailActionApiResponse> CreateAccountEmailActionOrDefaultAsync(CreateAccountEmailActionRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Create an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Adds a Slack notification to your account. It posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;, for every template, or only for the templates in &#x60;template_ids&#x60; and the templates in the folders in &#x60;folder_ids&#x60; (and the folders inside them). Each template can turn it off or change its settings for that template only (&#x60;PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization&#x60;). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists &#x60;template_ids&#x60; or &#x60;folder_ids&#x60;.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<ICreateAccountSlackNotificationApiResponse> CreateAccountSlackNotificationAsync(CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Adds a Slack notification to your account. It posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;, for every template, or only for the templates in &#x60;template_ids&#x60; and the templates in the folders in &#x60;folder_ids&#x60; (and the folders inside them). Each template can turn it off or change its settings for that template only (&#x60;PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization&#x60;). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+        /// </remarks>
+        /// <param name="body">The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists &#x60;template_ids&#x60; or &#x60;folder_ids&#x60;.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<ICreateAccountSlackNotificationApiResponse> CreateAccountSlackNotificationOrDefaultAsync(CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Combine PDFs
         /// </summary>
         /// <remarks>
@@ -383,6 +408,33 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ICreateSignatureRequestTokenApiResponse"/>&gt;</returns>
         Task<ICreateSignatureRequestTokenApiResponse> CreateSignatureRequestTokenOrDefaultAsync(string signatureRequestId, Option<CreateSignatureRequestTokenRequest> body = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Adds a Slack notification to a template&#39;s draft. From then on, it posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;: a document that&#39;s generated, a submission that fails, or a signature request that&#39;s sent, opened, signed or declined. Each event has a default message, and &#x60;messages&#x60; replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (&#x60;POST /slack_notifications&#x60;). 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="body">The Slack notification to create. Properties left out get their defaults.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateSlackNotificationApiResponse"/>&gt;</returns>
+        Task<ICreateSlackNotificationApiResponse> CreateSlackNotificationAsync(string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Adds a Slack notification to a template&#39;s draft. From then on, it posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;: a document that&#39;s generated, a submission that fails, or a signature request that&#39;s sent, opened, signed or declined. Each event has a default message, and &#x60;messages&#x60; replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (&#x60;POST /slack_notifications&#x60;). 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="body">The Slack notification to create. Properties left out get their defaults.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateSlackNotificationApiResponse"/>&gt;</returns>
+        Task<ICreateSlackNotificationApiResponse> CreateSlackNotificationOrDefaultAsync(string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate a PDF
@@ -576,6 +628,31 @@ namespace DocSpring.Client.Api
         Task<IDeleteAccountEmailActionApiResponse> DeleteAccountEmailActionOrDefaultAsync(string emailActionId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Delete an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your account&#39;s Slack notifications, with every template&#39;s customization of it. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IDeleteAccountSlackNotificationApiResponse> DeleteAccountSlackNotificationAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Deletes one of your account&#39;s Slack notifications, with every template&#39;s customization of it. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </remarks>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IDeleteAccountSlackNotificationApiResponse> DeleteAccountSlackNotificationOrDefaultAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Delete a custom file
         /// </summary>
         /// <remarks>
@@ -728,6 +805,60 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IDeleteJobApiResponse"/>&gt;</returns>
         Task<IDeleteJobApiResponse> DeleteJobOrDefaultAsync(string jobId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Deletes a Slack notification. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IDeleteSlackNotificationApiResponse> DeleteSlackNotificationAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Deletes a Slack notification. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IDeleteSlackNotificationApiResponse> DeleteSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Reset an account Slack notification&#39;s customization
+        /// </summary>
+        /// <remarks>
+        /// Removes the template&#39;s changes to one of your account&#39;s Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        Task<IDeleteSlackNotificationCustomizationApiResponse> DeleteSlackNotificationCustomizationAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Reset an account Slack notification&#39;s customization
+        /// </summary>
+        /// <remarks>
+        /// Removes the template&#39;s changes to one of your account&#39;s Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        Task<IDeleteSlackNotificationCustomizationApiResponse> DeleteSlackNotificationCustomizationOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Delete a template
@@ -990,6 +1121,29 @@ namespace DocSpring.Client.Api
         Task<IGetAccountEmailActionApiResponse> GetAccountEmailActionOrDefaultAsync(string emailActionId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Get an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Returns one of your account&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IGetAccountSlackNotificationApiResponse> GetAccountSlackNotificationAsync(string slackNotificationId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Returns one of your account&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </remarks>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IGetAccountSlackNotificationApiResponse> GetAccountSlackNotificationOrDefaultAsync(string slackNotificationId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Get a combined PDF
         /// </summary>
         /// <remarks>
@@ -1172,6 +1326,31 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSignatureRequestApiResponse"/>&gt;</returns>
         Task<IGetSignatureRequestApiResponse> GetSignatureRequestOrDefaultAsync(string signatureRequestId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Returns one of a template&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IGetSlackNotificationApiResponse> GetSlackNotificationAsync(string templateId, string slackNotificationId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Returns one of a template&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IGetSlackNotificationApiResponse> GetSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get a submission
@@ -1526,6 +1705,31 @@ namespace DocSpring.Client.Api
         Task<IListAccountEmailActionsApiResponse> ListAccountEmailActionsOrDefaultAsync(Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// List account Slack notifications
+        /// </summary>
+        /// <remarks>
+        /// Returns your account&#39;s Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template&#39;s own Slack notifications are listed with the template (&#x60;GET /templates/{template_id}/slack_notifications&#x60;). A Slack notification&#39;s webhook URL is never returned. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListAccountSlackNotificationsApiResponse"/>&gt;</returns>
+        Task<IListAccountSlackNotificationsApiResponse> ListAccountSlackNotificationsAsync(Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List account Slack notifications
+        /// </summary>
+        /// <remarks>
+        /// Returns your account&#39;s Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template&#39;s own Slack notifications are listed with the template (&#x60;GET /templates/{template_id}/slack_notifications&#x60;). A Slack notification&#39;s webhook URL is never returned. 
+        /// </remarks>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListAccountSlackNotificationsApiResponse"/>&gt;</returns>
+        Task<IListAccountSlackNotificationsApiResponse> ListAccountSlackNotificationsOrDefaultAsync(Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// List combined PDFs
         /// </summary>
         /// <remarks>
@@ -1680,6 +1884,33 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IListJobsApiResponse"/>&gt;</returns>
         Task<IListJobsApiResponse> ListJobsOrDefaultAsync(Option<JobOperationFilter> operation = default, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Slack notifications
+        /// </summary>
+        /// <remarks>
+        /// Returns the Slack notifications of a template&#39;s draft, and your account&#39;s Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (&#x60;template_id&#x60; null) shows the settings it posts with for this template, with the template&#39;s changes in &#x60;customization&#x60;. A Slack notification&#39;s webhook URL is never returned. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListSlackNotificationsApiResponse"/>&gt;</returns>
+        Task<IListSlackNotificationsApiResponse> ListSlackNotificationsAsync(string templateId, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List Slack notifications
+        /// </summary>
+        /// <remarks>
+        /// Returns the Slack notifications of a template&#39;s draft, and your account&#39;s Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (&#x60;template_id&#x60; null) shows the settings it posts with for this template, with the template&#39;s changes in &#x60;customization&#x60;. A Slack notification&#39;s webhook URL is never returned. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListSlackNotificationsApiResponse"/>&gt;</returns>
+        Task<IListSlackNotificationsApiResponse> ListSlackNotificationsOrDefaultAsync(string templateId, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// List submissions
@@ -2256,6 +2487,31 @@ namespace DocSpring.Client.Api
         Task<ISendAccountEmailActionTestEmailApiResponse> SendAccountEmailActionTestEmailOrDefaultAsync(string emailActionId, Option<SendAccountEmailActionTestEmailRequest> body = default, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Send a test message for an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Posts a test message to the account Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendAccountSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        Task<ISendAccountSlackNotificationTestMessageApiResponse> SendAccountSlackNotificationTestMessageAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Send a test message for an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Posts a test message to the account Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </remarks>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendAccountSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        Task<ISendAccountSlackNotificationTestMessageApiResponse> SendAccountSlackNotificationTestMessageOrDefaultAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Send a test email
         /// </summary>
         /// <remarks>
@@ -2281,6 +2537,33 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="ISendEmailActionTestEmailApiResponse"/>&gt;</returns>
         Task<ISendEmailActionTestEmailApiResponse> SendEmailActionTestEmailOrDefaultAsync(string templateId, string emailActionId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Send a test Slack message
+        /// </summary>
+        /// <remarks>
+        /// Posts a test message to the Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts for this template. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        Task<ISendSlackNotificationTestMessageApiResponse> SendSlackNotificationTestMessageAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Send a test Slack message
+        /// </summary>
+        /// <remarks>
+        /// Posts a test message to the Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts for this template. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        Task<ISendSlackNotificationTestMessageApiResponse> SendSlackNotificationTestMessageOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Send feedback
@@ -2383,6 +2666,33 @@ namespace DocSpring.Client.Api
         Task<IUpdateAccountEmailActionApiResponse> UpdateAccountEmailActionOrDefaultAsync(string emailActionId, UpdateAccountEmailActionRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Update an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Changes one of your account&#39;s Slack notifications. Properties left out keep their values. Its templates&#39; customizations keep their own changes, and follow the rest. Set &#x60;enabled&#x60; to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IUpdateAccountSlackNotificationApiResponse> UpdateAccountSlackNotificationAsync(string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update an account Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Changes one of your account&#39;s Slack notifications. Properties left out keep their values. Its templates&#39; customizations keep their own changes, and follow the rest. Set &#x60;enabled&#x60; to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </remarks>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IUpdateAccountSlackNotificationApiResponse> UpdateAccountSlackNotificationOrDefaultAsync(string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Update an email action
         /// </summary>
         /// <remarks>
@@ -2466,6 +2776,64 @@ namespace DocSpring.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSignatureRequestApiResponse"/>&gt;</returns>
         Task<IUpdateSignatureRequestApiResponse> UpdateSignatureRequestOrDefaultAsync(string signatureRequestId, UpdateSignatureRequestRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Changes a Slack notification&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IUpdateSlackNotificationApiResponse> UpdateSlackNotificationAsync(string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update a Slack notification
+        /// </summary>
+        /// <remarks>
+        /// Changes a Slack notification&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationApiResponse"/>&gt;</returns>
+        Task<IUpdateSlackNotificationApiResponse> UpdateSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Customize an account Slack notification for a template
+        /// </summary>
+        /// <remarks>
+        /// Changes one of your account&#39;s Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template&#39;s &#x60;messages&#x60; replace the account&#39;s event by event. Set &#x60;enabled&#x60; to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="body">The template&#39;s changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. &#x60;enabled: false&#x60; stops it posting for this template; left out, it posts.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        Task<IUpdateSlackNotificationCustomizationApiResponse> UpdateSlackNotificationCustomizationAsync(string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Customize an account Slack notification for a template
+        /// </summary>
+        /// <remarks>
+        /// Changes one of your account&#39;s Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template&#39;s &#x60;messages&#x60; replace the account&#39;s event by event. Set &#x60;enabled&#x60; to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+        /// </remarks>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="body">The template&#39;s changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. &#x60;enabled: false&#x60; stops it posting for this template; left out, it posts.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        Task<IUpdateSlackNotificationCustomizationApiResponse> UpdateSlackNotificationCustomizationOrDefaultAsync(string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Update a template
@@ -2988,6 +3356,42 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="ICreateAccountSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface ICreateAccountSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.SlackNotification>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="ICreateCombinedPdfApiResponse"/>
     /// </summary>
     public interface ICreateCombinedPdfApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.CombinedPdf>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IPaymentRequired<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>, IGatewayTimeout<DocSpring.Client.Model.ErrorResponse>
@@ -3261,6 +3665,48 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ICreateSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface ICreateSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, ICreated<DocSpring.Client.Model.SlackNotification>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 201 Created
+        /// </summary>
+        /// <returns></returns>
+        bool IsCreated { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -3570,6 +4016,30 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IDeleteAccountSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IDeleteAccountSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IDeleteCustomFileApiResponse"/>
     /// </summary>
     public interface IDeleteCustomFileApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.CustomFile>, IForbidden<DocSpring.Client.Model.ErrorResponse>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -3747,6 +4217,66 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IDeleteSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IDeleteSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IDeleteSlackNotificationCustomizationApiResponse"/>
+    /// </summary>
+    public interface IDeleteSlackNotificationCustomizationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -4164,6 +4694,36 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IGetAccountSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IGetAccountSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IGetCombinedPdfApiResponse"/>
     /// </summary>
     public interface IGetCombinedPdfApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.CombinedPdf>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -4371,6 +4931,36 @@ namespace DocSpring.Client.Api
     /// The <see cref="IGetSignatureRequestApiResponse"/>
     /// </summary>
     public interface IGetSignatureRequestApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SignatureRequest>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IGetSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -4860,6 +5450,30 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IListAccountSlackNotificationsApiResponse"/>
+    /// </summary>
+    public interface IListAccountSlackNotificationsApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotificationList>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IListCombinedPdfsApiResponse"/>
     /// </summary>
     public interface IListCombinedPdfsApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.CombinedPdfList>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -5013,6 +5627,36 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IListSlackNotificationsApiResponse"/>
+    /// </summary>
+    public interface IListSlackNotificationsApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotificationList>, INotFound<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -5766,6 +6410,36 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="ISendAccountSlackNotificationTestMessageApiResponse"/>
+    /// </summary>
+    public interface ISendAccountSlackNotificationTestMessageApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotificationTestMessage>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="ISendEmailActionTestEmailApiResponse"/>
     /// </summary>
     public interface ISendEmailActionTestEmailApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.EmailActionTestEmail>, IConflict<DocSpring.Client.Model.ErrorResponse>, IForbidden<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -5787,6 +6461,36 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="ISendSlackNotificationTestMessageApiResponse"/>
+    /// </summary>
+    public interface ISendSlackNotificationTestMessageApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotificationTestMessage>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -5934,6 +6638,36 @@ namespace DocSpring.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IUpdateAccountSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IUpdateAccountSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IUpdateEmailActionApiResponse"/>
     /// </summary>
     public interface IUpdateEmailActionApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.EmailAction>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
@@ -6033,6 +6767,78 @@ namespace DocSpring.Client.Api
         /// </summary>
         /// <returns></returns>
         bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IUpdateSlackNotificationApiResponse"/>
+    /// </summary>
+    public interface IUpdateSlackNotificationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IUpdateSlackNotificationCustomizationApiResponse"/>
+    /// </summary>
+    public interface IUpdateSlackNotificationCustomizationApiResponse : DocSpring.Client.Client.IApiResponse, IOk<DocSpring.Client.Model.SlackNotification>, IUnprocessableContent<DocSpring.Client.Model.ErrorResponse>, IConflict<DocSpring.Client.Model.ErrorResponse>, IUnauthorized<DocSpring.Client.Model.ErrorResponse>, ITooManyRequests<DocSpring.Client.Model.ErrorResponse>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 409 Conflict
+        /// </summary>
+        /// <returns></returns>
+        bool IsConflict { get; }
 
         /// <summary>
         /// Returns true if the response is 401 Unauthorized
@@ -6535,6 +7341,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnCreateAccountSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorCreateAccountSlackNotification;
+
+        internal void ExecuteOnCreateAccountSlackNotification(Client.CreateAccountSlackNotificationApiResponse apiResponse)
+        {
+            OnCreateAccountSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorCreateAccountSlackNotification(Exception exception)
+        {
+            OnErrorCreateAccountSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnCreateCombinedPdf;
 
         /// <summary>
@@ -6670,6 +7496,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorCreateSignatureRequestToken(Exception exception)
         {
             OnErrorCreateSignatureRequestToken?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnCreateSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorCreateSlackNotification;
+
+        internal void ExecuteOnCreateSlackNotification(Client.CreateSlackNotificationApiResponse apiResponse)
+        {
+            OnCreateSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorCreateSlackNotification(Exception exception)
+        {
+            OnErrorCreateSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -6815,6 +7661,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnDeleteAccountSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorDeleteAccountSlackNotification;
+
+        internal void ExecuteOnDeleteAccountSlackNotification(Client.DeleteAccountSlackNotificationApiResponse apiResponse)
+        {
+            OnDeleteAccountSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDeleteAccountSlackNotification(Exception exception)
+        {
+            OnErrorDeleteAccountSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnDeleteCustomFile;
 
         /// <summary>
@@ -6930,6 +7796,46 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorDeleteJob(Exception exception)
         {
             OnErrorDeleteJob?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnDeleteSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorDeleteSlackNotification;
+
+        internal void ExecuteOnDeleteSlackNotification(Client.DeleteSlackNotificationApiResponse apiResponse)
+        {
+            OnDeleteSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDeleteSlackNotification(Exception exception)
+        {
+            OnErrorDeleteSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnDeleteSlackNotificationCustomization;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorDeleteSlackNotificationCustomization;
+
+        internal void ExecuteOnDeleteSlackNotificationCustomization(Client.DeleteSlackNotificationCustomizationApiResponse apiResponse)
+        {
+            OnDeleteSlackNotificationCustomization?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDeleteSlackNotificationCustomization(Exception exception)
+        {
+            OnErrorDeleteSlackNotificationCustomization?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -7135,6 +8041,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnGetAccountSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorGetAccountSlackNotification;
+
+        internal void ExecuteOnGetAccountSlackNotification(Client.GetAccountSlackNotificationApiResponse apiResponse)
+        {
+            OnGetAccountSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetAccountSlackNotification(Exception exception)
+        {
+            OnErrorGetAccountSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnGetCombinedPdf;
 
         /// <summary>
@@ -7290,6 +8216,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorGetSignatureRequest(Exception exception)
         {
             OnErrorGetSignatureRequest?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnGetSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorGetSlackNotification;
+
+        internal void ExecuteOnGetSlackNotification(Client.GetSlackNotificationApiResponse apiResponse)
+        {
+            OnGetSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetSlackNotification(Exception exception)
+        {
+            OnErrorGetSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -7575,6 +8521,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnListAccountSlackNotifications;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorListAccountSlackNotifications;
+
+        internal void ExecuteOnListAccountSlackNotifications(Client.ListAccountSlackNotificationsApiResponse apiResponse)
+        {
+            OnListAccountSlackNotifications?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorListAccountSlackNotifications(Exception exception)
+        {
+            OnErrorListAccountSlackNotifications?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnListCombinedPdfs;
 
         /// <summary>
@@ -7690,6 +8656,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorListJobs(Exception exception)
         {
             OnErrorListJobs?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnListSlackNotifications;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorListSlackNotifications;
+
+        internal void ExecuteOnListSlackNotifications(Client.ListSlackNotificationsApiResponse apiResponse)
+        {
+            OnListSlackNotifications?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorListSlackNotifications(Exception exception)
+        {
+            OnErrorListSlackNotifications?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -8095,6 +9081,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnSendAccountSlackNotificationTestMessage;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorSendAccountSlackNotificationTestMessage;
+
+        internal void ExecuteOnSendAccountSlackNotificationTestMessage(Client.SendAccountSlackNotificationTestMessageApiResponse apiResponse)
+        {
+            OnSendAccountSlackNotificationTestMessage?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorSendAccountSlackNotificationTestMessage(Exception exception)
+        {
+            OnErrorSendAccountSlackNotificationTestMessage?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnSendEmailActionTestEmail;
 
         /// <summary>
@@ -8110,6 +9116,26 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorSendEmailActionTestEmail(Exception exception)
         {
             OnErrorSendEmailActionTestEmail?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnSendSlackNotificationTestMessage;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorSendSlackNotificationTestMessage;
+
+        internal void ExecuteOnSendSlackNotificationTestMessage(Client.SendSlackNotificationTestMessageApiResponse apiResponse)
+        {
+            OnSendSlackNotificationTestMessage?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorSendSlackNotificationTestMessage(Exception exception)
+        {
+            OnErrorSendSlackNotificationTestMessage?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -8195,6 +9221,26 @@ namespace DocSpring.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnUpdateAccountSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorUpdateAccountSlackNotification;
+
+        internal void ExecuteOnUpdateAccountSlackNotification(Client.UpdateAccountSlackNotificationApiResponse apiResponse)
+        {
+            OnUpdateAccountSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorUpdateAccountSlackNotification(Exception exception)
+        {
+            OnErrorUpdateAccountSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs> OnUpdateEmailAction;
 
         /// <summary>
@@ -8250,6 +9296,46 @@ namespace DocSpring.Client.Api
         internal void ExecuteOnErrorUpdateSignatureRequest(Exception exception)
         {
             OnErrorUpdateSignatureRequest?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnUpdateSlackNotification;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorUpdateSlackNotification;
+
+        internal void ExecuteOnUpdateSlackNotification(Client.UpdateSlackNotificationApiResponse apiResponse)
+        {
+            OnUpdateSlackNotification?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorUpdateSlackNotification(Exception exception)
+        {
+            OnErrorUpdateSlackNotification?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs> OnUpdateSlackNotificationCustomization;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs> OnErrorUpdateSlackNotificationCustomization;
+
+        internal void ExecuteOnUpdateSlackNotificationCustomization(Client.UpdateSlackNotificationCustomizationApiResponse apiResponse)
+        {
+            OnUpdateSlackNotificationCustomization?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorUpdateSlackNotificationCustomization(Exception exception)
+        {
+            OnErrorUpdateSlackNotificationCustomization?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -11575,6 +12661,507 @@ namespace DocSpring.Client.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryCreated(out DocSpring.Client.Model.EmailAction result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatCreateAccountSlackNotification(CreateAccountSlackNotificationRequest body, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateCreateAccountSlackNotification(CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterCreateAccountSlackNotificationDefaultImplementation(ICreateAccountSlackNotificationApiResponse apiResponseLocalVar, CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterCreateAccountSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, body, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterCreateAccountSlackNotification(ref bool suppressDefaultLog, ICreateAccountSlackNotificationApiResponse apiResponseLocalVar, CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorCreateAccountSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorCreateAccountSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, body, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorCreateAccountSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Create an account Slack notification Adds a Slack notification to your account. It posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;, for every template, or only for the templates in &#x60;template_ids&#x60; and the templates in the folders in &#x60;folder_ids&#x60; (and the folders inside them). Each template can turn it off or change its settings for that template only (&#x60;PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization&#x60;). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+        /// </summary>
+        /// <param name="body">The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists &#x60;template_ids&#x60; or &#x60;folder_ids&#x60;.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<ICreateAccountSlackNotificationApiResponse> CreateAccountSlackNotificationOrDefaultAsync(CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await CreateAccountSlackNotificationAsync(body, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Create an account Slack notification Adds a Slack notification to your account. It posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;, for every template, or only for the templates in &#x60;template_ids&#x60; and the templates in the folders in &#x60;folder_ids&#x60; (and the folders inside them). Each template can turn it off or change its settings for that template only (&#x60;PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization&#x60;). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="body">The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists &#x60;template_ids&#x60; or &#x60;folder_ids&#x60;.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<ICreateAccountSlackNotificationApiResponse> CreateAccountSlackNotificationAsync(CreateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateCreateAccountSlackNotification(body, idempotencyKey);
+
+                FormatCreateAccountSlackNotification(body, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications");
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("createAccountSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        CreateAccountSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new CreateAccountSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterCreateAccountSlackNotificationDefaultImplementation(apiResponseLocalVar, body, idempotencyKey);
+
+                        Events.ExecuteOnCreateAccountSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorCreateAccountSlackNotificationDefaultImplementation(e, "/slack_notifications", uriBuilderLocalVar.Path, body, idempotencyKey);
+                Events.ExecuteOnErrorCreateAccountSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="CreateAccountSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class CreateAccountSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, ICreateAccountSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="CreateAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="CreateAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.SlackNotification result)
             {
                 result = null;
 
@@ -15656,6 +17243,568 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatCreateSlackNotification(ref string templateId, CreateSlackNotificationRequest body, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateCreateSlackNotification(string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterCreateSlackNotificationDefaultImplementation(ICreateSlackNotificationApiResponse apiResponseLocalVar, string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterCreateSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, templateId, body, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterCreateSlackNotification(ref bool suppressDefaultLog, ICreateSlackNotificationApiResponse apiResponseLocalVar, string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorCreateSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorCreateSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, body, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorCreateSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Create a Slack notification Adds a Slack notification to a template&#39;s draft. From then on, it posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;: a document that&#39;s generated, a submission that fails, or a signature request that&#39;s sent, opened, signed or declined. Each event has a default message, and &#x60;messages&#x60; replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (&#x60;POST /slack_notifications&#x60;). 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="body">The Slack notification to create. Properties left out get their defaults.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<ICreateSlackNotificationApiResponse> CreateSlackNotificationOrDefaultAsync(string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await CreateSlackNotificationAsync(templateId, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Create a Slack notification Adds a Slack notification to a template&#39;s draft. From then on, it posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;: a document that&#39;s generated, a submission that fails, or a signature request that&#39;s sent, opened, signed or declined. Each event has a default message, and &#x60;messages&#x60; replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (&#x60;POST /slack_notifications&#x60;). 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="body">The Slack notification to create. Properties left out get their defaults.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<ICreateSlackNotificationApiResponse> CreateSlackNotificationAsync(string templateId, CreateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateCreateSlackNotification(templateId, body, idempotencyKey);
+
+                FormatCreateSlackNotification(ref templateId, body, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("createSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        CreateSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new CreateSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterCreateSlackNotificationDefaultImplementation(apiResponseLocalVar, templateId, body, idempotencyKey);
+
+                        Events.ExecuteOnCreateSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorCreateSlackNotificationDefaultImplementation(e, "/templates/{template_id}/slack_notifications", uriBuilderLocalVar.Path, templateId, body, idempotencyKey);
+                Events.ExecuteOnErrorCreateSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="CreateSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class CreateSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, ICreateSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="CreateSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="CreateSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public bool IsCreated => 201 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 201 Created
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Created()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnCreated(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultCreated();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultCreated()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsCreated
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnCreated(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 201 Created and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryCreated(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Created();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)201);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Forbidden()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatCreateSubmission(ref string templateId, CreateSubmissionRequest body, ref Option<string> version, ref Option<bool> wait, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -19605,6 +21754,395 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatDeleteAccountSlackNotification(ref string slackNotificationId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateDeleteAccountSlackNotification(string slackNotificationId, Option<string> idempotencyKey)
+        {
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterDeleteAccountSlackNotificationDefaultImplementation(IDeleteAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterDeleteAccountSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterDeleteAccountSlackNotification(ref bool suppressDefaultLog, IDeleteAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorDeleteAccountSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDeleteAccountSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorDeleteAccountSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Delete an account Slack notification Deletes one of your account&#39;s Slack notifications, with every template&#39;s customization of it. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </summary>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteAccountSlackNotificationApiResponse> DeleteAccountSlackNotificationOrDefaultAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DeleteAccountSlackNotificationAsync(slackNotificationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Delete an account Slack notification Deletes one of your account&#39;s Slack notifications, with every template&#39;s customization of it. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteAccountSlackNotificationApiResponse> DeleteAccountSlackNotificationAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDeleteAccountSlackNotification(slackNotificationId, idempotencyKey);
+
+                FormatDeleteAccountSlackNotification(ref slackNotificationId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("DELETE");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("deleteAccountSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DeleteAccountSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DeleteAccountSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDeleteAccountSlackNotificationDefaultImplementation(apiResponseLocalVar, slackNotificationId, idempotencyKey);
+
+                        Events.ExecuteOnDeleteAccountSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDeleteAccountSlackNotificationDefaultImplementation(e, "/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, slackNotificationId, idempotencyKey);
+                Events.ExecuteOnErrorDeleteAccountSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DeleteAccountSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class DeleteAccountSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IDeleteAccountSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DeleteAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DeleteAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatDeleteCustomFile(ref string customFileId, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -22245,6 +24783,906 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatDeleteSlackNotification(ref string templateId, ref string slackNotificationId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateDeleteSlackNotification(string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterDeleteSlackNotificationDefaultImplementation(IDeleteSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterDeleteSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterDeleteSlackNotification(ref bool suppressDefaultLog, IDeleteSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorDeleteSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDeleteSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorDeleteSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Delete a Slack notification Deletes a Slack notification. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteSlackNotificationApiResponse> DeleteSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DeleteSlackNotificationAsync(templateId, slackNotificationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Delete a Slack notification Deletes a Slack notification. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteSlackNotificationApiResponse> DeleteSlackNotificationAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDeleteSlackNotification(templateId, slackNotificationId, idempotencyKey);
+
+                FormatDeleteSlackNotification(ref templateId, ref slackNotificationId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("DELETE");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("deleteSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DeleteSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DeleteSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDeleteSlackNotificationDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+
+                        Events.ExecuteOnDeleteSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDeleteSlackNotificationDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, templateId, slackNotificationId, idempotencyKey);
+                Events.ExecuteOnErrorDeleteSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DeleteSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class DeleteSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IDeleteSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DeleteSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DeleteSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatDeleteSlackNotificationCustomization(ref string templateId, ref string slackNotificationId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateDeleteSlackNotificationCustomization(string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterDeleteSlackNotificationCustomizationDefaultImplementation(IDeleteSlackNotificationCustomizationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterDeleteSlackNotificationCustomization(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterDeleteSlackNotificationCustomization(ref bool suppressDefaultLog, IDeleteSlackNotificationCustomizationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorDeleteSlackNotificationCustomizationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDeleteSlackNotificationCustomization(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorDeleteSlackNotificationCustomization(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Reset an account Slack notification&#39;s customization Removes the template&#39;s changes to one of your account&#39;s Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteSlackNotificationCustomizationApiResponse> DeleteSlackNotificationCustomizationOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DeleteSlackNotificationCustomizationAsync(templateId, slackNotificationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Reset an account Slack notification&#39;s customization Removes the template&#39;s changes to one of your account&#39;s Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        public async Task<IDeleteSlackNotificationCustomizationApiResponse> DeleteSlackNotificationCustomizationAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDeleteSlackNotificationCustomization(templateId, slackNotificationId, idempotencyKey);
+
+                FormatDeleteSlackNotificationCustomization(ref templateId, ref slackNotificationId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("DELETE");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("deleteSlackNotificationCustomization", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DeleteSlackNotificationCustomizationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DeleteSlackNotificationCustomizationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDeleteSlackNotificationCustomizationDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+
+                        Events.ExecuteOnDeleteSlackNotificationCustomization(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDeleteSlackNotificationCustomizationDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization", uriBuilderLocalVar.Path, templateId, slackNotificationId, idempotencyKey);
+                Events.ExecuteOnErrorDeleteSlackNotificationCustomization(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DeleteSlackNotificationCustomizationApiResponse"/>
+        /// </summary>
+        public partial class DeleteSlackNotificationCustomizationApiResponse : DocSpring.Client.Client.ApiResponse, IDeleteSlackNotificationCustomizationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DeleteSlackNotificationCustomizationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteSlackNotificationCustomizationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DeleteSlackNotificationCustomizationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteSlackNotificationCustomizationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;
@@ -27706,6 +31144,422 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatGetAccountSlackNotification(ref string slackNotificationId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="slackNotificationId"></param>
+        /// <returns></returns>
+        private void ValidateGetAccountSlackNotification(string slackNotificationId)
+        {
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        private void AfterGetAccountSlackNotificationDefaultImplementation(IGetAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetAccountSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, slackNotificationId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        partial void AfterGetAccountSlackNotification(ref bool suppressDefaultLog, IGetAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        private void OnErrorGetAccountSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetAccountSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, slackNotificationId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        partial void OnErrorGetAccountSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId);
+
+        /// <summary>
+        /// Get an account Slack notification Returns one of your account&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </summary>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IGetAccountSlackNotificationApiResponse> GetAccountSlackNotificationOrDefaultAsync(string slackNotificationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetAccountSlackNotificationAsync(slackNotificationId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get an account Slack notification Returns one of your account&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IGetAccountSlackNotificationApiResponse> GetAccountSlackNotificationAsync(string slackNotificationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetAccountSlackNotification(slackNotificationId);
+
+                FormatGetAccountSlackNotification(ref slackNotificationId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("getAccountSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        GetAccountSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new GetAccountSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetAccountSlackNotificationDefaultImplementation(apiResponseLocalVar, slackNotificationId);
+
+                        Events.ExecuteOnGetAccountSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetAccountSlackNotificationDefaultImplementation(e, "/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, slackNotificationId);
+                Events.ExecuteOnErrorGetAccountSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetAccountSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class GetAccountSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IGetAccountSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse NotFound()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatGetCombinedPdf(ref string combinedPdfId);
 
         /// <summary>
@@ -30796,6 +34650,433 @@ namespace DocSpring.Client.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk(out DocSpring.Client.Model.SignatureRequest result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse NotFound()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetSlackNotification(ref string templateId, ref string slackNotificationId);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <returns></returns>
+        private void ValidateGetSlackNotification(string templateId, string slackNotificationId)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        private void AfterGetSlackNotificationDefaultImplementation(IGetSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        partial void AfterGetSlackNotification(ref bool suppressDefaultLog, IGetSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        private void OnErrorGetSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        partial void OnErrorGetSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId);
+
+        /// <summary>
+        /// Get a Slack notification Returns one of a template&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IGetSlackNotificationApiResponse> GetSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetSlackNotificationAsync(templateId, slackNotificationId, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get a Slack notification Returns one of a template&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IGetSlackNotificationApiResponse> GetSlackNotificationAsync(string templateId, string slackNotificationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetSlackNotification(templateId, slackNotificationId);
+
+                FormatGetSlackNotification(ref templateId, ref slackNotificationId);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("getSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        GetSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new GetSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetSlackNotificationDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId);
+
+                        Events.ExecuteOnGetSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetSlackNotificationDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, templateId, slackNotificationId);
+                Events.ExecuteOnErrorGetSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class GetSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IGetSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
             {
                 result = null;
 
@@ -37399,6 +41680,387 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatListAccountSlackNotifications(ref Option<int> limit, ref Option<string> cursor);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="cursor"></param>
+        /// <returns></returns>
+        private void ValidateListAccountSlackNotifications(Option<string> cursor)
+        {
+            if (cursor.IsSet && cursor.Value == null)
+                throw new ArgumentNullException(nameof(cursor));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void AfterListAccountSlackNotificationsDefaultImplementation(IListAccountSlackNotificationsApiResponse apiResponseLocalVar, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLog = false;
+            AfterListAccountSlackNotifications(ref suppressDefaultLog, apiResponseLocalVar, limit, cursor);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void AfterListAccountSlackNotifications(ref bool suppressDefaultLog, IListAccountSlackNotificationsApiResponse apiResponseLocalVar, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void OnErrorListAccountSlackNotificationsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorListAccountSlackNotifications(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, limit, cursor);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void OnErrorListAccountSlackNotifications(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// List account Slack notifications Returns your account&#39;s Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template&#39;s own Slack notifications are listed with the template (&#x60;GET /templates/{template_id}/slack_notifications&#x60;). A Slack notification&#39;s webhook URL is never returned. 
+        /// </summary>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListAccountSlackNotificationsApiResponse"/>&gt;</returns>
+        public async Task<IListAccountSlackNotificationsApiResponse> ListAccountSlackNotificationsOrDefaultAsync(Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ListAccountSlackNotificationsAsync(limit, cursor, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// List account Slack notifications Returns your account&#39;s Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template&#39;s own Slack notifications are listed with the template (&#x60;GET /templates/{template_id}/slack_notifications&#x60;). A Slack notification&#39;s webhook URL is never returned. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListAccountSlackNotificationsApiResponse"/>&gt;</returns>
+        public async Task<IListAccountSlackNotificationsApiResponse> ListAccountSlackNotificationsAsync(Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateListAccountSlackNotifications(cursor);
+
+                FormatListAccountSlackNotifications(ref limit, ref cursor);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    if (cursor.IsSet)
+                        parseQueryStringLocalVar["cursor"] = ClientUtils.ParameterToString(cursor.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("listAccountSlackNotifications", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ListAccountSlackNotificationsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new ListAccountSlackNotificationsApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterListAccountSlackNotificationsDefaultImplementation(apiResponseLocalVar, limit, cursor);
+
+                        Events.ExecuteOnListAccountSlackNotifications(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorListAccountSlackNotificationsDefaultImplementation(e, "/slack_notifications", uriBuilderLocalVar.Path, limit, cursor);
+                Events.ExecuteOnErrorListAccountSlackNotifications(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ListAccountSlackNotificationsApiResponse"/>
+        /// </summary>
+        public partial class ListAccountSlackNotificationsApiResponse : DocSpring.Client.Client.ApiResponse, IListAccountSlackNotificationsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ListAccountSlackNotificationsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListAccountSlackNotificationsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ListAccountSlackNotificationsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListAccountSlackNotificationsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotificationList Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotificationList result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotificationList DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotificationList>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotificationList result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotificationList result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatListCombinedPdfs(ref Option<int> limit, ref Option<string> cursor);
 
         /// <summary>
@@ -39802,6 +44464,448 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatListSlackNotifications(ref string templateId, ref Option<int> limit, ref Option<string> cursor);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="cursor"></param>
+        /// <returns></returns>
+        private void ValidateListSlackNotifications(string templateId, Option<string> cursor)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (cursor.IsSet && cursor.Value == null)
+                throw new ArgumentNullException(nameof(cursor));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void AfterListSlackNotificationsDefaultImplementation(IListSlackNotificationsApiResponse apiResponseLocalVar, string templateId, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLog = false;
+            AfterListSlackNotifications(ref suppressDefaultLog, apiResponseLocalVar, templateId, limit, cursor);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void AfterListSlackNotifications(ref bool suppressDefaultLog, IListSlackNotificationsApiResponse apiResponseLocalVar, string templateId, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        private void OnErrorListSlackNotificationsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, Option<int> limit, Option<string> cursor)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorListSlackNotifications(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, limit, cursor);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="limit"></param>
+        /// <param name="cursor"></param>
+        partial void OnErrorListSlackNotifications(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, Option<int> limit, Option<string> cursor);
+
+        /// <summary>
+        /// List Slack notifications Returns the Slack notifications of a template&#39;s draft, and your account&#39;s Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (&#x60;template_id&#x60; null) shows the settings it posts with for this template, with the template&#39;s changes in &#x60;customization&#x60;. A Slack notification&#39;s webhook URL is never returned. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListSlackNotificationsApiResponse"/>&gt;</returns>
+        public async Task<IListSlackNotificationsApiResponse> ListSlackNotificationsOrDefaultAsync(string templateId, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ListSlackNotificationsAsync(templateId, limit, cursor, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// List Slack notifications Returns the Slack notifications of a template&#39;s draft, and your account&#39;s Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (&#x60;template_id&#x60; null) shows the settings it posts with for this template, with the template&#39;s changes in &#x60;customization&#x60;. A Slack notification&#39;s webhook URL is never returned. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="limit">How many items to return (1-100, default 50). (optional, default to 50)</param>
+        /// <param name="cursor">The previous page&#39;s &#x60;next_cursor&#x60;, to get the next page. It&#39;s the ID of that page&#39;s last item, so get the next page before you delete or change the items on this one. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IListSlackNotificationsApiResponse"/>&gt;</returns>
+        public async Task<IListSlackNotificationsApiResponse> ListSlackNotificationsAsync(string templateId, Option<int> limit = default, Option<string> cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateListSlackNotifications(templateId, cursor);
+
+                FormatListSlackNotifications(ref templateId, ref limit, ref cursor);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    if (cursor.IsSet)
+                        parseQueryStringLocalVar["cursor"] = ClientUtils.ParameterToString(cursor.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("listSlackNotifications", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ListSlackNotificationsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new ListSlackNotificationsApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterListSlackNotificationsDefaultImplementation(apiResponseLocalVar, templateId, limit, cursor);
+
+                        Events.ExecuteOnListSlackNotifications(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorListSlackNotificationsDefaultImplementation(e, "/templates/{template_id}/slack_notifications", uriBuilderLocalVar.Path, templateId, limit, cursor);
+                Events.ExecuteOnErrorListSlackNotifications(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ListSlackNotificationsApiResponse"/>
+        /// </summary>
+        public partial class ListSlackNotificationsApiResponse : DocSpring.Client.Client.ApiResponse, IListSlackNotificationsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ListSlackNotificationsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListSlackNotificationsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ListSlackNotificationsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ListSlackNotificationsApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotificationList Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotificationList result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotificationList DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotificationList>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotificationList result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotificationList result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse NotFound()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnNotFound(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultNotFound();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultNotFound()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnNotFound(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
                 }
 
                 return result != null;
@@ -50370,6 +55474,445 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatSendAccountSlackNotificationTestMessage(ref string slackNotificationId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateSendAccountSlackNotificationTestMessage(string slackNotificationId, Option<string> idempotencyKey)
+        {
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterSendAccountSlackNotificationTestMessageDefaultImplementation(ISendAccountSlackNotificationTestMessageApiResponse apiResponseLocalVar, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterSendAccountSlackNotificationTestMessage(ref suppressDefaultLog, apiResponseLocalVar, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterSendAccountSlackNotificationTestMessage(ref bool suppressDefaultLog, ISendAccountSlackNotificationTestMessageApiResponse apiResponseLocalVar, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorSendAccountSlackNotificationTestMessageDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorSendAccountSlackNotificationTestMessage(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorSendAccountSlackNotificationTestMessage(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Send a test message for an account Slack notification Posts a test message to the account Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </summary>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendAccountSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        public async Task<ISendAccountSlackNotificationTestMessageApiResponse> SendAccountSlackNotificationTestMessageOrDefaultAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await SendAccountSlackNotificationTestMessageAsync(slackNotificationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Send a test message for an account Slack notification Posts a test message to the account Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendAccountSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        public async Task<ISendAccountSlackNotificationTestMessageApiResponse> SendAccountSlackNotificationTestMessageAsync(string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateSendAccountSlackNotificationTestMessage(slackNotificationId, idempotencyKey);
+
+                FormatSendAccountSlackNotificationTestMessage(ref slackNotificationId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications/{slack_notification_id}/test_message"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications/{slack_notification_id}/test_message");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("sendAccountSlackNotificationTestMessage", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        SendAccountSlackNotificationTestMessageApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new SendAccountSlackNotificationTestMessageApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications/{slack_notification_id}/test_message", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterSendAccountSlackNotificationTestMessageDefaultImplementation(apiResponseLocalVar, slackNotificationId, idempotencyKey);
+
+                        Events.ExecuteOnSendAccountSlackNotificationTestMessage(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorSendAccountSlackNotificationTestMessageDefaultImplementation(e, "/slack_notifications/{slack_notification_id}/test_message", uriBuilderLocalVar.Path, slackNotificationId, idempotencyKey);
+                Events.ExecuteOnErrorSendAccountSlackNotificationTestMessage(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="SendAccountSlackNotificationTestMessageApiResponse"/>
+        /// </summary>
+        public partial class SendAccountSlackNotificationTestMessageApiResponse : DocSpring.Client.Client.ApiResponse, ISendAccountSlackNotificationTestMessageApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="SendAccountSlackNotificationTestMessageApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SendAccountSlackNotificationTestMessageApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="SendAccountSlackNotificationTestMessageApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SendAccountSlackNotificationTestMessageApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotificationTestMessage Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotificationTestMessage result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotificationTestMessage DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotificationTestMessage>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotificationTestMessage result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotificationTestMessage result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatSendEmailActionTestEmail(ref string templateId, ref string emailActionId, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -50754,6 +56297,456 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatSendSlackNotificationTestMessage(ref string templateId, ref string slackNotificationId, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateSendSlackNotificationTestMessage(string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterSendSlackNotificationTestMessageDefaultImplementation(ISendSlackNotificationTestMessageApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterSendSlackNotificationTestMessage(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterSendSlackNotificationTestMessage(ref bool suppressDefaultLog, ISendSlackNotificationTestMessageApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorSendSlackNotificationTestMessageDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorSendSlackNotificationTestMessage(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorSendSlackNotificationTestMessage(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Send a test Slack message Posts a test message to the Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts for this template. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        public async Task<ISendSlackNotificationTestMessageApiResponse> SendSlackNotificationTestMessageOrDefaultAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await SendSlackNotificationTestMessageAsync(templateId, slackNotificationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Send a test Slack message Posts a test message to the Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts for this template. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ISendSlackNotificationTestMessageApiResponse"/>&gt;</returns>
+        public async Task<ISendSlackNotificationTestMessageApiResponse> SendSlackNotificationTestMessageAsync(string templateId, string slackNotificationId, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateSendSlackNotificationTestMessage(templateId, slackNotificationId, idempotencyKey);
+
+                FormatSendSlackNotificationTestMessage(ref templateId, ref slackNotificationId, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("sendSlackNotificationTestMessage", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        SendSlackNotificationTestMessageApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new SendSlackNotificationTestMessageApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterSendSlackNotificationTestMessageDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId, idempotencyKey);
+
+                        Events.ExecuteOnSendSlackNotificationTestMessage(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorSendSlackNotificationTestMessageDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message", uriBuilderLocalVar.Path, templateId, slackNotificationId, idempotencyKey);
+                Events.ExecuteOnErrorSendSlackNotificationTestMessage(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="SendSlackNotificationTestMessageApiResponse"/>
+        /// </summary>
+        public partial class SendSlackNotificationTestMessageApiResponse : DocSpring.Client.Client.ApiResponse, ISendSlackNotificationTestMessageApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="SendSlackNotificationTestMessageApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SendSlackNotificationTestMessageApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="SendSlackNotificationTestMessageApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public SendSlackNotificationTestMessageApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotificationTestMessage Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotificationTestMessage result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotificationTestMessage DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotificationTestMessage>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotificationTestMessage result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotificationTestMessage result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;
@@ -52739,6 +58732,468 @@ namespace DocSpring.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatUpdateAccountSlackNotification(ref string slackNotificationId, UpdateAccountSlackNotificationRequest body, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateUpdateAccountSlackNotification(string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterUpdateAccountSlackNotificationDefaultImplementation(IUpdateAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterUpdateAccountSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterUpdateAccountSlackNotification(ref bool suppressDefaultLog, IUpdateAccountSlackNotificationApiResponse apiResponseLocalVar, string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorUpdateAccountSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorUpdateAccountSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorUpdateAccountSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Update an account Slack notification Changes one of your account&#39;s Slack notifications. Properties left out keep their values. Its templates&#39; customizations keep their own changes, and follow the rest. Set &#x60;enabled&#x60; to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </summary>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateAccountSlackNotificationApiResponse> UpdateAccountSlackNotificationOrDefaultAsync(string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await UpdateAccountSlackNotificationAsync(slackNotificationId, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Update an account Slack notification Changes one of your account&#39;s Slack notifications. Properties left out keep their values. Its templates&#39; customizations keep their own changes, and follow the rest. Set &#x60;enabled&#x60; to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="slackNotificationId">The account Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateAccountSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateAccountSlackNotificationApiResponse> UpdateAccountSlackNotificationAsync(string slackNotificationId, UpdateAccountSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateUpdateAccountSlackNotification(slackNotificationId, body, idempotencyKey);
+
+                FormatUpdateAccountSlackNotification(ref slackNotificationId, body, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("PUT");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("updateAccountSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        UpdateAccountSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new UpdateAccountSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterUpdateAccountSlackNotificationDefaultImplementation(apiResponseLocalVar, slackNotificationId, body, idempotencyKey);
+
+                        Events.ExecuteOnUpdateAccountSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorUpdateAccountSlackNotificationDefaultImplementation(e, "/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, slackNotificationId, body, idempotencyKey);
+                Events.ExecuteOnErrorUpdateAccountSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="UpdateAccountSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class UpdateAccountSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IUpdateAccountSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="UpdateAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="UpdateAccountSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateAccountSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatUpdateEmailAction(ref string templateId, ref string emailActionId, UpdateEmailActionRequest body, ref Option<string> idempotencyKey);
 
         /// <summary>
@@ -54231,6 +60686,1052 @@ namespace DocSpring.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatUpdateSlackNotification(ref string templateId, ref string slackNotificationId, UpdateSlackNotificationRequest body, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateUpdateSlackNotification(string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterUpdateSlackNotificationDefaultImplementation(IUpdateSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterUpdateSlackNotification(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterUpdateSlackNotification(ref bool suppressDefaultLog, IUpdateSlackNotificationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorUpdateSlackNotificationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorUpdateSlackNotification(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorUpdateSlackNotification(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Update a Slack notification Changes a Slack notification&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSlackNotificationApiResponse> UpdateSlackNotificationOrDefaultAsync(string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await UpdateSlackNotificationAsync(templateId, slackNotificationId, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Update a Slack notification Changes a Slack notification&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The Slack notification&#39;s ID.</param>
+        /// <param name="body">The settings to change. Properties left out keep their values.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSlackNotificationApiResponse> UpdateSlackNotificationAsync(string templateId, string slackNotificationId, UpdateSlackNotificationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateUpdateSlackNotification(templateId, slackNotificationId, body, idempotencyKey);
+
+                FormatUpdateSlackNotification(ref templateId, ref slackNotificationId, body, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("PUT");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("updateSlackNotification", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        UpdateSlackNotificationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new UpdateSlackNotificationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterUpdateSlackNotificationDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+
+                        Events.ExecuteOnUpdateSlackNotification(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorUpdateSlackNotificationDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}", uriBuilderLocalVar.Path, templateId, slackNotificationId, body, idempotencyKey);
+                Events.ExecuteOnErrorUpdateSlackNotification(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="UpdateSlackNotificationApiResponse"/>
+        /// </summary>
+        public partial class UpdateSlackNotificationApiResponse : DocSpring.Client.Client.ApiResponse, IUpdateSlackNotificationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="UpdateSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="UpdateSlackNotificationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSlackNotificationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Unauthorized()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnauthorized(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnauthorized();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnauthorized()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnauthorized
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnauthorized(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnauthorized(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Unauthorized();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse TooManyRequests()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnTooManyRequests(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultTooManyRequests();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultTooManyRequests()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsTooManyRequests
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnTooManyRequests(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryTooManyRequests(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = TooManyRequests();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)429);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatUpdateSlackNotificationCustomization(ref string templateId, ref string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, ref Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        /// <returns></returns>
+        private void ValidateUpdateSlackNotificationCustomization(string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey)
+        {
+            if (templateId == null)
+                throw new ArgumentNullException(nameof(templateId));
+
+            if (slackNotificationId == null)
+                throw new ArgumentNullException(nameof(slackNotificationId));
+
+            if (body == null)
+                throw new ArgumentNullException(nameof(body));
+
+            if (idempotencyKey.IsSet && idempotencyKey.Value == null)
+                throw new ArgumentNullException(nameof(idempotencyKey));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void AfterUpdateSlackNotificationCustomizationDefaultImplementation(IUpdateSlackNotificationCustomizationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLog = false;
+            AfterUpdateSlackNotificationCustomization(ref suppressDefaultLog, apiResponseLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void AfterUpdateSlackNotificationCustomization(ref bool suppressDefaultLog, IUpdateSlackNotificationCustomizationApiResponse apiResponseLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        private void OnErrorUpdateSlackNotificationCustomizationDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorUpdateSlackNotificationCustomization(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="templateId"></param>
+        /// <param name="slackNotificationId"></param>
+        /// <param name="body"></param>
+        /// <param name="idempotencyKey"></param>
+        partial void OnErrorUpdateSlackNotificationCustomization(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey);
+
+        /// <summary>
+        /// Customize an account Slack notification for a template Changes one of your account&#39;s Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template&#39;s &#x60;messages&#x60; replace the account&#39;s event by event. Set &#x60;enabled&#x60; to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+        /// </summary>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="body">The template&#39;s changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. &#x60;enabled: false&#x60; stops it posting for this template; left out, it posts.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSlackNotificationCustomizationApiResponse> UpdateSlackNotificationCustomizationOrDefaultAsync(string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await UpdateSlackNotificationCustomizationAsync(templateId, slackNotificationId, body, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Customize an account Slack notification for a template Changes one of your account&#39;s Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template&#39;s &#x60;messages&#x60; replace the account&#39;s event by event. Set &#x60;enabled&#x60; to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="templateId">The template&#39;s ID.</param>
+        /// <param name="slackNotificationId">The ID of one of your account&#39;s Slack notifications that posts for the template.</param>
+        /// <param name="body">The template&#39;s changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. &#x60;enabled: false&#x60; stops it posting for this template; left out, it posts.</param>
+        /// <param name="idempotencyKey">A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request&#39;s response (and an &#x60;Idempotent-Replayed: true&#x60; header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 &#x60;idempotency_key_reused&#x60;. A 409 &#x60;idempotency_key_in_use&#x60; with a &#x60;Retry-After&#x60; header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its &#x60;download_url&#x60; links may have expired: use &#x60;permanent_url&#x60;, or get the record again for new links. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateSlackNotificationCustomizationApiResponse"/>&gt;</returns>
+        public async Task<IUpdateSlackNotificationCustomizationApiResponse> UpdateSlackNotificationCustomizationAsync(string templateId, string slackNotificationId, UpdateSlackNotificationCustomizationRequest body, Option<string> idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateUpdateSlackNotificationCustomization(templateId, slackNotificationId, body, idempotencyKey);
+
+                FormatUpdateSlackNotificationCustomization(ref templateId, ref slackNotificationId, body, ref idempotencyKey);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Btemplate_id%7D", Uri.EscapeDataString(templateId.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bslack_notification_id%7D", Uri.EscapeDataString(slackNotificationId.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (body as object) is DocSpring.Client.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(body, _jsonSerializerOptions));
+
+                    if (idempotencyKey.IsSet)
+                    {
+                      // Set client side default value of Header Param "Idempotency-Key".                    
+                      if (ClientUtils.IsContentHeader("Idempotency-Key"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("Idempotency-Key", ClientUtils.ParameterToString(idempotencyKey.Value));
+                      }
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BasicToken basicTokenLocalVar1 = (BasicToken) await BasicTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(basicTokenLocalVar1);
+
+                    basicTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("PUT");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    if (ValidateRequests)
+                        await DocSpring.Client.Client.RequestValidator.ValidateRequestAsync("updateSlackNotificationCustomization", httpRequestMessageLocalVar).ConfigureAwait(false);
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        UpdateSlackNotificationCustomizationApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new UpdateSlackNotificationCustomizationApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterUpdateSlackNotificationCustomizationDefaultImplementation(apiResponseLocalVar, templateId, slackNotificationId, body, idempotencyKey);
+
+                        Events.ExecuteOnUpdateSlackNotificationCustomization(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorUpdateSlackNotificationCustomizationDefaultImplementation(e, "/templates/{template_id}/slack_notifications/{slack_notification_id}/customization", uriBuilderLocalVar.Path, templateId, slackNotificationId, body, idempotencyKey);
+                Events.ExecuteOnErrorUpdateSlackNotificationCustomization(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="UpdateSlackNotificationCustomizationApiResponse"/>
+        /// </summary>
+        public partial class UpdateSlackNotificationCustomizationApiResponse : DocSpring.Client.Client.ApiResponse, IUpdateSlackNotificationCustomizationApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<Client> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="UpdateSlackNotificationCustomizationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSlackNotificationCustomizationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="UpdateSlackNotificationCustomizationApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateSlackNotificationCustomizationApiResponse(ILogger<Client> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.SlackNotification Ok()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.SlackNotification result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private DocSpring.Client.Model.SlackNotification DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.SlackNotification>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref DocSpring.Client.Model.SlackNotification result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out DocSpring.Client.Model.SlackNotification result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse UnprocessableContent()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnUnprocessableContent(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultUnprocessableContent();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultUnprocessableContent()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnUnprocessableContent(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public bool IsConflict => 409 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 409 Conflict
+            /// </summary>
+            /// <returns></returns>
+            public DocSpring.Client.Model.ErrorResponse Conflict()
+            {
+                bool suppressDefault = false;
+                DocSpring.Client.Model.ErrorResponse result = default;
+                OnConflict(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultConflict();
+                return result;
+            }
+
+            private DocSpring.Client.Model.ErrorResponse DefaultConflict()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsConflict
+                    ? System.Text.Json.JsonSerializer.Deserialize<DocSpring.Client.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnConflict(ref bool suppressDefault, ref DocSpring.Client.Model.ErrorResponse result);
+
+            /// <summary>
+            /// Returns true if the response is 409 Conflict and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryConflict(out DocSpring.Client.Model.ErrorResponse result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Conflict();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)409);
                 }
 
                 return result != null;

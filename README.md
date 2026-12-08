@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside C# code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.8.1. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
+Version 4.9.0. Requires .NET Standard 2.0 (.NET 6 or later, or .NET Framework 4.6.2 or later).
 
 ## Install and configure
 
@@ -105,6 +105,7 @@ C# code for every method.
 | [`CompressPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#compresspdf) | Compress a PDF |
 | [`CopyTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#copytemplate) | Copy a template |
 | [`CreateAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createaccountemailaction) | Create an account email action |
+| [`CreateAccountSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createaccountslacknotification) | Create an account Slack notification |
 | [`CreateCombinedPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createcombinedpdf) | Combine PDFs |
 | [`CreateCustomFileFromUpload`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createcustomfilefromupload) | Create a custom file from an upload |
 | [`CreateEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createemailaction) | Create an email action |
@@ -112,6 +113,7 @@ C# code for every method.
 | [`CreateFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createfolder) | Create a folder |
 | [`CreateSignatureRequestEvent`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createsignaturerequestevent) | Record a signature request event |
 | [`CreateSignatureRequestToken`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createsignaturerequesttoken) | Create a signature request token |
+| [`CreateSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createslacknotification) | Create a Slack notification |
 | [`CreateSubmission`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createsubmission) | Generate a PDF |
 | [`CreateSubmissionBatch`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createsubmissionbatch) | Generate PDFs in a batch |
 | [`CreateTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createtemplate) | Create a template |
@@ -119,12 +121,15 @@ C# code for every method.
 | [`CreateWebhook`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#createwebhook) | Create a webhook |
 | [`DecryptPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#decryptpdf) | Decrypt a PDF |
 | [`DeleteAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteaccountemailaction) | Delete an account email action |
+| [`DeleteAccountSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteaccountslacknotification) | Delete an account Slack notification |
 | [`DeleteCustomFile`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletecustomfile) | Delete a custom file |
 | [`DeleteEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemailaction) | Delete an email action |
 | [`DeleteEmailActionCustomization`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemailactioncustomization) | Reset an account email action's customization |
 | [`DeleteEmailDomain`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteemaildomain) | Remove an email domain |
 | [`DeleteFolder`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletefolder) | Delete a folder |
 | [`DeleteJob`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletejob) | Delete a job |
+| [`DeleteSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteslacknotification) | Delete a Slack notification |
+| [`DeleteSlackNotificationCustomization`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deleteslacknotificationcustomization) | Reset an account Slack notification's customization |
 | [`DeleteTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletetemplate) | Delete a template |
 | [`DeleteWebhook`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#deletewebhook) | Delete a webhook |
 | [`EncryptPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#encryptpdf) | Encrypt a PDF |
@@ -135,6 +140,7 @@ C# code for every method.
 | [`GenerateSubmissionFiles`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#generatesubmissionfiles) | Generate more files |
 | [`GenerateSubmissionPreview`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#generatesubmissionpreview) | Generate a preview PDF |
 | [`GetAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getaccountemailaction) | Get an account email action |
+| [`GetAccountSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getaccountslacknotification) | Get an account Slack notification |
 | [`GetCombinedPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getcombinedpdf) | Get a combined PDF |
 | [`GetCustomFile`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getcustomfile) | Get a custom file |
 | [`GetEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getemailaction) | Get an email action |
@@ -143,6 +149,7 @@ C# code for every method.
 | [`GetJob`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getjob) | Get a job |
 | [`GetPresignUrl`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getpresignurl) | Get a presigned URL to upload a file |
 | [`GetSignatureRequest`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsignaturerequest) | Get a signature request |
+| [`GetSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getslacknotification) | Get a Slack notification |
 | [`GetSubmission`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsubmission) | Get a submission |
 | [`GetSubmissionBatch`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsubmissionbatch) | Get a batch |
 | [`GetSupportHelp`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#getsupporthelp) | Get a help request |
@@ -157,12 +164,14 @@ C# code for every method.
 | [`HtmlToPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#htmltopdf) | Convert HTML to a PDF |
 | [`ImagesToPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#imagestopdf) | Convert images to a PDF |
 | [`ListAccountEmailActions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listaccountemailactions) | List account email actions |
+| [`ListAccountSlackNotifications`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listaccountslacknotifications) | List account Slack notifications |
 | [`ListCombinedPdfs`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listcombinedpdfs) | List combined PDFs |
 | [`ListCustomFiles`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listcustomfiles) | List custom files |
 | [`ListEmailActions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listemailactions) | List email actions |
 | [`ListEmailDomains`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listemaildomains) | List email domains |
 | [`ListFolders`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listfolders) | List folders |
 | [`ListJobs`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listjobs) | List jobs |
+| [`ListSlackNotifications`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listslacknotifications) | List Slack notifications |
 | [`ListSubmissions`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listsubmissions) | List submissions |
 | [`ListSupportTickets`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listsupporttickets) | List support tickets |
 | [`ListTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#listtemplatefields) | List a template's fields |
@@ -183,14 +192,19 @@ C# code for every method.
 | [`RestoreTemplateVersion`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#restoretemplateversion) | Restore a template version |
 | [`RotatePages`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#rotatepages) | Rotate pages |
 | [`SendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
+| [`SendAccountSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendaccountslacknotificationtestmessage) | Send a test message for an account Slack notification |
 | [`SendEmailActionTestEmail`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendemailactiontestemail) | Send a test email |
+| [`SendSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendslacknotificationtestmessage) | Send a test Slack message |
 | [`SendSupportFeedback`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#sendsupportfeedback) | Send feedback |
 | [`SplitPdf`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#splitpdf) | Split a PDF |
 | [`TestAuthentication`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#testauthentication) | Test authentication |
 | [`UpdateAccountEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateaccountemailaction) | Update an account email action |
+| [`UpdateAccountSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateaccountslacknotification) | Update an account Slack notification |
 | [`UpdateEmailAction`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateemailaction) | Update an email action |
 | [`UpdateEmailActionCustomization`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateemailactioncustomization) | Customize an account email action for a template |
 | [`UpdateSignatureRequest`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updatesignaturerequest) | Update a signature request |
+| [`UpdateSlackNotification`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateslacknotification) | Update a Slack notification |
+| [`UpdateSlackNotificationCustomization`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updateslacknotificationcustomization) | Customize an account Slack notification for a template |
 | [`UpdateTemplate`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updatetemplate) | Update a template |
 | [`UpdateTemplateDocument`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updatetemplatedocument) | Replace a template's document |
 | [`UpdateTemplateFields`](https://github.com/DocSpring/docspring-csharp/blob/main/docs/apis/Client.md#updatetemplatefields) | Update a template's fields |

@@ -69,7 +69,6 @@ namespace DocSpring.Client.Model
         /// <param name="successMessage">A message under the title of the web form&#39;s success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as &#x60;{{ data.first_name }}&#x60;.</param>
         /// <param name="showFillAgainButton">Whether the web form&#39;s success screen has a \&quot;Fill out again\&quot; button, which clears the form so someone can fill it in again.</param>
         /// <param name="formSectionsInOrder">Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.</param>
-        /// <param name="slackWebhookUrl">A Slack incoming webhook URL that is notified about the template&#39;s submissions. It&#39;s never returned; &#x60;has_slack_webhook_url&#x60; says if it&#39;s set.</param>
         /// <param name="defaults">The default style of the template&#39;s fields. Setting it replaces the whole object.</param>
         /// <param name="fieldDependencies">The template&#39;s conditional logic rules. Setting them replaces all of the rules.</param>
         /// <param name="signerRoles">The template&#39;s signer roles, in order. Setting them replaces the whole list: a role left out is deleted, and its fields are left unassigned. Give each role you keep its &#x60;id&#x60;.</param>
@@ -97,7 +96,7 @@ namespace DocSpring.Client.Model
         /// <param name="fieldLogic">With &#x60;detect_fields&#x60;, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (&#x60;ai&#x60;) or not (&#x60;none&#x60;). Default: your account&#39;s template settings.</param>
         /// <param name="includeOfficeUseFields">With &#x60;detect_fields&#x60;, whether AI field setup keeps the fields that only the office receiving the form fills in, such as a \&quot;For office use only\&quot; box (&#x60;true&#x60;), or leaves them out (&#x60;false&#x60;). Default: your account&#39;s template settings.</param>
         [JsonConstructor]
-        public CreateTemplateRequest(TemplateType templateType, Option<string> name = default, Option<string> description = default, Option<OutputFormat?> outputFormat = default, Option<string> parentFolderId = default, Option<bool?> locked = default, Option<bool?> addSignatureRequestSubmissionIdFooters = default, Option<AiFieldNamingLanguage?> aiFieldNamingLanguage = default, Option<bool?> allowAdditionalProperties = default, Option<bool?> allowSkippingOptionalFields = default, Option<bool?> continueBeforeOptionalFields = default, Option<TemplateFormMode?> defaultFormMode = default, Option<bool?> editableSubmissions = default, Option<List<string>> embedDomains = default, Option<bool?> embedEditAllowSettings = default, Option<bool?> embedEditAllowVersioning = default, Option<bool?> embedEditAllowDocumentReplacement = default, Option<bool?> encryptPdfs = default, Option<string> encryptPdfsPassword = default, Option<bool?> expireSubmissions = default, Option<int?> expireAfter = default, Option<ExpirationInterval?> expirationInterval = default, Option<bool?> mergeAuditTrailPdf = default, Option<bool?> parseDatesUsingTemplateDateFormat = default, Option<bool?> publicSubmissions = default, Option<bool?> publicWebForm = default, Option<string> redirectUrl = default, Option<SignatureRequestEmailAttachments?> signatureRequestEmailAttachments = default, Option<string> signatureRequestFromAddress = default, Option<bool?> signatureRequestIncludeSigningToken = default, Option<string> signatureRequestFromName = default, Option<List<string>> signatureRequestNotificationEmails = default, Option<string> signatureRequestReplyTo = default, Option<string> signatureRequestSigningUrl = default, Option<string> successTitle = default, Option<string> successMessage = default, Option<bool?> showFillAgainButton = default, Option<bool?> formSectionsInOrder = default, Option<string> slackWebhookUrl = default, Option<TemplateDefaultsInput> defaults = default, Option<List<TemplateFieldDependencyInput>> fieldDependencies = default, Option<List<TemplateSignerRoleInput>> signerRoles = default, Option<List<string>> signatureRequestCc = default, Option<List<PredefinedFieldInput>> predefinedFields = default, Option<Dictionary<string, Object>> predefinedFieldsSampleData = default, Option<string> html = default, Option<string> scss = default, Option<string> headerHtml = default, Option<string> footerHtml = default, Option<HtmlEngineOptionsInput> htmlEngineOptions = default, Option<bool?> htmlEscapeData = default, Option<bool?> markdown = default, Option<TemplateHTMLEngine?> htmlEngine = default, Option<Dictionary<string, Object>> layout = default, Option<bool?> overrideAccountExpiry = default, Option<bool?> syncFields = default, Option<string> cacheId = default, Option<string> documentUrl = default, Option<string> documentBase64 = default, Option<string> filename = default, Option<bool?> detectFields = default, Option<FieldSetupSource?> fieldSource = default, Option<FieldSetupNaming?> fieldNaming = default, Option<FieldSetupLogic?> fieldLogic = default, Option<bool?> includeOfficeUseFields = default)
+        public CreateTemplateRequest(TemplateType templateType, Option<string> name = default, Option<string> description = default, Option<OutputFormat?> outputFormat = default, Option<string> parentFolderId = default, Option<bool?> locked = default, Option<bool?> addSignatureRequestSubmissionIdFooters = default, Option<AiFieldNamingLanguage?> aiFieldNamingLanguage = default, Option<bool?> allowAdditionalProperties = default, Option<bool?> allowSkippingOptionalFields = default, Option<bool?> continueBeforeOptionalFields = default, Option<TemplateFormMode?> defaultFormMode = default, Option<bool?> editableSubmissions = default, Option<List<string>> embedDomains = default, Option<bool?> embedEditAllowSettings = default, Option<bool?> embedEditAllowVersioning = default, Option<bool?> embedEditAllowDocumentReplacement = default, Option<bool?> encryptPdfs = default, Option<string> encryptPdfsPassword = default, Option<bool?> expireSubmissions = default, Option<int?> expireAfter = default, Option<ExpirationInterval?> expirationInterval = default, Option<bool?> mergeAuditTrailPdf = default, Option<bool?> parseDatesUsingTemplateDateFormat = default, Option<bool?> publicSubmissions = default, Option<bool?> publicWebForm = default, Option<string> redirectUrl = default, Option<SignatureRequestEmailAttachments?> signatureRequestEmailAttachments = default, Option<string> signatureRequestFromAddress = default, Option<bool?> signatureRequestIncludeSigningToken = default, Option<string> signatureRequestFromName = default, Option<List<string>> signatureRequestNotificationEmails = default, Option<string> signatureRequestReplyTo = default, Option<string> signatureRequestSigningUrl = default, Option<string> successTitle = default, Option<string> successMessage = default, Option<bool?> showFillAgainButton = default, Option<bool?> formSectionsInOrder = default, Option<TemplateDefaultsInput> defaults = default, Option<List<TemplateFieldDependencyInput>> fieldDependencies = default, Option<List<TemplateSignerRoleInput>> signerRoles = default, Option<List<string>> signatureRequestCc = default, Option<List<PredefinedFieldInput>> predefinedFields = default, Option<Dictionary<string, Object>> predefinedFieldsSampleData = default, Option<string> html = default, Option<string> scss = default, Option<string> headerHtml = default, Option<string> footerHtml = default, Option<HtmlEngineOptionsInput> htmlEngineOptions = default, Option<bool?> htmlEscapeData = default, Option<bool?> markdown = default, Option<TemplateHTMLEngine?> htmlEngine = default, Option<Dictionary<string, Object>> layout = default, Option<bool?> overrideAccountExpiry = default, Option<bool?> syncFields = default, Option<string> cacheId = default, Option<string> documentUrl = default, Option<string> documentBase64 = default, Option<string> filename = default, Option<bool?> detectFields = default, Option<FieldSetupSource?> fieldSource = default, Option<FieldSetupNaming?> fieldNaming = default, Option<FieldSetupLogic?> fieldLogic = default, Option<bool?> includeOfficeUseFields = default)
         {
             TemplateType = templateType;
             NameOption = name;
@@ -137,7 +136,6 @@ namespace DocSpring.Client.Model
             SuccessMessageOption = successMessage;
             ShowFillAgainButtonOption = showFillAgainButton;
             FormSectionsInOrderOption = formSectionsInOrder;
-            SlackWebhookUrlOption = slackWebhookUrl;
             DefaultsOption = defaults;
             FieldDependenciesOption = fieldDependencies;
             SignerRolesOption = signerRoles;
@@ -751,20 +749,6 @@ namespace DocSpring.Client.Model
         public bool? FormSectionsInOrder { get { return this.FormSectionsInOrderOption.Value; } set { this.FormSectionsInOrderOption = new Option<bool?>(value); } }
 
         /// <summary>
-        /// Used to track the state of SlackWebhookUrl
-        /// </summary>
-        [JsonIgnore]
-        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<string> SlackWebhookUrlOption { get; private set; }
-
-        /// <summary>
-        /// A Slack incoming webhook URL that is notified about the template&#39;s submissions. It&#39;s never returned; &#x60;has_slack_webhook_url&#x60; says if it&#39;s set.
-        /// </summary>
-        /// <value>A Slack incoming webhook URL that is notified about the template&#39;s submissions. It&#39;s never returned; &#x60;has_slack_webhook_url&#x60; says if it&#39;s set.</value>
-        [JsonPropertyName("slack_webhook_url")]
-        public string SlackWebhookUrl { get { return this.SlackWebhookUrlOption.Value; } set { this.SlackWebhookUrlOption = new Option<string>(value); } }
-
-        /// <summary>
         /// Used to track the state of Defaults
         /// </summary>
         [JsonIgnore]
@@ -1124,7 +1108,6 @@ namespace DocSpring.Client.Model
             sb.Append("  SuccessMessage: ").Append(SuccessMessage).Append("\n");
             sb.Append("  ShowFillAgainButton: ").Append(ShowFillAgainButton).Append("\n");
             sb.Append("  FormSectionsInOrder: ").Append(FormSectionsInOrder).Append("\n");
-            sb.Append("  SlackWebhookUrl: ").Append(SlackWebhookUrl).Append("\n");
             sb.Append("  Defaults: ").Append(Defaults).Append("\n");
             sb.Append("  FieldDependencies: ").Append(FieldDependencies).Append("\n");
             sb.Append("  SignerRoles: ").Append(SignerRoles).Append("\n");
@@ -1237,7 +1220,6 @@ namespace DocSpring.Client.Model
             Option<string> successMessage = default;
             Option<bool?> showFillAgainButton = default;
             Option<bool?> formSectionsInOrder = default;
-            Option<string> slackWebhookUrl = default;
             Option<TemplateDefaultsInput> defaults = default;
             Option<List<TemplateFieldDependencyInput>> fieldDependencies = default;
             Option<List<TemplateSignerRoleInput>> signerRoles = default;
@@ -1393,9 +1375,6 @@ namespace DocSpring.Client.Model
                             break;
                         case "form_sections_in_order":
                             formSectionsInOrder = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
-                            break;
-                        case "slack_webhook_url":
-                            slackWebhookUrl = new Option<string>(utf8JsonReader.GetString());
                             break;
                         case "defaults":
                             defaults = new Option<TemplateDefaultsInput>(JsonSerializer.Deserialize<TemplateDefaultsInput>(ref utf8JsonReader, jsonSerializerOptions));
@@ -1622,7 +1601,7 @@ namespace DocSpring.Client.Model
             if (includeOfficeUseFields.IsSet && includeOfficeUseFields.Value == null)
                 throw new JsonException("Property is not nullable for class CreateTemplateRequest: include_office_use_fields.");
 
-            return new CreateTemplateRequest(templateType.Value.Value, name, description, outputFormat, parentFolderId, locked, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, encryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, slackWebhookUrl, defaults, fieldDependencies, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, overrideAccountExpiry, syncFields, cacheId, documentUrl, documentBase64, filename, detectFields, fieldSource, fieldNaming, fieldLogic, includeOfficeUseFields);
+            return new CreateTemplateRequest(templateType.Value.Value, name, description, outputFormat, parentFolderId, locked, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, encryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, defaults, fieldDependencies, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, overrideAccountExpiry, syncFields, cacheId, documentUrl, documentBase64, filename, detectFields, fieldSource, fieldNaming, fieldLogic, includeOfficeUseFields);
         }
 
         /// <summary>
@@ -1942,12 +1921,6 @@ namespace DocSpring.Client.Model
 
             if (createTemplateRequest.FormSectionsInOrderOption.IsSet)
                 writer.WriteBoolean("form_sections_in_order", createTemplateRequest.FormSectionsInOrderOption.Value.Value);
-
-            if (createTemplateRequest.SlackWebhookUrlOption.IsSet)
-                if (createTemplateRequest.SlackWebhookUrlOption.Value != null)
-                    writer.WriteString("slack_webhook_url", createTemplateRequest.SlackWebhookUrl);
-                else
-                    writer.WriteNull("slack_webhook_url");
 
             if (createTemplateRequest.DefaultsOption.IsSet)
             {

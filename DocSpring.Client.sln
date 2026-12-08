@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocSpring.Client", "src\DocSpring.Client\DocSpring.Client.csproj", "{E73947D2-8F53-45B1-9FB1-95B9687DF59F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocSpring.Client", "src\DocSpring.Client\DocSpring.Client.csproj", "{BA3FE451-E069-4947-A56E-22579BEFB75C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DocSpring.Client.Test", "src\DocSpring.Client.Test\DocSpring.Client.Test.csproj", "{19F1DEBC-DE5E-4517-8062-F000CD499087}"
 EndProject
@@ -12,10 +12,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E73947D2-8F53-45B1-9FB1-95B9687DF59F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E73947D2-8F53-45B1-9FB1-95B9687DF59F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E73947D2-8F53-45B1-9FB1-95B9687DF59F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E73947D2-8F53-45B1-9FB1-95B9687DF59F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BA3FE451-E069-4947-A56E-22579BEFB75C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA3FE451-E069-4947-A56E-22579BEFB75C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA3FE451-E069-4947-A56E-22579BEFB75C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA3FE451-E069-4947-A56E-22579BEFB75C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU
